@@ -1,0 +1,26 @@
+__vite_ssr_exportName__("MenuController", () => { try { return MenuController } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Injectable"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/common/index.js", {"importedNames":["MenuController"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@ionic/core/dist/index.js", {"importedNames":["menuController"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+
+
+const MenuControllerBase = __vite_ssr_import_1__.MenuController;
+class MenuController extends MenuControllerBase {
+    constructor() {
+        super((0,__vite_ssr_import_2__.menuController));
+    }
+    /** @nocollapse */ static ɵfac = __vite_ssr_import_3__.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_3__, type: MenuController, deps: [], target: __vite_ssr_import_3__.ɵɵFactoryTarget.Injectable });
+    /** @nocollapse */ static ɵprov = __vite_ssr_import_3__.ɵɵngDeclareInjectable({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_3__, type: MenuController, providedIn: 'root' });
+};
+__vite_ssr_import_3__.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_3__, type: MenuController, decorators: [{
+            type: __vite_ssr_import_0__.Injectable,
+            args: [{
+                    providedIn: 'root',
+                }]
+        }], ctorParameters: () => [] });
+                                           
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL0x1aXogRWR1YXJkby9Eb2N1bWVudHMvUHJvamV0b3MvUG9rZUFwcC9wb2tlQXBwL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2xhenkvcHJvdmlkZXJzL21lbnUtY29udHJvbGxlci5qcyIseyJ1cmxzIjoiNSIsImlkcyI6IjYifSxbIjciLCI4IiwiOSJdLFtdLFsiNyIsIjgiLCI5Il0se30sIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyIsIi9ub2RlX21vZHVsZXMvQGlvbmljL2FuZ3VsYXIvZGlzdC9jb21tb24vaW5kZXguanMiLCIvbm9kZV9tb2R1bGVzL0Bpb25pYy9jb3JlL2Rpc3QvaW5kZXguanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AAAA;AACA;AACA;;;;;;;AAKM,MAAO,cAAe,SAAQ,kBAAkB;IACpD;QACE,KAAK,IAAC,qCAAc,CAAC;IACvB;gKAHW,cAAc;oKAAd,cAAc,cAFb,MAAM;;iIAEP,cAAc;kBAH1B,gCAAU;mBAAC;oBACV,UAAU,EAAE,MAAM;iBACnB","names":[],"ignoreList":[0],"sources":["../../../src/lazy/providers/menu-controller.ts"],"sourcesContent":["import { Injectable } from '@angular/core';\nimport { MenuController as MenuControllerBase } from '@ionic/angular/common';\nimport { menuController } from '@ionic/core';\n\n@Injectable({\n  providedIn: 'root',\n})\nexport class MenuController extends MenuControllerBase {\n  constructor() {\n    super(menuController);\n  }\n}\n"],"file":"/node_modules/@ionic/angular/dist/lazy/providers/menu-controller.js"}

@@ -1,0 +1,29 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-AHJ7JWDI.js", {"importedNames":["HomePage","HomePageModule"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-FSMQNXOB.js");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/chunk-CGZBV6BD.js");
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["RouterModule"]});
+
+
+
+// src/app/home/home.page.spec.ts
+
+
+describe("HomePage", () => {
+	let component;
+	let fixture;
+	beforeEach(async () => {
+		await __vite_ssr_import_3__.TestBed.configureTestingModule({ imports: [__vite_ssr_import_0__.HomePageModule, __vite_ssr_import_4__.RouterModule.forRoot([])] }).compileComponents();
+		fixture = __vite_ssr_import_3__.TestBed.createComponent((0,__vite_ssr_import_0__.HomePage));
+		component = fixture.componentInstance;
+		fixture.detectChanges();
+	});
+	it("should create", () => {
+		expect(component).toBeTruthy();
+	});
+});
+//# debugId=4432705c-7c17-5fed-b7f0-31ce4aad41da
+//# sourceMappingURL=spec-app-home-home.page.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL0x1aXogRWR1YXJkby9Eb2N1bWVudHMvUHJvamV0b3MvUG9rZUFwcC9wb2tlQXBwL3NyYy9hcHAvaG9tZS9ob21lLnBhZ2Uuc3BlYy50cyIseyJ1cmxzIjoiNSIsImlkcyI6IjYifSxbIjciLCI4IiwiOSIsIjEwIiwiMTEiXSxbXSxbIjciLCI4IiwiOSIsIjEwIiwiMTEiXSx7fSwiL2NodW5rLUFISjdKV0RJLmpzIiwiL2NodW5rLUZTTVFOWE9CLmpzIiwiL2NodW5rLUNHWkJWNkJELmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL3Rlc3RpbmcubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9yb3V0ZXIvZmVzbTIwMjIvcm91dGVyLm1qcyJd
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;;AAAA;AACA;;;;;;;AAKA,SAAS,kBAAiB;CACxB,IAAI;CACJ,IAAI;CAEJ,WAAW,YAAW;EACpB,MAAM,8BAAQ,uBAAuB,EACnC,SAAS,CAAC,sCAAgB,mCAAa,QAAQ,EAAE,CAAC,GACnD,EAAE,kBAAiB;EAEpB,UAAU,8BAAQ,mBAAgB,+BAAQ;EAC1C,YAAY,QAAQ;EACpB,QAAQ,cAAa;CACvB,CAAC;CAED,GAAG,uBAAsB;EACvB,OAAO,SAAS,EAAE,WAAU;CAC9B,CAAC;AACH,CAAC","names":[],"ignoreList":[],"sources":["home.page.spec.ts"],"sourcesContent":["import { ComponentFixture, TestBed } from '@angular/core/testing';\nimport { RouterModule } from '@angular/router';\n\nimport { HomePageModule } from './home.module';\nimport { HomePage } from './home.page';\n\ndescribe('HomePage', () => {\n  let component: HomePage;\n  let fixture: ComponentFixture<HomePage>;\n\n  beforeEach(async () => {\n    await TestBed.configureTestingModule({\n      imports: [HomePageModule, RouterModule.forRoot([])]\n    }).compileComponents();\n\n    fixture = TestBed.createComponent(HomePage);\n    component = fixture.componentInstance;\n    fixture.detectChanges();\n  });\n\n  it('should create', () => {\n    expect(component).toBeTruthy();\n  });\n});\n"],"file":"/src/app/home/home.page.spec.ts"}

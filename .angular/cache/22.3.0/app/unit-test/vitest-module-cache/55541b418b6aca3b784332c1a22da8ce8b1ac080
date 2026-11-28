@@ -1,0 +1,52 @@
+__vite_ssr_exportName__("SelectValueAccessorDirective", () => { try { return SelectValueAccessorDirective } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Directive","HostListener"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/forms/fesm2022/forms.mjs", {"importedNames":["NG_VALUE_ACCESSOR"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/common/index.js", {"importedNames":["ValueAccessor"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+
+
+const ValueAccessor = __vite_ssr_import_2__.ValueAccessor;
+class SelectValueAccessorDirective extends ValueAccessor {
+    constructor(injector, el) {
+        super(injector, el);
+    }
+    // Bind `$event` and cast `.target` in the body rather than `['$event.target']`:
+    // this directive's multi-element selector makes Angular 22's stricter host-binding
+    // type checking infer `$event` as the DOM `Event` (target: `EventTarget | null`),
+    // not the concrete element. The single-element standalone CVAs keep `['$event.target']`.
+    _handleChangeEvent(ev) {
+        const el = ev.target;
+        this.handleValueChange(el, el.value);
+    }
+    /** @nocollapse */ static ɵfac = __vite_ssr_import_3__.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_3__, type: SelectValueAccessorDirective, deps: [{ token: __vite_ssr_import_3__.Injector }, { token: __vite_ssr_import_3__.ElementRef }], target: __vite_ssr_import_3__.ɵɵFactoryTarget.Directive });
+    /** @nocollapse */ static ɵdir = __vite_ssr_import_3__.ɵɵngDeclareDirective({ minVersion: "14.0.0", version: "22.2.3", type: SelectValueAccessorDirective, isStandalone: false, selector: "ion-select, ion-radio-group, ion-segment, ion-datetime", host: { listeners: { "ionChange": "_handleChangeEvent($event)" } }, providers: [
+            {
+                provide: __vite_ssr_import_1__.NG_VALUE_ACCESSOR,
+                useExisting: SelectValueAccessorDirective,
+                multi: true,
+            },
+        ], usesInheritance: true, ngImport: __vite_ssr_import_3__ });
+};
+__vite_ssr_import_3__.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_3__, type: SelectValueAccessorDirective, decorators: [{
+            type: __vite_ssr_import_0__.Directive,
+            args: [{
+                    standalone: false,
+                    /* tslint:disable-next-line:directive-selector */
+                    selector: 'ion-select, ion-radio-group, ion-segment, ion-datetime',
+                    providers: [
+                        {
+                            provide: __vite_ssr_import_1__.NG_VALUE_ACCESSOR,
+                            useExisting: SelectValueAccessorDirective,
+                            multi: true,
+                        },
+                    ],
+                }]
+        }], ctorParameters: () => [{ type: __vite_ssr_import_3__.Injector }, { type: __vite_ssr_import_3__.ElementRef }], propDecorators: { _handleChangeEvent: [{
+                type: __vite_ssr_import_0__.HostListener,
+                args: ['ionChange', ['$event']]
+            }] } });
+                                                 
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL0x1aXogRWR1YXJkby9Eb2N1bWVudHMvUHJvamV0b3MvUG9rZUFwcC9wb2tlQXBwL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2xhenkvZGlyZWN0aXZlcy9jb250cm9sLXZhbHVlLWFjY2Vzc29ycy9zZWxlY3QtdmFsdWUtYWNjZXNzb3IuanMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3IiwiOCIsIjkiXSxbXSxbIjciLCI4IiwiOSJdLHt9LCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvY29yZS5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2Zvcm1zL2Zlc20yMDIyL2Zvcm1zLm1qcyIsIi9ub2RlX21vZHVsZXMvQGlvbmljL2FuZ3VsYXIvZGlzdC9jb21tb24vaW5kZXguanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AAAA;AACA;AACA;;;;;;;AAcM,MAAO,4BAA6B,SAAQ,aAAa;IAC7D,YAAY,QAAkB,EAAE,EAAc;QAC5C,KAAK,CAAC,QAAQ,EAAE,EAAE,CAAC;IACrB;IAEA;IACA;IACA;IACA;IAEA,kBAAkB,CAAC,EAAS;QAC1B,MAAM,EAAE,GAAG,EAAE,CAAC,MAIY;QAC1B,IAAI,CAAC,iBAAiB,CAAC,EAAE,EAAE,EAAE,CAAC,KAAK,CAAC;IACtC;gKAjBW,4BAA4B;iIAA5B,4BAA4B,0KAR5B;YACT;gBACE,OAAO,EAAE,uCAAiB;gBAC1B,WAAW,EAAE,4BAA4B;gBACzC,KAAK,EAAE,IAAI;aACZ;SACF;;iIAEU,4BAA4B;kBAZxC,+BAAS;mBAAC;oBACT,UAAU,EAAE,KAAK;oBACjB;oBACA,QAAQ,EAAE,wDAAwD;oBAClE,SAAS,EAAE;wBACT;4BACE,OAAO,EAAE,uCAAiB;4BAC1B,WAAW,8BAA8B;4BACzC,KAAK,EAAE,IAAI;yBACZ;qBACF;iBACF;;sBAUE,kCAAY;uBAAC,WAAW,EAAE,CAAC,QAAQ,CAAC","names":[],"ignoreList":[0],"sources":["../../../../src/lazy/directives/control-value-accessors/select-value-accessor.ts"],"sourcesContent":["import { ElementRef, Injector, Directive, HostListener } from '@angular/core';\nimport { NG_VALUE_ACCESSOR } from '@angular/forms';\nimport { ValueAccessor } from '@ionic/angular/common';\n\n@Directive({\n  standalone: false,\n  /* tslint:disable-next-line:directive-selector */\n  selector: 'ion-select, ion-radio-group, ion-segment, ion-datetime',\n  providers: [\n    {\n      provide: NG_VALUE_ACCESSOR,\n      useExisting: SelectValueAccessorDirective,\n      multi: true,\n    },\n  ],\n})\nexport class SelectValueAccessorDirective extends ValueAccessor {\n  constructor(injector: Injector, el: ElementRef) {\n    super(injector, el);\n  }\n\n  // Bind `$event` and cast `.target` in the body rather than `['$event.target']`:\n  // this directive's multi-element selector makes Angular 22's stricter host-binding\n  // type checking infer `$event` as the DOM `Event` (target: `EventTarget | null`),\n  // not the concrete element. The single-element standalone CVAs keep `['$event.target']`.\n  @HostListener('ionChange', ['$event'])\n  _handleChangeEvent(ev: Event): void {\n    const el = ev.target as\n      | HTMLIonSelectElement\n      | HTMLIonRadioGroupElement\n      | HTMLIonSegmentElement\n      | HTMLIonDatetimeElement;\n    this.handleValueChange(el, el.value);\n  }\n}\n"],"file":"/node_modules/@ionic/angular/dist/lazy/directives/control-value-accessors/select-value-accessor.js"}

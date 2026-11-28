@@ -1,0 +1,43 @@
+__vite_ssr_exportName__("AnimationController", () => { try { return AnimationController } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Injectable"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@ionic/core/dist/index.js", {"importedNames":["createAnimation","getTimeGivenProgression"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+
+class AnimationController {
+    /**
+     * Create a new animation
+     */
+    create(animationId) {
+        return (0,__vite_ssr_import_1__.createAnimation)(animationId);
+    }
+    /**
+     * EXPERIMENTAL
+     *
+     * Given a progression and a cubic bezier function,
+     * this utility returns the time value(s) at which the
+     * cubic bezier reaches the given time progression.
+     *
+     * If the cubic bezier never reaches the progression
+     * the result will be an empty array.
+     *
+     * This is most useful for switching between easing curves
+     * when doing a gesture animation (i.e. going from linear easing
+     * during a drag, to another easing when `progressEnd` is called)
+     */
+    easingTime(p0, p1, p2, p3, progression) {
+        return (0,__vite_ssr_import_1__.getTimeGivenProgression)(p0, p1, p2, p3, progression);
+    }
+    /** @nocollapse */ static ɵfac = __vite_ssr_import_2__.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_2__, type: AnimationController, deps: [], target: __vite_ssr_import_2__.ɵɵFactoryTarget.Injectable });
+    /** @nocollapse */ static ɵprov = __vite_ssr_import_2__.ɵɵngDeclareInjectable({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_2__, type: AnimationController, providedIn: 'root' });
+};
+__vite_ssr_import_2__.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_2__, type: AnimationController, decorators: [{
+            type: __vite_ssr_import_0__.Injectable,
+            args: [{
+                    providedIn: 'root',
+                }]
+        }] });
+                                                
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL0x1aXogRWR1YXJkby9Eb2N1bWVudHMvUHJvamV0b3MvUG9rZUFwcC9wb2tlQXBwL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2xhenkvcHJvdmlkZXJzL2FuaW1hdGlvbi1jb250cm9sbGVyLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiXSxbXSxbIjciLCI4Il0se30sIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyIsIi9ub2RlX21vZHVsZXMvQGlvbmljL2NvcmUvZGlzdC9pbmRleC5qcyJd
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AAAA;AACA;;;;;AAMM,MAAO,mBAAmB;IAC9B;;;IAGA,MAAM,CAAC,WAAoB;QACzB,OAAO,0CAAgB,WAAW,CAAC;IACrC;IAEA;;;;;;;;;;;;;;IAcA,UAAU,CAAC,EAAY,EAAE,EAAY,EAAE,EAAY,EAAE,EAAY,EAAE,WAAmB;QACpF,OAAO,kDAAwB,EAAE,EAAE,EAAE,EAAE,EAAE,EAAE,EAAE,EAAE,WAAW,CAAC;IAC7D;gKAxBW,mBAAmB;oKAAnB,mBAAmB,cAFlB,MAAM;;iIAEP,mBAAmB;kBAH/B,gCAAU;mBAAC;oBACV,UAAU,EAAE,MAAM;iBACnB","names":[],"ignoreList":[0],"sources":["../../../src/lazy/providers/animation-controller.ts"],"sourcesContent":["import { Injectable } from '@angular/core';\nimport { createAnimation, getTimeGivenProgression } from '@ionic/core';\nimport type { Animation } from '@ionic/core';\n\n@Injectable({\n  providedIn: 'root',\n})\nexport class AnimationController {\n  /**\n   * Create a new animation\n   */\n  create(animationId?: string): Animation {\n    return createAnimation(animationId);\n  }\n\n  /**\n   * EXPERIMENTAL\n   *\n   * Given a progression and a cubic bezier function,\n   * this utility returns the time value(s) at which the\n   * cubic bezier reaches the given time progression.\n   *\n   * If the cubic bezier never reaches the progression\n   * the result will be an empty array.\n   *\n   * This is most useful for switching between easing curves\n   * when doing a gesture animation (i.e. going from linear easing\n   * during a drag, to another easing when `progressEnd` is called)\n   */\n  easingTime(p0: number[], p1: number[], p2: number[], p3: number[], progression: number): number[] {\n    return getTimeGivenProgression(p0, p1, p2, p3, progression);\n  }\n}\n"],"file":"/node_modules/@ionic/angular/dist/lazy/providers/animation-controller.js"}

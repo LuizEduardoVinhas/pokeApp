@@ -1,0 +1,38 @@
+__vite_ssr_exportName__("PokemonService", () => { try { return PokemonService } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["inject","Injectable"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http.mjs", {"importedNames":["HttpClient"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+// src/app/services/pokemon.service.ts
+
+
+
+var _PokemonService = class _PokemonService {
+  constructor() {
+    this.apiUrl = "https://pokeapi.co/api/v2/pokemon";
+    this.http = (0,__vite_ssr_import_0__.inject)((0,__vite_ssr_import_1__.HttpClient));
+  }
+  getPokemon(pokemonNameOrId) {
+    const idOuNome = String(pokemonNameOrId).trim().toLowerCase();
+    return this.http.get(`${this.apiUrl}/${idOuNome}`);
+  }
+};
+_PokemonService.\u0275fac = function PokemonService_Factory(__ngFactoryType__) {
+  return new (__ngFactoryType__ || _PokemonService)();
+};
+_PokemonService.\u0275prov = /* @__PURE__ */ __vite_ssr_import_2__.\u0275\u0275defineInjectable({ token: _PokemonService, factory: _PokemonService.\u0275fac, providedIn: "root" });
+var PokemonService = _PokemonService;
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_2__.\u0275setClassMetadata(PokemonService, [{
+    type: __vite_ssr_import_0__.Injectable,
+    args: [{
+      providedIn: "root"
+    }]
+  }], null, null);
+})();
+
+
+//# debugId=032b1879-87ad-5779-9671-7c4c71edba7c
+//# sourceMappingURL=chunk-5WMRCK4V.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL0x1aXogRWR1YXJkby9Eb2N1bWVudHMvUHJvamV0b3MvUG9rZUFwcC9wb2tlQXBwL2NodW5rLTVXTVJDSzRWLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiXSxbXSxbIjciLCI4Il0se30sIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29tbW9uL2Zlc20yMDIyL2h0dHAubWpzIl0=
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AAAA;AACA;;;;;;AAgBM,IAAO,kBAAP,MAAO,gBAAc;EAH3B;AAImB,kBAAS;AAET,gBAAO,oCAAO,iCAAU;;EAEzC,WAAW,iBAAgC;AACzC,UAAM,WAAW,OAAO,eAAe,EAAE,KAAI,EAAG,YAAW;AAC3D,WAAO,KAAK,KAAK,IAAqB,GAAG,KAAK,MAAM,IAAI,QAAQ,EAAE;EACpE;;;mCARW,iBAAc;AAAA;yGAAd,iBAAc,SAAd,gBAAc,uBAFb,OAAM;AAEd,IAAO,iBAAP;;kGAAO,gBAAc;UAH1B;WAAW;MACV,YAAY;KACb","names":[],"ignoreList":[],"sources":["src/app/services/pokemon.service.ts"],"sourcesContent":["import { inject, Injectable } from '@angular/core';\r\nimport { HttpClient } from '@angular/common/http';\r\nimport { Observable } from 'rxjs';\r\n\r\nexport interface PokemonResponse {\r\n  id: number;\r\n  name: string;\r\n  weight: number;\r\n  height?: number;\r\n  sprites: {\r\n    front_default: string;\r\n  };\r\n}\r\n\r\n@Injectable({\r\n  providedIn: 'root'\r\n})\r\nexport class PokemonService {\r\n  private readonly apiUrl = 'https://pokeapi.co/api/v2/pokemon';\r\n\r\n  private readonly http = inject(HttpClient);\r\n\r\n  getPokemon(pokemonNameOrId: string | number): Observable<PokemonResponse> {\r\n    const idOuNome = String(pokemonNameOrId).trim().toLowerCase();\r\n    return this.http.get<PokemonResponse>(`${this.apiUrl}/${idOuNome}`);\r\n  }\r\n}\r\n"],"file":"/chunk-5WMRCK4V.js"}

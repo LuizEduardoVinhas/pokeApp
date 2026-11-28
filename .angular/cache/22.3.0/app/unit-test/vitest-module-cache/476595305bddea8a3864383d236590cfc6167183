@@ -1,0 +1,49 @@
+__vite_ssr_exportName__("DomController", () => { try { return DomController } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Injectable"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+class DomController {
+    /**
+     * Schedules a task to run during the READ phase of the next frame.
+     * This task should only read the DOM, but never modify it.
+     */
+    read(cb) {
+        getQueue().read(cb);
+    }
+    /**
+     * Schedules a task to run during the WRITE phase of the next frame.
+     * This task should write the DOM, but never READ it.
+     */
+    write(cb) {
+        getQueue().write(cb);
+    }
+    /** @nocollapse */ static ɵfac = __vite_ssr_import_1__.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_1__, type: DomController, deps: [], target: __vite_ssr_import_1__.ɵɵFactoryTarget.Injectable });
+    /** @nocollapse */ static ɵprov = __vite_ssr_import_1__.ɵɵngDeclareInjectable({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_1__, type: DomController, providedIn: 'root' });
+};
+__vite_ssr_import_1__.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_1__, type: DomController, decorators: [{
+            type: __vite_ssr_import_0__.Injectable,
+            args: [{
+                    providedIn: 'root',
+                }]
+        }] });
+const getQueue = () => {
+    const win = typeof window !== 'undefined' ? window : null;
+    if (win != null) {
+        const Ionic = win.Ionic;
+        if (Ionic?.queue) {
+            return Ionic.queue;
+        };
+        return {
+            read: (cb) => win.requestAnimationFrame(cb),
+            write: (cb) => win.requestAnimationFrame(cb),
+        };
+    };
+    return {
+        read: (cb) => cb(),
+        write: (cb) => cb(),
+    };
+};
+                                          
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL0x1aXogRWR1YXJkby9Eb2N1bWVudHMvUHJvamV0b3MvUG9rZUFwcC9wb2tlQXBwL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2NvbW1vbi9wcm92aWRlcnMvZG9tLWNvbnRyb2xsZXIuanMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3Il0sW10sWyI3Il0se30sIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyJd
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AAAA;;;;AAKM,MAAO,aAAa;IACxB;;;;IAIA,IAAI,CAAC,EAAe;QAClB,QAAQ,EAAE,CAAC,IAAI,CAAC,EAAE,CAAC;IACrB;IAEA;;;;IAIA,KAAK,CAAC,EAAe;QACnB,QAAQ,EAAE,CAAC,KAAK,CAAC,EAAE,CAAC;IACtB;gKAfW,aAAa;oKAAb,aAAa,cAFZ,MAAM;;iIAEP,aAAa;kBAHzB,gCAAU;mBAAC;oBACV,UAAU,EAAE,MAAM;iBACnB;;AAmBD,MAAM,QAAQ,GAAG,GAAG,EAAE;IACpB,MAAM,GAAG,GAAG,OAAQ,MAAc,KAAK,WAAW,CAAC,CAAC,CAAC,MAAM,CAAC,CAAC,CAAE,IAAY;IAE3E,IAAI,GAAG,IAAI,IAAI,EAAE;QACf,MAAM,KAAK,GAAG,GAAG,CAAC,KAAK;QACvB,IAAI,KAAK,EAAE,KAAK,EAAE;YAChB,OAAO,KAAK,CAAC,KAAK;QACpB;QAEA,OAAO;YACL,IAAI,EAAE,CAAC,EAAO,EAAE,EAAE,CAAC,GAAG,CAAC,qBAAqB,CAAC,EAAE,CAAC;YAChD,KAAK,EAAE,CAAC,EAAO,EAAE,EAAE,CAAC,GAAG,CAAC,qBAAqB,CAAC,EAAE,CAAC;SAClD;IACH;IAEA,OAAO;QACL,IAAI,EAAE,CAAC,EAAO,EAAE,EAAE,CAAC,EAAE,EAAE;QACvB,KAAK,EAAE,CAAC,EAAO,EAAE,EAAE,CAAC,EAAE,EAAE;KACzB;AACH,CAAC","names":[],"ignoreList":[0],"sources":["../../../src/common/providers/dom-controller.ts"],"sourcesContent":["import { Injectable } from '@angular/core';\n\n@Injectable({\n  providedIn: 'root',\n})\nexport class DomController {\n  /**\n   * Schedules a task to run during the READ phase of the next frame.\n   * This task should only read the DOM, but never modify it.\n   */\n  read(cb: RafCallback): void {\n    getQueue().read(cb);\n  }\n\n  /**\n   * Schedules a task to run during the WRITE phase of the next frame.\n   * This task should write the DOM, but never READ it.\n   */\n  write(cb: RafCallback): void {\n    getQueue().write(cb);\n  }\n}\n\nconst getQueue = () => {\n  const win = typeof (window as any) !== 'undefined' ? window : (null as any);\n\n  if (win != null) {\n    const Ionic = win.Ionic;\n    if (Ionic?.queue) {\n      return Ionic.queue;\n    }\n\n    return {\n      read: (cb: any) => win.requestAnimationFrame(cb),\n      write: (cb: any) => win.requestAnimationFrame(cb),\n    };\n  }\n\n  return {\n    read: (cb: any) => cb(),\n    write: (cb: any) => cb(),\n  };\n};\n\nexport type RafCallback = (timeStamp?: number) => void;\n"],"file":"/node_modules/@ionic/angular/dist/common/providers/dom-controller.js"}

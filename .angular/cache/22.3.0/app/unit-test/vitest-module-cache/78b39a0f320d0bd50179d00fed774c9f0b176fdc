@@ -1,0 +1,116 @@
+__vite_ssr_exportName__("insertView", () => { try { return insertView } catch {} });
+__vite_ssr_exportName__("hasNavigationGuards", () => { try { return hasNavigationGuards } catch {} });
+__vite_ssr_exportName__("getUrl", () => { try { return getUrl } catch {} });
+__vite_ssr_exportName__("isTabSwitch", () => { try { return isTabSwitch } catch {} });
+__vite_ssr_exportName__("computeStackId", () => { try { return computeStackId } catch {} });
+__vite_ssr_exportName__("toSegments", () => { try { return toSegments } catch {} });
+__vite_ssr_exportName__("destroyView", () => { try { return destroyView } catch {} });
+const insertView = (views, view, direction) => {
+    if (direction === 'root') {
+        return setRoot(views, view);
+    }
+    else if (direction === 'forward') {
+        return setForward(views, view);
+    }
+    else {
+        return setBack(views, view);
+    }
+};
+const setRoot = (views, view) => {
+    views = views.filter((v) => v.stackId !== view.stackId);
+    views.push(view);
+    return views;
+};
+const setForward = (views, view) => {
+    const index = views.indexOf(view);
+    if (index >= 0) {
+        views = views.filter((v) => v.stackId !== view.stackId || v.id <= view.id);
+    }
+    else {
+        views.push(view);
+    };
+    return views;
+};
+const setBack = (views, view) => {
+    const index = views.indexOf(view);
+    if (index >= 0) {
+        return views.filter((v) => v.stackId !== view.stackId || v.id <= view.id);
+    }
+    else {
+        return setRoot(views, view);
+    }
+};
+/**
+ * Whether going from the leaving route to the entering route runs a
+ * guard or resolver, any of which could cancel the navigation. Angular
+ * only deactivates and activates the routes below the last one the two
+ * share, but some checks run on every matched route.
+ */
+const hasNavigationGuards = (leaving, entering) => {
+    const subtree = (route) => [route, ...route.children.flatMap(subtree)];
+    const isSameRoute = (a, b) => a.routeConfig === b.routeConfig && JSON.stringify(a.snapshot.params) === JSON.stringify(b.snapshot.params);
+    const leavingPath = leaving.pathFromRoot;
+    const enteringPath = entering.pathFromRoot;
+    let shared = 0;
+    while (shared < leavingPath.length - 1 &&
+        shared < enteringPath.length - 1 &&
+        isSameRoute(leavingPath[shared], enteringPath[shared])) {
+        shared++;
+    };
+    const deactivated = [...leavingPath.slice(shared, -1), ...subtree(leaving)];
+    const activated = [...enteringPath.slice(shared, -1), ...subtree(entering)];
+    const matched = [...enteringPath.slice(0, -1), ...subtree(entering)];
+    return (deactivated.some(runsDeactivateGuard) ||
+        activated.some(runsActivateGuardOrResolver) ||
+        matched.some(runsOnEveryMatch));
+};
+// A title that isn't a string is a resolver.
+const hasResolvers = (config) => Object.keys(config.resolve ?? {}).length > 0 || (config.title !== undefined && typeof config.title !== 'string');
+const runsDeactivateGuard = ({ routeConfig }) => !!routeConfig?.canDeactivate?.length;
+const runsActivateGuardOrResolver = ({ routeConfig }) => !!routeConfig && (!!routeConfig.canActivate?.length || hasResolvers(routeConfig));
+const runsOnEveryMatch = ({ routeConfig }) => !!routeConfig &&
+    (!!routeConfig.canMatch?.length ||
+        !!routeConfig.canActivateChild?.length ||
+        (routeConfig.runGuardsAndResolvers !== undefined &&
+            routeConfig.runGuardsAndResolvers !== 'paramsChange' &&
+            (!!routeConfig.canActivate?.length || !!routeConfig.canDeactivate?.length || hasResolvers(routeConfig))));
+const getUrl = (router, activatedRoute) => {
+    const urlTree = router.createUrlTree(['.'], { relativeTo: activatedRoute });
+    return router.serializeUrl(urlTree);
+};
+const isTabSwitch = (enteringView, leavingView) => {
+    if (!leavingView) {
+        return true;
+    };
+    return enteringView.stackId !== leavingView.stackId;
+};
+const computeStackId = (prefixUrl, url) => {
+    if (!prefixUrl) {
+        return undefined;
+    };
+    const segments = toSegments(url);
+    for (let i = 0; i < segments.length; i++) {
+        if (i >= prefixUrl.length) {
+            return segments[i];
+        };
+        if (segments[i] !== prefixUrl[i]) {
+            return undefined;
+        }
+    };
+    return undefined;
+};
+const toSegments = (path) => {
+    return path
+        .split('/')
+        .map((s) => s.trim())
+        .filter((s) => s !== '');
+};
+const destroyView = (view) => {
+    if (view) {
+        view.ref.destroy();
+        view.unlistenEvents();
+    }
+};
+                                       
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL0x1aXogRWR1YXJkby9Eb2N1bWVudHMvUHJvamV0b3MvUG9rZUFwcC9wb2tlQXBwL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2NvbW1vbi9kaXJlY3RpdmVzL25hdmlnYXRpb24vc3RhY2stdXRpbHMuanMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sW10sW10sW10se31d
+//# vitestSourceMap={"version":3,"mappings":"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","names":[],"ignoreList":[0],"sources":["../../../../src/common/directives/navigation/stack-utils.ts"],"sourcesContent":["import { ComponentRef } from '@angular/core';\nimport { ActivatedRoute, NavigationExtras, Route, Router } from '@angular/router';\nimport type { AnimationBuilder, NavDirection, RouterDirection } from '@ionic/core/components';\n\nexport const insertView = (views: RouteView[], view: RouteView, direction: RouterDirection): RouteView[] => {\n  if (direction === 'root') {\n    return setRoot(views, view);\n  } else if (direction === 'forward') {\n    return setForward(views, view);\n  } else {\n    return setBack(views, view);\n  }\n};\n\nconst setRoot = (views: RouteView[], view: RouteView) => {\n  views = views.filter((v) => v.stackId !== view.stackId);\n  views.push(view);\n  return views;\n};\n\nconst setForward = (views: RouteView[], view: RouteView) => {\n  const index = views.indexOf(view);\n  if (index >= 0) {\n    views = views.filter((v) => v.stackId !== view.stackId || v.id <= view.id);\n  } else {\n    views.push(view);\n  }\n  return views;\n};\n\nconst setBack = (views: RouteView[], view: RouteView) => {\n  const index = views.indexOf(view);\n  if (index >= 0) {\n    return views.filter((v) => v.stackId !== view.stackId || v.id <= view.id);\n  } else {\n    return setRoot(views, view);\n  }\n};\n\n/**\n * Whether going from the leaving route to the entering route runs a\n * guard or resolver, any of which could cancel the navigation. Angular\n * only deactivates and activates the routes below the last one the two\n * share, but some checks run on every matched route.\n */\nexport const hasNavigationGuards = (leaving: ActivatedRoute, entering: ActivatedRoute): boolean => {\n  const subtree = (route: ActivatedRoute): ActivatedRoute[] => [route, ...route.children.flatMap(subtree)];\n  const isSameRoute = (a: ActivatedRoute, b: ActivatedRoute) =>\n    a.routeConfig === b.routeConfig && JSON.stringify(a.snapshot.params) === JSON.stringify(b.snapshot.params);\n\n  const leavingPath = leaving.pathFromRoot;\n  const enteringPath = entering.pathFromRoot;\n  let shared = 0;\n  while (\n    shared < leavingPath.length - 1 &&\n    shared < enteringPath.length - 1 &&\n    isSameRoute(leavingPath[shared], enteringPath[shared])\n  ) {\n    shared++;\n  }\n\n  const deactivated = [...leavingPath.slice(shared, -1), ...subtree(leaving)];\n  const activated = [...enteringPath.slice(shared, -1), ...subtree(entering)];\n  const matched = [...enteringPath.slice(0, -1), ...subtree(entering)];\n\n  return (\n    deactivated.some(runsDeactivateGuard) ||\n    activated.some(runsActivateGuardOrResolver) ||\n    matched.some(runsOnEveryMatch)\n  );\n};\n\n// A title that isn't a string is a resolver.\nconst hasResolvers = (config: Route) =>\n  Object.keys(config.resolve ?? {}).length > 0 || (config.title !== undefined && typeof config.title !== 'string');\n\nconst runsDeactivateGuard = ({ routeConfig }: ActivatedRoute) => !!routeConfig?.canDeactivate?.length;\n\nconst runsActivateGuardOrResolver = ({ routeConfig }: ActivatedRoute) =>\n  !!routeConfig && (!!routeConfig.canActivate?.length || hasResolvers(routeConfig));\n\nconst runsOnEveryMatch = ({ routeConfig }: ActivatedRoute) =>\n  !!routeConfig &&\n  (!!routeConfig.canMatch?.length ||\n    !!routeConfig.canActivateChild?.length ||\n    (routeConfig.runGuardsAndResolvers !== undefined &&\n      routeConfig.runGuardsAndResolvers !== 'paramsChange' &&\n      (!!routeConfig.canActivate?.length || !!routeConfig.canDeactivate?.length || hasResolvers(routeConfig))));\n\nexport const getUrl = (router: Router, activatedRoute: ActivatedRoute): string => {\n  const urlTree = router.createUrlTree(['.'], { relativeTo: activatedRoute });\n  return router.serializeUrl(urlTree);\n};\n\nexport const isTabSwitch = (enteringView: RouteView, leavingView: RouteView | undefined): boolean => {\n  if (!leavingView) {\n    return true;\n  }\n  return enteringView.stackId !== leavingView.stackId;\n};\n\nexport const computeStackId = (prefixUrl: string[] | undefined, url: string): string | undefined => {\n  if (!prefixUrl) {\n    return undefined;\n  }\n  const segments = toSegments(url);\n  for (let i = 0; i < segments.length; i++) {\n    if (i >= prefixUrl.length) {\n      return segments[i];\n    }\n    if (segments[i] !== prefixUrl[i]) {\n      return undefined;\n    }\n  }\n  return undefined;\n};\n\nexport const toSegments = (path: string): string[] => {\n  return path\n    .split('/')\n    .map((s) => s.trim())\n    .filter((s) => s !== '');\n};\n\nexport const destroyView = (view: RouteView | undefined): void => {\n  if (view) {\n    view.ref.destroy();\n    view.unlistenEvents();\n  }\n};\n\nexport interface StackWillChangeEvent {\n  enteringView: RouteView;\n  /**\n   * `true` if the event is trigged as a result of a switch\n   * between tab navigation stacks.\n   */\n  tabSwitch: boolean;\n}\n\nexport interface StackDidChangeEvent {\n  enteringView: RouteView;\n  direction: RouterDirection;\n  animation: NavDirection | undefined;\n  /**\n   * `true` if the event is trigged as a result of a switch\n   * between tab navigation stacks.\n   */\n  tabSwitch: boolean;\n}\n\n// TODO(FW-2827): types\nexport interface RouteView {\n  id: number;\n  url: string;\n  stackId: string | undefined;\n  element: HTMLElement;\n  ref: ComponentRef<any>;\n  savedData?: any;\n  savedExtras?: NavigationExtras;\n  unlistenEvents: () => void;\n  animationBuilder?: AnimationBuilder;\n  /**\n   * The navigation id of the history entry this view was last\n   * shown in, or undefined if it was shown without one.\n   */\n  historyEntryId?: number;\n  activatedRoute: ActivatedRoute;\n}\n"],"file":"/node_modules/@ionic/angular/dist/common/directives/navigation/stack-utils.js"}

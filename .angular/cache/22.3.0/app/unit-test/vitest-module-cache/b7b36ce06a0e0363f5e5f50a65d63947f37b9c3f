@@ -1,0 +1,38 @@
+__vite_ssr_exportName__("GestureController", () => { try { return GestureController } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Injectable"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@ionic/core/dist/index.js", {"importedNames":["createGesture"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+
+class GestureController {
+    zone;
+    constructor(zone) {
+        this.zone = zone;
+    }
+    /**
+     * Create a new gesture
+     */
+    create(opts, runInsideAngularZone = false) {
+        if (runInsideAngularZone) {
+            Object.getOwnPropertyNames(opts).forEach((key) => {
+                if (typeof opts[key] === 'function') {
+                    const fn = opts[key];
+                    opts[key] = (...props) => this.zone.run(() => fn(...props));
+                }
+            });
+        };
+        return (0,__vite_ssr_import_1__.createGesture)(opts);
+    }
+    /** @nocollapse */ static ɵfac = __vite_ssr_import_2__.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_2__, type: GestureController, deps: [{ token: __vite_ssr_import_2__.NgZone }], target: __vite_ssr_import_2__.ɵɵFactoryTarget.Injectable });
+    /** @nocollapse */ static ɵprov = __vite_ssr_import_2__.ɵɵngDeclareInjectable({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_2__, type: GestureController, providedIn: 'root' });
+};
+__vite_ssr_import_2__.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_2__, type: GestureController, decorators: [{
+            type: __vite_ssr_import_0__.Injectable,
+            args: [{
+                    providedIn: 'root',
+                }]
+        }], ctorParameters: () => [{ type: __vite_ssr_import_2__.NgZone }] });
+                                              
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL0x1aXogRWR1YXJkby9Eb2N1bWVudHMvUHJvamV0b3MvUG9rZUFwcC9wb2tlQXBwL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2xhenkvcHJvdmlkZXJzL2dlc3R1cmUtY29udHJvbGxlci5qcyIseyJ1cmxzIjoiNSIsImlkcyI6IjYifSxbIjciLCI4Il0sW10sWyI3IiwiOCJdLHt9LCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvY29yZS5tanMiLCIvbm9kZV9tb2R1bGVzL0Bpb25pYy9jb3JlL2Rpc3QvaW5kZXguanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AAAA;AAEA;;;;;AAKM,MAAO,iBAAiB;IACR;IAApB,YAAoB,IAAY;QAAZ,SAAI,GAAJ,IAAI;IAAW;IACnC;;;IAGA,MAAM,CAAC,IAAmB,EAAE,oBAAoB,GAAG,KAAK;QACtD,IAAI,oBAAoB,EAAE;YACxB,MAAM,CAAC,mBAAmB,CAAC,IAAI,CAAC,CAAC,OAAO,CAAC,CAAC,GAAG,EAAE,EAAE;gBAC/C,IAAI,OAAO,IAAI,CAAC,GAAG,CAAC,KAAK,UAAU,EAAE;oBACnC,MAAM,EAAE,GAAG,IAAI,CAAC,GAAG,CAAC;oBACpB,IAAI,CAAC,GAAG,CAAC,GAAG,CAAC,GAAG,KAAY,EAAE,EAAE,CAAC,IAAI,CAAC,IAAI,CAAC,GAAG,CAAC,GAAG,EAAE,CAAC,EAAE,CAAC,GAAG,KAAK,CAAC,CAAC;gBACpE;YACF,CAAC,CAAC;QACJ;QAEA,OAAO,wCAAc,IAAI,CAAC;IAC5B;gKAhBW,iBAAiB;oKAAjB,iBAAiB,cAFhB,MAAM;;iIAEP,iBAAiB;kBAH7B,gCAAU;mBAAC;oBACV,UAAU,EAAE,MAAM;iBACnB","names":[],"ignoreList":[0],"sources":["../../../src/lazy/providers/gesture-controller.ts"],"sourcesContent":["import { Injectable, NgZone } from '@angular/core';\nimport type { Gesture, GestureConfig } from '@ionic/core';\nimport { createGesture } from '@ionic/core';\n\n@Injectable({\n  providedIn: 'root',\n})\nexport class GestureController {\n  constructor(private zone: NgZone) {}\n  /**\n   * Create a new gesture\n   */\n  create(opts: GestureConfig, runInsideAngularZone = false): Gesture {\n    if (runInsideAngularZone) {\n      Object.getOwnPropertyNames(opts).forEach((key) => {\n        if (typeof opts[key] === 'function') {\n          const fn = opts[key];\n          opts[key] = (...props: any[]) => this.zone.run(() => fn(...props));\n        }\n      });\n    }\n\n    return createGesture(opts);\n  }\n}\n"],"file":"/node_modules/@ionic/angular/dist/lazy/providers/gesture-controller.js"}

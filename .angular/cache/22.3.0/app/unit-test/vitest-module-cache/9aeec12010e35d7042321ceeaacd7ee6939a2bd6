@@ -1,0 +1,26 @@
+__vite_ssr_exportName__("IonPopover", () => { try { return IonPopover } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["ChangeDetectionStrategy","Component"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/common/index.js", {"importedNames":["IonPopover"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/common.mjs");
+
+
+
+
+const IonPopoverBase = __vite_ssr_import_1__.IonPopover;
+class IonPopover extends IonPopoverBase {
+    /** @nocollapse */ static ɵfac = __vite_ssr_import_2__.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_2__, type: IonPopover, deps: null, target: __vite_ssr_import_2__.ɵɵFactoryTarget.Component });
+    /** @nocollapse */ static ɵcmp = __vite_ssr_import_2__.ɵɵngDeclareComponent({ minVersion: "14.0.0", version: "22.2.3", type: IonPopover, isStandalone: false, selector: "ion-popover", usesInheritance: true, ngImport: __vite_ssr_import_2__, template: `<ng-container [ngTemplateOutlet]="template" *ngIf="isCmpOpen || keepContentsMounted"></ng-container>`, isInline: true, dependencies: [{ kind: "directive", type: __vite_ssr_import_3__.NgIf, selector: "[ngIf]", inputs: ["ngIf", "ngIfThen", "ngIfElse"] }, { kind: "directive", type: __vite_ssr_import_3__.NgTemplateOutlet, selector: "[ngTemplateOutlet]", inputs: ["ngTemplateOutletContext", "ngTemplateOutlet", "ngTemplateOutletInjector"] }], changeDetection: __vite_ssr_import_2__.ChangeDetectionStrategy.OnPush });
+};
+__vite_ssr_import_2__.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_2__, type: IonPopover, decorators: [{
+            type: __vite_ssr_import_0__.Component,
+            args: [{
+                    standalone: false,
+                    selector: 'ion-popover',
+                    changeDetection: __vite_ssr_import_0__.ChangeDetectionStrategy.OnPush,
+                    template: `<ng-container [ngTemplateOutlet]="template" *ngIf="isCmpOpen || keepContentsMounted"></ng-container>`,
+                }]
+        }] });
+                                   
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL0x1aXogRWR1YXJkby9Eb2N1bWVudHMvUHJvamV0b3MvUG9rZUFwcC9wb2tlQXBwL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2xhenkvZGlyZWN0aXZlcy9vdmVybGF5cy9wb3BvdmVyLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5Il0sW10sWyI3IiwiOCIsIjkiXSx7fSwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL2NvcmUubWpzIiwiL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2NvbW1vbi9pbmRleC5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29tbW9uL2Zlc20yMDIyL2NvbW1vbi5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AAAA;AACA;;;;;;;;AAQM,MAAO,UAAW,SAAQ,cAAc;gKAAjC,UAAU;iIAAV,UAAU,kHAFX,sGAAsG;;iIAErG,UAAU;kBANtB,+BAAS;mBAAC;oBACT,UAAU,EAAE,KAAK;oBACjB,QAAQ,EAAE,aAAa;oBACvB,eAAe,EAAE,6CAAuB,CAAC,MAAM;oBAC/C,QAAQ,EAAE,sGAAsG;iBACjH","names":[],"ignoreList":[0],"sources":["../../../../src/lazy/directives/overlays/popover.ts"],"sourcesContent":["import { ChangeDetectionStrategy, Component } from '@angular/core';\nimport { IonPopover as IonPopoverBase } from '@ionic/angular/common';\n\n@Component({\n  standalone: false,\n  selector: 'ion-popover',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n  template: `<ng-container [ngTemplateOutlet]=\"template\" *ngIf=\"isCmpOpen || keepContentsMounted\"></ng-container>`,\n})\nexport class IonPopover extends IonPopoverBase {}\n"],"file":"/node_modules/@ionic/angular/dist/lazy/directives/overlays/popover.js"}

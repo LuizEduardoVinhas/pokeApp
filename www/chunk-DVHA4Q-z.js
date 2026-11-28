@@ -1,0 +1,1 @@
+import{a as I,zt as u}from"./main-QNHCNMSM.js";export{I as createGesture};

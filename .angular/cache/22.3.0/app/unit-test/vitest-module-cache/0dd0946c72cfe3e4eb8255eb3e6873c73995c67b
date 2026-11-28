@@ -1,0 +1,346 @@
+__vite_ssr_exportName__("StackController", () => { try { return StackController } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["NavigationStart"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/common/providers/angular-delegate.js", {"importedNames":["bindLifecycleEvents"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/common/directives/navigation/stack-utils.js", {"importedNames":["computeStackId","destroyView","getUrl","hasNavigationGuards","insertView","isTabSwitch","toSegments"]});
+
+
+
+// TODO(FW-2827): types
+class StackController {
+    containerEl;
+    router;
+    navCtrl;
+    zone;
+    location;
+    views = [];
+    runningTask;
+    historyPop;
+    skipTransition = false;
+    tabsPrefix;
+    activeView;
+    nextId = 0;
+    constructor(tabsPrefix, containerEl, router, navCtrl, zone, location) {
+        this.containerEl = containerEl;
+        this.router = router;
+        this.navCtrl = navCtrl;
+        this.zone = zone;
+        this.location = location;
+        this.tabsPrefix = tabsPrefix !== undefined ? (0,__vite_ssr_import_2__.toSegments)(tabsPrefix) : undefined;
+    }
+    createView(ref, activatedRoute) {
+        const url = (0,__vite_ssr_import_2__.getUrl)(this.router, activatedRoute);
+        const element = ref?.location?.nativeElement;
+        const unlistenEvents = (0,__vite_ssr_import_1__.bindLifecycleEvents)(this.zone, ref.changeDetectorRef, ref.instance, element);
+        return {
+            id: this.nextId++,
+            stackId: (0,__vite_ssr_import_2__.computeStackId)(this.tabsPrefix, url),
+            unlistenEvents,
+            element,
+            ref,
+            url,
+            activatedRoute,
+        };
+    }
+    getExistingView(activatedRoute) {
+        const activatedUrlKey = (0,__vite_ssr_import_2__.getUrl)(this.router, activatedRoute);
+        const view = this.views.find((vw) => vw.url === activatedUrlKey);
+        if (view) {
+            view.ref.changeDetectorRef.reattach();
+        };
+        return view;
+    }
+    setActive(enteringView) {
+        const consumeResult = this.navCtrl.consumeTransition();
+        let { direction, animation, animationBuilder } = consumeResult;
+        const leavingView = this.activeView;
+        const tabSwitch = (0,__vite_ssr_import_2__.isTabSwitch)(enteringView, leavingView);
+        if (tabSwitch) {
+            direction = 'back';
+            animation = undefined;
+        };
+        const viewsSnapshot = this.views.slice();
+        let currentNavigation;
+        const router = this.router;
+        // Angular >= 7.2.0
+        if (router.getCurrentNavigation) {
+            currentNavigation = router.getCurrentNavigation();
+            // Angular < 7.2.0
+        }
+        else if (router.navigations?.value) {
+            currentNavigation = router.navigations.value;
+        };
+        /**
+         * If the navigation sets `replaceUrl: true`, remove the last view
+         * from the stack. The router also sets it on browser back and
+         * forward, which don't replace anything.
+         */
+        if (currentNavigation?.extras?.replaceUrl && currentNavigation.trigger !== 'popstate') {
+            if (this.views.length > 0) {
+                this.views.splice(-1, 1);
+            }
+        };
+        /**
+         * Child outlets can add entries while this view stays shown, so
+         * record the entry it's leaving from. Skip it when the view has no
+         * entry of its own or its URL changed in place.
+         */
+        if (leavingView) {
+            const showsOwnEntry = leavingView.historyEntryId !== undefined && (0,__vite_ssr_import_2__.getUrl)(this.router, leavingView.activatedRoute) === leavingView.url;
+            leavingView.historyEntryId = showsOwnEntry ? this.navCtrl.getCurrentHistoryEntryId() : undefined;
+        };
+        enteringView.historyEntryId = this.navCtrl.getPendingHistoryEntryId();
+        const reused = this.views.includes(enteringView);
+        const views = this.insertView(enteringView, direction);
+        // Trigger change detection before transition starts
+        // This will call ngOnInit() the first time too, just after the view
+        // was attached to the dom, but BEFORE the transition starts
+        if (!reused) {
+            enteringView.ref.changeDetectorRef.detectChanges();
+        };
+        /**
+         * If we are going back from a page that
+         * was presented using a custom animation
+         * we should default to using that
+         * unless the developer explicitly
+         * provided another animation.
+         */
+        const customAnimation = enteringView.animationBuilder;
+        if (animationBuilder === undefined && direction === 'back' && !tabSwitch && customAnimation !== undefined) {
+            animationBuilder = customAnimation;
+        };
+        /**
+         * Save any custom animation so that navigating
+         * back will use this custom animation by default.
+         */
+        if (leavingView) {
+            leavingView.animationBuilder = animationBuilder;
+        };
+        // Wait until previous transitions finish
+        return this.zone.runOutsideAngular(() => {
+            return this.wait(() => {
+                // disconnect leaving page from change detection to
+                // reduce jank during the page transition
+                if (leavingView) {
+                    leavingView.ref.changeDetectorRef.detach();
+                };
+                // In case the enteringView is the same as the leavingPage we need to reattach()
+                enteringView.ref.changeDetectorRef.reattach();
+                return this.transition(enteringView, leavingView, animation, this.canGoBack(1), false, animationBuilder)
+                    .then(() => cleanupAsync(enteringView, views, viewsSnapshot, this.location, this.zone))
+                    .then(() => ({
+                    enteringView,
+                    direction,
+                    animation,
+                    tabSwitch,
+                }));
+            });
+        });
+    }
+    canGoBack(deep, stackId = this.getActiveStackId()) {
+        return this.getStack(stackId).length > deep;
+    }
+    pop(deep, stackId = this.getActiveStackId()) {
+        return this.zone.run(() => {
+            /**
+             * A second pop before the router handles `location.back()` would go
+             * back another entry, so reuse the pop in progress. This runs before
+             * `consumeTransition()` so the pending pop keeps its animation.
+             */
+            if (deep === 1 && this.historyPop) {
+                return this.historyPop;
+            };
+            const views = this.getStack(stackId);
+            if (views.length <= deep) {
+                return Promise.resolve(false);
+            };
+            const view = views[views.length - deep - 1];
+            let url = view.url;
+            const viewSavedData = view.savedData;
+            if (viewSavedData) {
+                const primaryOutlet = viewSavedData.get('primary');
+                if (primaryOutlet?.route?._routerState?.snapshot.url) {
+                    url = primaryOutlet.route._routerState.snapshot.url;
+                }
+            };
+            const { animationBuilder } = this.navCtrl.consumeTransition();
+            /**
+             * Go back in history when the previous view is the entry behind this one,
+             * so browser back doesn't return here. Routes with guards navigate by URL
+             * because a canceled history navigation leaves the browser on the wrong entry.
+             */
+            const leavingView = views[views.length - 1];
+            const navigateBack = () => this.navCtrl.navigateBack(url, { ...view.savedExtras, animation: animationBuilder }).then(() => true);
+            if (deep === 1 &&
+                this.navCtrl.isPreviousHistoryEntry(view.historyEntryId) &&
+                !(0,__vite_ssr_import_2__.hasNavigationGuards)(leavingView.activatedRoute, view.activatedRoute)) {
+                return this.popInHistory(animationBuilder, navigateBack);
+            };
+            return navigateBack();
+        });
+    }
+    /**
+     * The router handles `location.back()` only after the current task ends, so
+     * a navigation in progress or started in the same task, like a `routerLink`
+     * on the same button, would win over it. Navigate by URL in that case.
+     */
+    popInHistory(animationBuilder, navigateBack) {
+        let otherNavigationStarted = this.router.getCurrentNavigation() !== null;
+        const sub = this.router.events.subscribe((ev) => {
+            if (ev instanceof __vite_ssr_import_0__.NavigationStart) {
+                otherNavigationStarted = true;
+            }
+        });
+        this.historyPop = new Promise((resolve) => {
+            setTimeout(() => {
+                sub.unsubscribe();
+                this.zone.run(() => {
+                    const navigation = otherNavigationStarted
+                        ? navigateBack()
+                        : this.navCtrl.backInHistory(animationBuilder).then(() => true);
+                    resolve(navigation);
+                });
+            });
+        }).finally(() => {
+            this.historyPop = undefined;
+        });
+        return this.historyPop;
+    }
+    startBackTransition() {
+        const leavingView = this.activeView;
+        if (leavingView) {
+            const views = this.getStack(leavingView.stackId);
+            const enteringView = views[views.length - 2];
+            const customAnimation = enteringView.animationBuilder;
+            return this.wait(() => {
+                return this.transition(enteringView, // entering view
+                leavingView, // leaving view
+                'back', this.canGoBack(2), true, customAnimation);
+            });
+        };
+        return Promise.resolve();
+    }
+    endBackTransition(shouldComplete) {
+        if (shouldComplete) {
+            this.skipTransition = true;
+            this.pop(1);
+        }
+        else if (this.activeView) {
+            cleanup(this.activeView, this.views, this.views, this.location, this.zone);
+        }
+    }
+    getLastUrl(stackId) {
+        const views = this.getStack(stackId);
+        return views.length > 0 ? views[views.length - 1] : undefined;
+    }
+    /**
+     * @internal
+     */
+    getRootUrl(stackId) {
+        const views = this.getStack(stackId);
+        return views.length > 0 ? views[0] : undefined;
+    }
+    getActiveStackId() {
+        return this.activeView ? this.activeView.stackId : undefined;
+    }
+    /**
+     * @internal
+     */
+    getActiveView() {
+        return this.activeView;
+    }
+    hasRunningTask() {
+        return this.runningTask !== undefined;
+    }
+    destroy() {
+        this.containerEl = undefined;
+        this.views.forEach((0,__vite_ssr_import_2__.destroyView));
+        this.activeView = undefined;
+        this.views = [];
+    }
+    getStack(stackId) {
+        return this.views.filter((v) => v.stackId === stackId);
+    }
+    insertView(enteringView, direction) {
+        this.activeView = enteringView;
+        this.views = (0,__vite_ssr_import_2__.insertView)(this.views, enteringView, direction);
+        return this.views.slice();
+    }
+    transition(enteringView, leavingView, direction, showGoBack, progressAnimation, animationBuilder) {
+        if (this.skipTransition) {
+            this.skipTransition = false;
+            return Promise.resolve(false);
+        };
+        if (leavingView === enteringView) {
+            return Promise.resolve(false);
+        };
+        const enteringEl = enteringView ? enteringView.element : undefined;
+        const leavingEl = leavingView ? leavingView.element : undefined;
+        const containerEl = this.containerEl;
+        if (enteringEl && enteringEl !== leavingEl) {
+            enteringEl.classList.add('ion-page');
+            enteringEl.classList.add('ion-page-invisible');
+            // containerEl is set to undefined when the stack controller is destroyed,
+            // so a transition that resolves after its outlet was destroyed must not
+            // dereference it (see destroy()).
+            if (containerEl?.commit) {
+                return containerEl.commit(enteringEl, leavingEl, {
+                    duration: direction === undefined ? 0 : undefined,
+                    direction,
+                    showGoBack,
+                    progressAnimation,
+                    animationBuilder,
+                });
+            }
+        };
+        return Promise.resolve(false);
+    }
+    async wait(task) {
+        if (this.runningTask !== undefined) {
+            await this.runningTask;
+            this.runningTask = undefined;
+        };
+        const promise = (this.runningTask = task());
+        promise.finally(() => (this.runningTask = undefined));
+        return promise;
+    }
+};
+const cleanupAsync = (activeRoute, views, viewsSnapshot, location, zone) => {
+    if (typeof requestAnimationFrame === 'function') {
+        return new Promise((resolve) => {
+            requestAnimationFrame(() => {
+                cleanup(activeRoute, views, viewsSnapshot, location, zone);
+                resolve();
+            });
+        });
+    };
+    return Promise.resolve();
+};
+const cleanup = (activeRoute, views, viewsSnapshot, location, zone) => {
+    /**
+     * Re-enter the Angular zone when destroying page components. This will allow
+     * lifecycle events (`ngOnDestroy`) to be run inside the Angular zone.
+     */
+    zone.run(() => viewsSnapshot.filter((view) => !views.includes(view)).forEach((0,__vite_ssr_import_2__.destroyView)));
+    views.forEach((view) => {
+        /**
+         * In the event that a user navigated multiple
+         * times in rapid succession, we want to make sure
+         * we don't pre-emptively detach a view while
+         * it is in mid-transition.
+         *
+         * In this instance we also do not care about query
+         * params or fragments as it will be the same view regardless
+         */
+        const locationWithoutParams = location.path().split('?')[0];
+        const locationWithoutFragment = locationWithoutParams.split('#')[0];
+        if (view !== activeRoute && view.url !== locationWithoutFragment) {
+            const element = view.element;
+            element.setAttribute('aria-hidden', 'true');
+            element.classList.add('ion-page-hidden');
+            view.ref.changeDetectorRef.detach();
+        }
+    });
+};
+                                            
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL0x1aXogRWR1YXJkby9Eb2N1bWVudHMvUHJvamV0b3MvUG9rZUFwcC9wb2tlQXBwL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2NvbW1vbi9kaXJlY3RpdmVzL25hdmlnYXRpb24vc3RhY2stY29udHJvbGxlci5qcyIseyJ1cmxzIjoiNSIsImlkcyI6IjYifSxbIjciLCI4IiwiOSJdLFtdLFsiNyIsIjgiLCI5Il0se30sIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvcm91dGVyL2Zlc20yMDIyL3JvdXRlci5tanMiLCIvbm9kZV9tb2R1bGVzL0Bpb25pYy9hbmd1bGFyL2Rpc3QvY29tbW9uL3Byb3ZpZGVycy9hbmd1bGFyLWRlbGVnYXRlLmpzIiwiL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2NvbW1vbi9kaXJlY3RpdmVzL25hdmlnYXRpb24vc3RhY2stdXRpbHMuanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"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","names":[],"ignoreList":[0],"sources":["../../../../src/common/directives/navigation/stack-controller.ts"],"sourcesContent":["import { Location } from '@angular/common';\nimport { ComponentRef, NgZone } from '@angular/core';\nimport { ActivatedRoute, NavigationStart, Router } from '@angular/router';\nimport type { AnimationBuilder, RouterDirection } from '@ionic/core/components';\n\nimport { bindLifecycleEvents } from '../../providers/angular-delegate';\nimport { NavController } from '../../providers/nav-controller';\n\nimport {\n  RouteView,\n  StackDidChangeEvent,\n  computeStackId,\n  destroyView,\n  getUrl,\n  hasNavigationGuards,\n  insertView,\n  isTabSwitch,\n  toSegments,\n} from './stack-utils';\n\n// TODO(FW-2827): types\n\nexport class StackController {\n  private views: RouteView[] = [];\n  private runningTask?: Promise<any>;\n  private historyPop?: Promise<boolean>;\n  private skipTransition = false;\n  private tabsPrefix: string[] | undefined;\n  private activeView: RouteView | undefined;\n  private nextId = 0;\n\n  constructor(\n    tabsPrefix: string | undefined,\n    private containerEl: HTMLIonRouterOutletElement,\n    private router: Router,\n    private navCtrl: NavController,\n    private zone: NgZone,\n    private location: Location\n  ) {\n    this.tabsPrefix = tabsPrefix !== undefined ? toSegments(tabsPrefix) : undefined;\n  }\n\n  createView(ref: ComponentRef<any>, activatedRoute: ActivatedRoute): RouteView {\n    const url = getUrl(this.router, activatedRoute);\n    const element = ref?.location?.nativeElement as HTMLElement;\n    const unlistenEvents = bindLifecycleEvents(this.zone, ref.changeDetectorRef, ref.instance, element);\n    return {\n      id: this.nextId++,\n      stackId: computeStackId(this.tabsPrefix, url),\n      unlistenEvents,\n      element,\n      ref,\n      url,\n      activatedRoute,\n    };\n  }\n\n  getExistingView(activatedRoute: ActivatedRoute): RouteView | undefined {\n    const activatedUrlKey = getUrl(this.router, activatedRoute);\n    const view = this.views.find((vw) => vw.url === activatedUrlKey);\n    if (view) {\n      view.ref.changeDetectorRef.reattach();\n    }\n    return view;\n  }\n\n  setActive(enteringView: RouteView): Promise<StackDidChangeEvent> {\n    const consumeResult = this.navCtrl.consumeTransition();\n    let { direction, animation, animationBuilder } = consumeResult;\n    const leavingView = this.activeView;\n    const tabSwitch = isTabSwitch(enteringView, leavingView);\n    if (tabSwitch) {\n      direction = 'back';\n      animation = undefined;\n    }\n\n    const viewsSnapshot = this.views.slice();\n\n    let currentNavigation;\n\n    const router = this.router as any;\n\n    // Angular >= 7.2.0\n    if (router.getCurrentNavigation) {\n      currentNavigation = router.getCurrentNavigation();\n\n      // Angular < 7.2.0\n    } else if (router.navigations?.value) {\n      currentNavigation = router.navigations.value;\n    }\n\n    /**\n     * If the navigation sets `replaceUrl: true`, remove the last view\n     * from the stack. The router also sets it on browser back and\n     * forward, which don't replace anything.\n     */\n    if (currentNavigation?.extras?.replaceUrl && currentNavigation.trigger !== 'popstate') {\n      if (this.views.length > 0) {\n        this.views.splice(-1, 1);\n      }\n    }\n\n    /**\n     * Child outlets can add entries while this view stays shown, so\n     * record the entry it's leaving from. Skip it when the view has no\n     * entry of its own or its URL changed in place.\n     */\n    if (leavingView) {\n      const showsOwnEntry =\n        leavingView.historyEntryId !== undefined && getUrl(this.router, leavingView.activatedRoute) === leavingView.url;\n      leavingView.historyEntryId = showsOwnEntry ? this.navCtrl.getCurrentHistoryEntryId() : undefined;\n    }\n    enteringView.historyEntryId = this.navCtrl.getPendingHistoryEntryId();\n\n    const reused = this.views.includes(enteringView);\n    const views = this.insertView(enteringView, direction);\n\n    // Trigger change detection before transition starts\n    // This will call ngOnInit() the first time too, just after the view\n    // was attached to the dom, but BEFORE the transition starts\n    if (!reused) {\n      enteringView.ref.changeDetectorRef.detectChanges();\n    }\n\n    /**\n     * If we are going back from a page that\n     * was presented using a custom animation\n     * we should default to using that\n     * unless the developer explicitly\n     * provided another animation.\n     */\n    const customAnimation = enteringView.animationBuilder;\n    if (animationBuilder === undefined && direction === 'back' && !tabSwitch && customAnimation !== undefined) {\n      animationBuilder = customAnimation;\n    }\n\n    /**\n     * Save any custom animation so that navigating\n     * back will use this custom animation by default.\n     */\n    if (leavingView) {\n      leavingView.animationBuilder = animationBuilder;\n    }\n\n    // Wait until previous transitions finish\n    return this.zone.runOutsideAngular(() => {\n      return this.wait(() => {\n        // disconnect leaving page from change detection to\n        // reduce jank during the page transition\n        if (leavingView) {\n          leavingView.ref.changeDetectorRef.detach();\n        }\n        // In case the enteringView is the same as the leavingPage we need to reattach()\n        enteringView.ref.changeDetectorRef.reattach();\n\n        return this.transition(enteringView, leavingView, animation, this.canGoBack(1), false, animationBuilder)\n          .then(() => cleanupAsync(enteringView, views, viewsSnapshot, this.location, this.zone))\n          .then(() => ({\n            enteringView,\n            direction,\n            animation,\n            tabSwitch,\n          }));\n      });\n    });\n  }\n\n  canGoBack(deep: number, stackId = this.getActiveStackId()): boolean {\n    return this.getStack(stackId).length > deep;\n  }\n\n  pop(deep: number, stackId = this.getActiveStackId()): Promise<boolean> {\n    return this.zone.run(() => {\n      /**\n       * A second pop before the router handles `location.back()` would go\n       * back another entry, so reuse the pop in progress. This runs before\n       * `consumeTransition()` so the pending pop keeps its animation.\n       */\n      if (deep === 1 && this.historyPop) {\n        return this.historyPop;\n      }\n\n      const views = this.getStack(stackId);\n      if (views.length <= deep) {\n        return Promise.resolve(false);\n      }\n      const view = views[views.length - deep - 1];\n      let url = view.url;\n\n      const viewSavedData = view.savedData;\n      if (viewSavedData) {\n        const primaryOutlet = viewSavedData.get('primary');\n        if (primaryOutlet?.route?._routerState?.snapshot.url) {\n          url = primaryOutlet.route._routerState.snapshot.url;\n        }\n      }\n      const { animationBuilder } = this.navCtrl.consumeTransition();\n\n      /**\n       * Go back in history when the previous view is the entry behind this one,\n       * so browser back doesn't return here. Routes with guards navigate by URL\n       * because a canceled history navigation leaves the browser on the wrong entry.\n       */\n      const leavingView = views[views.length - 1];\n      const navigateBack = () =>\n        this.navCtrl.navigateBack(url, { ...view.savedExtras, animation: animationBuilder }).then(() => true);\n\n      if (\n        deep === 1 &&\n        this.navCtrl.isPreviousHistoryEntry(view.historyEntryId) &&\n        !hasNavigationGuards(leavingView.activatedRoute, view.activatedRoute)\n      ) {\n        return this.popInHistory(animationBuilder, navigateBack);\n      }\n\n      return navigateBack();\n    });\n  }\n\n  /**\n   * The router handles `location.back()` only after the current task ends, so\n   * a navigation in progress or started in the same task, like a `routerLink`\n   * on the same button, would win over it. Navigate by URL in that case.\n   */\n  private popInHistory(animationBuilder: AnimationBuilder | undefined, navigateBack: () => Promise<boolean>) {\n    let otherNavigationStarted = this.router.getCurrentNavigation() !== null;\n    const sub = this.router.events.subscribe((ev) => {\n      if (ev instanceof NavigationStart) {\n        otherNavigationStarted = true;\n      }\n    });\n\n    this.historyPop = new Promise<boolean>((resolve) => {\n      setTimeout(() => {\n        sub.unsubscribe();\n        this.zone.run(() => {\n          const navigation = otherNavigationStarted\n            ? navigateBack()\n            : this.navCtrl.backInHistory(animationBuilder).then(() => true);\n          resolve(navigation);\n        });\n      });\n    }).finally(() => {\n      this.historyPop = undefined;\n    });\n    return this.historyPop;\n  }\n\n  startBackTransition(): Promise<boolean> | Promise<void> {\n    const leavingView = this.activeView;\n    if (leavingView) {\n      const views = this.getStack(leavingView.stackId);\n      const enteringView = views[views.length - 2];\n      const customAnimation = enteringView.animationBuilder;\n\n      return this.wait(() => {\n        return this.transition(\n          enteringView, // entering view\n          leavingView, // leaving view\n          'back',\n          this.canGoBack(2),\n          true,\n          customAnimation\n        );\n      });\n    }\n    return Promise.resolve();\n  }\n\n  endBackTransition(shouldComplete: boolean): void {\n    if (shouldComplete) {\n      this.skipTransition = true;\n      this.pop(1);\n    } else if (this.activeView) {\n      cleanup(this.activeView, this.views, this.views, this.location, this.zone);\n    }\n  }\n\n  getLastUrl(stackId?: string): RouteView | undefined {\n    const views = this.getStack(stackId);\n    return views.length > 0 ? views[views.length - 1] : undefined;\n  }\n\n  /**\n   * @internal\n   */\n  getRootUrl(stackId?: string): RouteView | undefined {\n    const views = this.getStack(stackId);\n    return views.length > 0 ? views[0] : undefined;\n  }\n\n  getActiveStackId(): string | undefined {\n    return this.activeView ? this.activeView.stackId : undefined;\n  }\n\n  /**\n   * @internal\n   */\n  getActiveView(): RouteView | undefined {\n    return this.activeView;\n  }\n\n  hasRunningTask(): boolean {\n    return this.runningTask !== undefined;\n  }\n\n  destroy(): void {\n    this.containerEl = undefined!;\n    this.views.forEach(destroyView);\n    this.activeView = undefined;\n    this.views = [];\n  }\n\n  private getStack(stackId: string | undefined) {\n    return this.views.filter((v) => v.stackId === stackId);\n  }\n\n  private insertView(enteringView: RouteView, direction: RouterDirection) {\n    this.activeView = enteringView;\n    this.views = insertView(this.views, enteringView, direction);\n    return this.views.slice();\n  }\n\n  private transition(\n    enteringView: RouteView | undefined,\n    leavingView: RouteView | undefined,\n    direction: 'forward' | 'back' | undefined,\n    showGoBack: boolean,\n    progressAnimation: boolean,\n    animationBuilder?: AnimationBuilder\n  ) {\n    if (this.skipTransition) {\n      this.skipTransition = false;\n      return Promise.resolve(false);\n    }\n    if (leavingView === enteringView) {\n      return Promise.resolve(false);\n    }\n    const enteringEl = enteringView ? enteringView.element : undefined;\n    const leavingEl = leavingView ? leavingView.element : undefined;\n    const containerEl = this.containerEl;\n    if (enteringEl && enteringEl !== leavingEl) {\n      enteringEl.classList.add('ion-page');\n      enteringEl.classList.add('ion-page-invisible');\n\n      // containerEl is set to undefined when the stack controller is destroyed,\n      // so a transition that resolves after its outlet was destroyed must not\n      // dereference it (see destroy()).\n      if ((containerEl as any)?.commit) {\n        return containerEl.commit(enteringEl, leavingEl, {\n          duration: direction === undefined ? 0 : undefined,\n          direction,\n          showGoBack,\n          progressAnimation,\n          animationBuilder,\n        });\n      }\n    }\n    return Promise.resolve(false);\n  }\n\n  private async wait<T>(task: () => Promise<T>): Promise<T> {\n    if (this.runningTask !== undefined) {\n      await this.runningTask;\n      this.runningTask = undefined;\n    }\n    const promise = (this.runningTask = task());\n    promise.finally(() => (this.runningTask = undefined));\n    return promise;\n  }\n}\n\nconst cleanupAsync = (\n  activeRoute: RouteView,\n  views: RouteView[],\n  viewsSnapshot: RouteView[],\n  location: Location,\n  zone: NgZone\n) => {\n  if (typeof (requestAnimationFrame as any) === 'function') {\n    return new Promise<void>((resolve) => {\n      requestAnimationFrame(() => {\n        cleanup(activeRoute, views, viewsSnapshot, location, zone);\n        resolve();\n      });\n    });\n  }\n  return Promise.resolve();\n};\n\nconst cleanup = (\n  activeRoute: RouteView,\n  views: RouteView[],\n  viewsSnapshot: RouteView[],\n  location: Location,\n  zone: NgZone\n) => {\n  /**\n   * Re-enter the Angular zone when destroying page components. This will allow\n   * lifecycle events (`ngOnDestroy`) to be run inside the Angular zone.\n   */\n  zone.run(() => viewsSnapshot.filter((view) => !views.includes(view)).forEach(destroyView));\n\n  views.forEach((view) => {\n    /**\n     * In the event that a user navigated multiple\n     * times in rapid succession, we want to make sure\n     * we don't pre-emptively detach a view while\n     * it is in mid-transition.\n     *\n     * In this instance we also do not care about query\n     * params or fragments as it will be the same view regardless\n     */\n    const locationWithoutParams = location.path().split('?')[0];\n    const locationWithoutFragment = locationWithoutParams.split('#')[0];\n\n    if (view !== activeRoute && view.url !== locationWithoutFragment) {\n      const element = view.element;\n      element.setAttribute('aria-hidden', 'true');\n      element.classList.add('ion-page-hidden');\n      view.ref.changeDetectorRef.detach();\n    }\n  });\n};\n"],"file":"/node_modules/@ionic/angular/dist/common/directives/navigation/stack-controller.js"}

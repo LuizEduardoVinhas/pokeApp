@@ -1,0 +1,30 @@
+__vite_ssr_exportName__("IonModal", () => { try { return IonModal } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["ChangeDetectionStrategy","Component"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/common/index.js", {"importedNames":["IonModal"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/common.mjs");
+
+
+
+
+const IonModalBase = __vite_ssr_import_1__.IonModal;
+class IonModal extends IonModalBase {
+    /** @nocollapse */ static ɵfac = __vite_ssr_import_2__.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_2__, type: IonModal, deps: null, target: __vite_ssr_import_2__.ɵɵFactoryTarget.Component });
+    /** @nocollapse */ static ɵcmp = __vite_ssr_import_2__.ɵɵngDeclareComponent({ minVersion: "14.0.0", version: "22.2.3", type: IonModal, isStandalone: false, selector: "ion-modal", usesInheritance: true, ngImport: __vite_ssr_import_2__, template: `<div class="ion-delegate-host ion-page" *ngIf="isCmpOpen || keepContentsMounted">
+    <ng-container [ngTemplateOutlet]="template"></ng-container>
+  </div>`, isInline: true, dependencies: [{ kind: "directive", type: __vite_ssr_import_3__.NgIf, selector: "[ngIf]", inputs: ["ngIf", "ngIfThen", "ngIfElse"] }, { kind: "directive", type: __vite_ssr_import_3__.NgTemplateOutlet, selector: "[ngTemplateOutlet]", inputs: ["ngTemplateOutletContext", "ngTemplateOutlet", "ngTemplateOutletInjector"] }], changeDetection: __vite_ssr_import_2__.ChangeDetectionStrategy.OnPush });
+};
+__vite_ssr_import_2__.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_2__, type: IonModal, decorators: [{
+            type: __vite_ssr_import_0__.Component,
+            args: [{
+                    standalone: false,
+                    selector: 'ion-modal',
+                    changeDetection: __vite_ssr_import_0__.ChangeDetectionStrategy.OnPush,
+                    template: `<div class="ion-delegate-host ion-page" *ngIf="isCmpOpen || keepContentsMounted">
+    <ng-container [ngTemplateOutlet]="template"></ng-container>
+  </div>`,
+                }]
+        }] });
+                                 
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL0x1aXogRWR1YXJkby9Eb2N1bWVudHMvUHJvamV0b3MvUG9rZUFwcC9wb2tlQXBwL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2xhenkvZGlyZWN0aXZlcy9vdmVybGF5cy9tb2RhbC5qcyIseyJ1cmxzIjoiNSIsImlkcyI6IjYifSxbIjciLCI4IiwiOSJdLFtdLFsiNyIsIjgiLCI5Il0se30sIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyIsIi9ub2RlX21vZHVsZXMvQGlvbmljL2FuZ3VsYXIvZGlzdC9jb21tb24vaW5kZXguanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvbW1vbi9mZXNtMjAyMi9jb21tb24ubWpzIl0=
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AAAA;AACA;;;;;;;;AAUM,MAAO,QAAS,SAAQ,YAAY;gKAA7B,QAAQ;iIAAR,QAAQ,gHAJT;;SAEH;;iIAEI,QAAQ;kBARpB,+BAAS;mBAAC;oBACT,UAAU,EAAE,KAAK;oBACjB,QAAQ,EAAE,WAAW;oBACrB,eAAe,EAAE,6CAAuB,CAAC,MAAM;oBAC/C,QAAQ,EAAE;;SAEH;iBACR","names":[],"ignoreList":[0],"sources":["../../../../src/lazy/directives/overlays/modal.ts"],"sourcesContent":["import { ChangeDetectionStrategy, Component } from '@angular/core';\nimport { IonModal as IonModalBase } from '@ionic/angular/common';\n\n@Component({\n  standalone: false,\n  selector: 'ion-modal',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n  template: `<div class=\"ion-delegate-host ion-page\" *ngIf=\"isCmpOpen || keepContentsMounted\">\n    <ng-container [ngTemplateOutlet]=\"template\"></ng-container>\n  </div>`,\n})\nexport class IonModal extends IonModalBase {}\n"],"file":"/node_modules/@ionic/angular/dist/lazy/directives/overlays/modal.js"}

@@ -1,0 +1,1 @@
+import{$ as g,ct as yC,z as N}from"./main-QNHCNMSM.js";var m=(()=>{let t=class t{constructor(){this.apiUrl=`https://pokeapi.co/api/v2/pokemon`,this.http=g(yC)}getPokemon(r){let i=String(r).trim().toLowerCase();return this.http.get(`${this.apiUrl}/${i}`)}};t.ɵfac=function(i){return new(i||t)},t.ɵprov=N({token:t,factory:t.ɵfac,providedIn:`root`});return t})();export{m as t};

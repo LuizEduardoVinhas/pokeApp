@@ -1,0 +1,65 @@
+__vite_ssr_exportName__("IonRouterOutlet", () => { try { return IonRouterOutlet } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["ChangeDetectionStrategy","ViewChild","ViewContainerRef","Component","Attribute","Optional","SkipSelf"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/common/index.js", {"importedNames":["IonRouterOutlet"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/common.mjs");
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs");
+
+
+
+
+
+const IonRouterOutletBase = __vite_ssr_import_1__.IonRouterOutlet;
+class IonRouterOutlet extends IonRouterOutletBase {
+    parentOutlet;
+    /**
+     * `static: true` must be set so the query results are resolved
+     * before change detection runs. Otherwise, the view container
+     * ref will be ion-router-outlet instead of ng-container, and
+     * the first view will be added as a sibling of ion-router-outlet
+     * instead of a child.
+     */
+    outletContent;
+    /**
+     * We need to pass in the correct instance of IonRouterOutlet
+     * otherwise parentOutlet will be null in a nested outlet context.
+     * This results in APIs such as NavController.pop not working
+     * in nested outlets because the parent outlet cannot be found.
+     */
+    constructor(name, tabs, commonLocation, elementRef, router, zone, activatedRoute, parentOutlet) {
+        super(name, tabs, commonLocation, elementRef, router, zone, activatedRoute, parentOutlet);
+        this.parentOutlet = parentOutlet;
+    }
+    /** @nocollapse */ static ɵfac = __vite_ssr_import_2__.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_2__, type: IonRouterOutlet, deps: [{ token: 'name', attribute: true }, { token: 'tabs', attribute: true, optional: true }, { token: __vite_ssr_import_3__.Location }, { token: __vite_ssr_import_2__.ElementRef }, { token: __vite_ssr_import_4__.Router }, { token: __vite_ssr_import_2__.NgZone }, { token: __vite_ssr_import_4__.ActivatedRoute }, { token: IonRouterOutlet, optional: true, skipSelf: true }], target: __vite_ssr_import_2__.ɵɵFactoryTarget.Component });
+    /** @nocollapse */ static ɵcmp = __vite_ssr_import_2__.ɵɵngDeclareComponent({ minVersion: "14.0.0", version: "22.2.3", type: IonRouterOutlet, isStandalone: false, selector: "ion-router-outlet", viewQueries: [{ propertyName: "outletContent", first: true, predicate: ["outletContent"], descendants: true, read: __vite_ssr_import_0__.ViewContainerRef, static: true }], usesInheritance: true, ngImport: __vite_ssr_import_2__, template: '<ng-container #outletContent><ng-content></ng-content></ng-container>', isInline: true, changeDetection: __vite_ssr_import_2__.ChangeDetectionStrategy.Default });
+};
+__vite_ssr_import_2__.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_2__, type: IonRouterOutlet, decorators: [{
+            type: __vite_ssr_import_0__.Component,
+            args: [{
+                    standalone: false,
+                    selector: 'ion-router-outlet',
+                    // Routed pages are created inside this component's own view, so an OnPush
+                    // outlet would leave them unreachable from a tick under Zone.js.
+                    // eslint-disable-next-line @angular-eslint/prefer-on-push-component-change-detection
+                    changeDetection: __vite_ssr_import_0__.ChangeDetectionStrategy.Default,
+                    template: '<ng-container #outletContent><ng-content></ng-content></ng-container>',
+                }]
+        }], ctorParameters: () => [{ type: undefined, decorators: [{
+                    type: __vite_ssr_import_0__.Attribute,
+                    args: ['name']
+                }] }, { type: undefined, decorators: [{
+                    type: __vite_ssr_import_0__.Optional
+                }, {
+                    type: __vite_ssr_import_0__.Attribute,
+                    args: ['tabs']
+                }] }, { type: __vite_ssr_import_3__.Location }, { type: __vite_ssr_import_2__.ElementRef }, { type: __vite_ssr_import_4__.Router }, { type: __vite_ssr_import_2__.NgZone }, { type: __vite_ssr_import_4__.ActivatedRoute }, { type: IonRouterOutlet, decorators: [{
+                    type: __vite_ssr_import_0__.SkipSelf
+                }, {
+                    type: __vite_ssr_import_0__.Optional
+                }] }], propDecorators: { outletContent: [{
+                type: __vite_ssr_import_0__.ViewChild,
+                args: ['outletContent', { read: __vite_ssr_import_0__.ViewContainerRef, static: true }]
+            }] } });
+                                             
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL0x1aXogRWR1YXJkby9Eb2N1bWVudHMvUHJvamV0b3MvUG9rZUFwcC9wb2tlQXBwL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2xhenkvZGlyZWN0aXZlcy9uYXZpZ2F0aW9uL2lvbi1yb3V0ZXItb3V0bGV0LmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiXSxbXSxbIjciLCI4IiwiOSIsIjEwIl0se30sIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyIsIi9ub2RlX21vZHVsZXMvQGlvbmljL2FuZ3VsYXIvZGlzdC9jb21tb24vaW5kZXguanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvbW1vbi9mZXNtMjAyMi9jb21tb24ubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9yb3V0ZXIvZmVzbTIwMjIvcm91dGVyLm1qcyJd
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AACA;AAYA;;;;;;;;;;AAWM,MAAO,eAAgB,SAAQ,mBAAmB;IAwBnB;IAvBnC;;;;;;;IAOsE,aAAa;IAEnF;;;;;;IAMA,YACqB,IAAY,EACA,IAAY,EAC3C,cAAwB,EACxB,UAAsB,EACtB,MAAc,EACd,IAAY,EACZ,cAA8B,EACG,YAA8B;QAE/D,KAAK,CAAC,IAAI,EAAE,IAAI,EAAE,cAAc,EAAE,UAAU,EAAE,MAAM,EAAE,IAAI,EAAE,cAAc,EAAE,YAAY,CAAC;QAFxD,iBAAY,GAAZ,YAAY;IAG/C;gKA3BW,eAAe,kBAiBb,MAAM,8BACM,MAAM;iIAlBpB,eAAe,yKAQU,sCAAgB,qFAV1C,uEAAuE;;iIAEtE,eAAe;kBAT3B,+BAAS;mBAAC;oBACT,UAAU,EAAE,KAAK;oBACjB,QAAQ,EAAE,mBAAmB;oBAC7B;oBACA;oBACA;oBACA,eAAe,EAAE,6CAAuB,CAAC,OAAO;oBAChD,QAAQ,EAAE,uEAAuE;iBAClF;;0BAkBI,+BAAS;2BAAC,MAAM;;0BAChB;;0BAAY,+BAAS;2BAAC,MAAM;;0BAM5B;;0BAAY;;sBAhBd,+BAAS;uBAAC,eAAe,EAAE,EAAE,IAAI,EAAE,sCAAgB,EAAE,MAAM,EAAE,IAAI,EAAE","names":[],"ignoreList":[0],"sources":["../../../../src/lazy/directives/navigation/ion-router-outlet.ts"],"sourcesContent":["import { Location } from '@angular/common';\nimport {\n  ChangeDetectionStrategy,\n  ViewChild,\n  ViewContainerRef,\n  Component,\n  Attribute,\n  Optional,\n  SkipSelf,\n  ElementRef,\n  NgZone,\n} from '@angular/core';\nimport { Router, ActivatedRoute } from '@angular/router';\nimport { IonRouterOutlet as IonRouterOutletBase } from '@ionic/angular/common';\n\n@Component({\n  standalone: false,\n  selector: 'ion-router-outlet',\n  // Routed pages are created inside this component's own view, so an OnPush\n  // outlet would leave them unreachable from a tick under Zone.js.\n  // eslint-disable-next-line @angular-eslint/prefer-on-push-component-change-detection\n  changeDetection: ChangeDetectionStrategy.Default,\n  template: '<ng-container #outletContent><ng-content></ng-content></ng-container>',\n})\nexport class IonRouterOutlet extends IonRouterOutletBase {\n  /**\n   * `static: true` must be set so the query results are resolved\n   * before change detection runs. Otherwise, the view container\n   * ref will be ion-router-outlet instead of ng-container, and\n   * the first view will be added as a sibling of ion-router-outlet\n   * instead of a child.\n   */\n  @ViewChild('outletContent', { read: ViewContainerRef, static: true }) outletContent: ViewContainerRef;\n\n  /**\n   * We need to pass in the correct instance of IonRouterOutlet\n   * otherwise parentOutlet will be null in a nested outlet context.\n   * This results in APIs such as NavController.pop not working\n   * in nested outlets because the parent outlet cannot be found.\n   */\n  constructor(\n    @Attribute('name') name: string,\n    @Optional() @Attribute('tabs') tabs: string,\n    commonLocation: Location,\n    elementRef: ElementRef,\n    router: Router,\n    zone: NgZone,\n    activatedRoute: ActivatedRoute,\n    @SkipSelf() @Optional() readonly parentOutlet?: IonRouterOutlet\n  ) {\n    super(name, tabs, commonLocation, elementRef, router, zone, activatedRoute, parentOutlet);\n  }\n}\n"],"file":"/node_modules/@ionic/angular/dist/lazy/directives/navigation/ion-router-outlet.js"}

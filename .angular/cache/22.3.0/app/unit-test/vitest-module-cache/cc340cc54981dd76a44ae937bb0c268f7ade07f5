@@ -1,0 +1,102 @@
+__vite_ssr_exportName__("BooleanValueAccessor", () => { try { return __vite_ssr_import_0__.BooleanValueAccessorDirective } catch {} });
+__vite_ssr_exportName__("NumericValueAccessor", () => { try { return __vite_ssr_import_1__.NumericValueAccessorDirective } catch {} });
+__vite_ssr_exportName__("SelectValueAccessor", () => { try { return __vite_ssr_import_2__.SelectValueAccessorDirective } catch {} });
+__vite_ssr_exportName__("TextValueAccessor", () => { try { return __vite_ssr_import_3__.TextValueAccessorDirective } catch {} });
+__vite_ssr_exportName__("IonTabs", () => { try { return __vite_ssr_import_4__.IonTabs } catch {} });
+__vite_ssr_exportName__("IonBackButton", () => { try { return __vite_ssr_import_5__.IonBackButton } catch {} });
+__vite_ssr_exportName__("IonNav", () => { try { return __vite_ssr_import_6__.IonNav } catch {} });
+__vite_ssr_exportName__("IonRouterOutlet", () => { try { return __vite_ssr_import_7__.IonRouterOutlet } catch {} });
+__vite_ssr_exportName__("RouterLinkDelegate", () => { try { return __vite_ssr_import_8__.RouterLinkDelegateDirective } catch {} });
+__vite_ssr_exportName__("RouterLinkWithHrefDelegate", () => { try { return __vite_ssr_import_8__.RouterLinkWithHrefDelegateDirective } catch {} });
+__vite_ssr_exportName__("IonModal", () => { try { return __vite_ssr_import_9__.IonModal } catch {} });
+__vite_ssr_exportName__("IonPopover", () => { try { return __vite_ssr_import_10__.IonPopover } catch {} });
+__vite_ssr_exportName__("DomController", () => { try { return __vite_ssr_import_13__.DomController } catch {} });
+__vite_ssr_exportName__("NavController", () => { try { return __vite_ssr_import_13__.NavController } catch {} });
+__vite_ssr_exportName__("Config", () => { try { return __vite_ssr_import_13__.Config } catch {} });
+__vite_ssr_exportName__("Platform", () => { try { return __vite_ssr_import_13__.Platform } catch {} });
+__vite_ssr_exportName__("AngularDelegate", () => { try { return __vite_ssr_import_13__.AngularDelegate } catch {} });
+__vite_ssr_exportName__("NavParams", () => { try { return __vite_ssr_import_13__.NavParams } catch {} });
+__vite_ssr_exportName__("IonicRouteStrategy", () => { try { return __vite_ssr_import_13__.IonicRouteStrategy } catch {} });
+__vite_ssr_exportName__("IonModalToken", () => { try { return __vite_ssr_import_13__.IonModalToken } catch {} });
+__vite_ssr_exportName__("AlertController", () => { try { return __vite_ssr_import_14__.AlertController } catch {} });
+__vite_ssr_exportName__("AnimationController", () => { try { return __vite_ssr_import_15__.AnimationController } catch {} });
+__vite_ssr_exportName__("ActionSheetController", () => { try { return __vite_ssr_import_16__.ActionSheetController } catch {} });
+__vite_ssr_exportName__("GestureController", () => { try { return __vite_ssr_import_17__.GestureController } catch {} });
+__vite_ssr_exportName__("LoadingController", () => { try { return __vite_ssr_import_18__.LoadingController } catch {} });
+__vite_ssr_exportName__("MenuController", () => { try { return __vite_ssr_import_19__.MenuController } catch {} });
+__vite_ssr_exportName__("ModalController", () => { try { return __vite_ssr_import_20__.ModalController } catch {} });
+__vite_ssr_exportName__("PopoverController", () => { try { return __vite_ssr_import_21__.PopoverController } catch {} });
+__vite_ssr_exportName__("ToastController", () => { try { return __vite_ssr_import_22__.ToastController } catch {} });
+__vite_ssr_exportName__("IonicModule", () => { try { return __vite_ssr_import_23__.IonicModule } catch {} });
+__vite_ssr_exportName__("createAnimation", () => { try { return __vite_ssr_import_24__.createAnimation } catch {} });
+__vite_ssr_exportName__("createGesture", () => { try { return __vite_ssr_import_24__.createGesture } catch {} });
+__vite_ssr_exportName__("iosTransitionAnimation", () => { try { return __vite_ssr_import_24__.iosTransitionAnimation } catch {} });
+__vite_ssr_exportName__("mdTransitionAnimation", () => { try { return __vite_ssr_import_24__.mdTransitionAnimation } catch {} });
+__vite_ssr_exportName__("IonicSlides", () => { try { return __vite_ssr_import_24__.IonicSlides } catch {} });
+__vite_ssr_exportName__("getPlatforms", () => { try { return __vite_ssr_import_24__.getPlatforms } catch {} });
+__vite_ssr_exportName__("isPlatform", () => { try { return __vite_ssr_import_24__.isPlatform } catch {} });
+__vite_ssr_exportName__("getTimeGivenProgression", () => { try { return __vite_ssr_import_24__.getTimeGivenProgression } catch {} });
+__vite_ssr_exportName__("getIonPageElement", () => { try { return __vite_ssr_import_24__.getIonPageElement } catch {} });
+__vite_ssr_exportName__("IonicSafeString", () => { try { return __vite_ssr_import_24__.IonicSafeString } catch {} });
+__vite_ssr_exportName__("openURL", () => { try { return __vite_ssr_import_24__.openURL } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/directives/control-value-accessors/boolean-value-accessor.js", {"importedNames":["BooleanValueAccessorDirective"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/directives/control-value-accessors/numeric-value-accessor.js", {"importedNames":["NumericValueAccessorDirective"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/directives/control-value-accessors/select-value-accessor.js", {"importedNames":["SelectValueAccessorDirective"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/directives/control-value-accessors/text-value-accessor.js", {"importedNames":["TextValueAccessorDirective"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/directives/navigation/ion-tabs.js", {"importedNames":["IonTabs"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/directives/navigation/ion-back-button.js", {"importedNames":["IonBackButton"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/directives/navigation/ion-nav.js", {"importedNames":["IonNav"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/directives/navigation/ion-router-outlet.js", {"importedNames":["IonRouterOutlet"]});
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/directives/navigation/router-link-delegate.js", {"importedNames":["RouterLinkDelegateDirective","RouterLinkWithHrefDelegateDirective"]});
+const __vite_ssr_import_9__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/directives/overlays/modal.js", {"importedNames":["IonModal"]});
+const __vite_ssr_import_10__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/directives/overlays/popover.js", {"importedNames":["IonPopover"]});
+const __vite_ssr_import_11__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/directives/proxies.js");
+__vite_ssr_exportAll__(__vite_ssr_import_11__);
+const __vite_ssr_import_12__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/directives/validators/index.js");
+__vite_ssr_exportAll__(__vite_ssr_import_12__);
+const __vite_ssr_import_13__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/common/index.js", {"importedNames":["DomController","NavController","Config","Platform","AngularDelegate","NavParams","IonicRouteStrategy","IonModalToken"]});
+const __vite_ssr_import_14__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/providers/alert-controller.js", {"importedNames":["AlertController"]});
+const __vite_ssr_import_15__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/providers/animation-controller.js", {"importedNames":["AnimationController"]});
+const __vite_ssr_import_16__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/providers/action-sheet-controller.js", {"importedNames":["ActionSheetController"]});
+const __vite_ssr_import_17__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/providers/gesture-controller.js", {"importedNames":["GestureController"]});
+const __vite_ssr_import_18__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/providers/loading-controller.js", {"importedNames":["LoadingController"]});
+const __vite_ssr_import_19__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/providers/menu-controller.js", {"importedNames":["MenuController"]});
+const __vite_ssr_import_20__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/providers/modal-controller.js", {"importedNames":["ModalController"]});
+const __vite_ssr_import_21__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/providers/popover-controller.js", {"importedNames":["PopoverController"]});
+const __vite_ssr_import_22__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/providers/toast-controller.js", {"importedNames":["ToastController"]});
+const __vite_ssr_import_23__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/ionic-module.js", {"importedNames":["IonicModule"]});
+const __vite_ssr_import_24__ = await __vite_ssr_import__("/node_modules/@ionic/core/dist/index.js", {"importedNames":["createAnimation","createGesture","iosTransitionAnimation","mdTransitionAnimation","IonicSlides","getPlatforms","isPlatform","getTimeGivenProgression","getIonPageElement","IonicSafeString","openURL"]});
+// DIRECTIVES
+
+
+
+
+
+
+
+
+
+
+
+
+
+// PROVIDERS
+
+
+
+
+
+
+
+
+
+
+/*
+ * PACKAGE MODULE
+ * TODO(FW-7617): Remove the `IonicModule` export once the deprecated module is removed.
+ */
+
+
+                                 
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL0x1aXogRWR1YXJkby9Eb2N1bWVudHMvUHJvamV0b3MvUG9rZUFwcC9wb2tlQXBwL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2xhenkvaW5kZXguanMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3IiwiOCIsIjkiLCIxMCIsIjExIiwiMTIiLCIxMyIsIjE0IiwiMTUiLCIxNiIsIjE3IiwiMTgiLCIxOSIsIjIwIiwiMjEiLCIyMiIsIjIzIiwiMjQiLCIyNSIsIjI2IiwiMjciLCIyOCIsIjI5IiwiMzAiLCIzMSJdLFtdLFsiNyIsIjgiLCI5IiwiMTAiLCIxMSIsIjEyIiwiMTMiLCIxNCIsIjE1IiwiMTYiLCIxNyIsIjE4IiwiMTkiLCIyMCIsIjIxIiwiMjIiLCIyMyIsIjI0IiwiMjUiLCIyNiIsIjI3IiwiMjgiLCIyOSIsIjMwIiwiMzEiXSx7fSwiL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2xhenkvZGlyZWN0aXZlcy9jb250cm9sLXZhbHVlLWFjY2Vzc29ycy9ib29sZWFuLXZhbHVlLWFjY2Vzc29yLmpzIiwiL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2xhenkvZGlyZWN0aXZlcy9jb250cm9sLXZhbHVlLWFjY2Vzc29ycy9udW1lcmljLXZhbHVlLWFjY2Vzc29yLmpzIiwiL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2xhenkvZGlyZWN0aXZlcy9jb250cm9sLXZhbHVlLWFjY2Vzc29ycy9zZWxlY3QtdmFsdWUtYWNjZXNzb3IuanMiLCIvbm9kZV9tb2R1bGVzL0Bpb25pYy9hbmd1bGFyL2Rpc3QvbGF6eS9kaXJlY3RpdmVzL2NvbnRyb2wtdmFsdWUtYWNjZXNzb3JzL3RleHQtdmFsdWUtYWNjZXNzb3IuanMiLCIvbm9kZV9tb2R1bGVzL0Bpb25pYy9hbmd1bGFyL2Rpc3QvbGF6eS9kaXJlY3RpdmVzL25hdmlnYXRpb24vaW9uLXRhYnMuanMiLCIvbm9kZV9tb2R1bGVzL0Bpb25pYy9hbmd1bGFyL2Rpc3QvbGF6eS9kaXJlY3RpdmVzL25hdmlnYXRpb24vaW9uLWJhY2stYnV0dG9uLmpzIiwiL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2xhenkvZGlyZWN0aXZlcy9uYXZpZ2F0aW9uL2lvbi1uYXYuanMiLCIvbm9kZV9tb2R1bGVzL0Bpb25pYy9hbmd1bGFyL2Rpc3QvbGF6eS9kaXJlY3RpdmVzL25hdmlnYXRpb24vaW9uLXJvdXRlci1vdXRsZXQuanMiLCIvbm9kZV9tb2R1bGVzL0Bpb25pYy9hbmd1bGFyL2Rpc3QvbGF6eS9kaXJlY3RpdmVzL25hdmlnYXRpb24vcm91dGVyLWxpbmstZGVsZWdhdGUuanMiLCIvbm9kZV9tb2R1bGVzL0Bpb25pYy9hbmd1bGFyL2Rpc3QvbGF6eS9kaXJlY3RpdmVzL292ZXJsYXlzL21vZGFsLmpzIiwiL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2xhenkvZGlyZWN0aXZlcy9vdmVybGF5cy9wb3BvdmVyLmpzIiwiL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2xhenkvZGlyZWN0aXZlcy9wcm94aWVzLmpzIiwiL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2xhenkvZGlyZWN0aXZlcy92YWxpZGF0b3JzL2luZGV4LmpzIiwiL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2NvbW1vbi9pbmRleC5qcyIsIi9ub2RlX21vZHVsZXMvQGlvbmljL2FuZ3VsYXIvZGlzdC9sYXp5L3Byb3ZpZGVycy9hbGVydC1jb250cm9sbGVyLmpzIiwiL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2xhenkvcHJvdmlkZXJzL2FuaW1hdGlvbi1jb250cm9sbGVyLmpzIiwiL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2xhenkvcHJvdmlkZXJzL2FjdGlvbi1zaGVldC1jb250cm9sbGVyLmpzIiwiL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2xhenkvcHJvdmlkZXJzL2dlc3R1cmUtY29udHJvbGxlci5qcyIsIi9ub2RlX21vZHVsZXMvQGlvbmljL2FuZ3VsYXIvZGlzdC9sYXp5L3Byb3ZpZGVycy9sb2FkaW5nLWNvbnRyb2xsZXIuanMiLCIvbm9kZV9tb2R1bGVzL0Bpb25pYy9hbmd1bGFyL2Rpc3QvbGF6eS9wcm92aWRlcnMvbWVudS1jb250cm9sbGVyLmpzIiwiL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2xhenkvcHJvdmlkZXJzL21vZGFsLWNvbnRyb2xsZXIuanMiLCIvbm9kZV9tb2R1bGVzL0Bpb25pYy9hbmd1bGFyL2Rpc3QvbGF6eS9wcm92aWRlcnMvcG9wb3Zlci1jb250cm9sbGVyLmpzIiwiL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2xhenkvcHJvdmlkZXJzL3RvYXN0LWNvbnRyb2xsZXIuanMiLCIvbm9kZV9tb2R1bGVzL0Bpb25pYy9hbmd1bGFyL2Rpc3QvbGF6eS9pb25pYy1tb2R1bGUuanMiLCIvbm9kZV9tb2R1bGVzL0Bpb25pYy9jb3JlL2Rpc3QvaW5kZXguanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;AACA;AACA;AACA;AACA;AACA;AACA;AACA;AACA;AACA;AAKA;AACA;AACA;;AACA;;AAGA;AAeA;AACA;AACA;AACA;AACA;AACA;AACA;AACA;AACA;AAMA;AAEA;AAnDA;;;;;;;;;;;;;;AAmBA;;;;;;;;;;;AA0BA","names":[],"ignoreList":[0],"sources":["../../src/lazy/index.ts"],"sourcesContent":["// DIRECTIVES\nexport { BooleanValueAccessorDirective as BooleanValueAccessor } from './directives/control-value-accessors/boolean-value-accessor';\nexport { NumericValueAccessorDirective as NumericValueAccessor } from './directives/control-value-accessors/numeric-value-accessor';\nexport { SelectValueAccessorDirective as SelectValueAccessor } from './directives/control-value-accessors/select-value-accessor';\nexport { TextValueAccessorDirective as TextValueAccessor } from './directives/control-value-accessors/text-value-accessor';\nexport { IonTabs } from './directives/navigation/ion-tabs';\nexport { IonBackButton } from './directives/navigation/ion-back-button';\nexport { IonNav } from './directives/navigation/ion-nav';\nexport { IonRouterOutlet } from './directives/navigation/ion-router-outlet';\nexport {\n  RouterLinkDelegateDirective as RouterLinkDelegate,\n  RouterLinkWithHrefDelegateDirective as RouterLinkWithHrefDelegate,\n} from './directives/navigation/router-link-delegate';\n\nexport { IonModal } from './directives/overlays/modal';\nexport { IonPopover } from './directives/overlays/popover';\nexport * from './directives/proxies';\nexport * from './directives/validators';\n\n// PROVIDERS\nexport {\n  DomController,\n  NavController,\n  Config,\n  Platform,\n  AngularDelegate,\n  NavParams,\n  IonicRouteStrategy,\n  IonModalToken,\n  ViewWillEnter,\n  ViewWillLeave,\n  ViewDidEnter,\n  ViewDidLeave,\n} from '@ionic/angular/common';\nexport type { ModalOptions, PopoverOptions } from '@ionic/angular/common';\nexport { AlertController } from './providers/alert-controller';\nexport { AnimationController } from './providers/animation-controller';\nexport { ActionSheetController } from './providers/action-sheet-controller';\nexport { GestureController } from './providers/gesture-controller';\nexport { LoadingController } from './providers/loading-controller';\nexport { MenuController } from './providers/menu-controller';\nexport { ModalController } from './providers/modal-controller';\nexport { PopoverController } from './providers/popover-controller';\nexport { ToastController } from './providers/toast-controller';\n\n/*\n * PACKAGE MODULE\n * TODO(FW-7617): Remove the `IonicModule` export once the deprecated module is removed.\n */\nexport { IonicModule } from './ionic-module';\n\nexport {\n  // UTILS\n  createAnimation,\n  createGesture,\n  iosTransitionAnimation,\n  mdTransitionAnimation,\n  IonicSlides,\n  getPlatforms,\n  isPlatform,\n  getTimeGivenProgression,\n  getIonPageElement,\n  // TYPES\n  Animation,\n  AnimationBuilder,\n  AnimationCallbackOptions,\n  AnimationDirection,\n  AnimationFill,\n  AnimationKeyFrames,\n  AnimationLifecycle,\n  Gesture,\n  GestureConfig,\n  GestureDetail,\n  NavComponentWithProps,\n  SpinnerTypes,\n  AccordionGroupCustomEvent,\n  AccordionGroupChangeEventDetail,\n  BreadcrumbCustomEvent,\n  BreadcrumbCollapsedClickEventDetail,\n  ActionSheetOptions,\n  ActionSheetButton,\n  AlertOptions,\n  AlertInput,\n  AlertButton,\n  BackButtonEvent,\n  CheckboxCustomEvent,\n  CheckboxChangeEventDetail,\n  DatetimeCustomEvent,\n  DatetimeChangeEventDetail,\n  InfiniteScrollCustomEvent,\n  InputCustomEvent,\n  InputChangeEventDetail,\n  InputOtpCustomEvent,\n  InputOtpChangeEventDetail,\n  InputOtpCompleteEventDetail,\n  InputOtpInputEventDetail,\n  // TODO(FW-6590): Remove the next two lines once the deprecated event is removed\n  ItemReorderEventDetail,\n  ItemReorderCustomEvent,\n  ItemSlidingCustomEvent,\n  IonicSafeString,\n  LoadingOptions,\n  MenuCustomEvent,\n  ModalDragEventDetail,\n  NavCustomEvent,\n  PlatformConfig,\n  RadioGroupCustomEvent,\n  RadioGroupChangeEventDetail,\n  RangeCustomEvent,\n  RangeChangeEventDetail,\n  RangeKnobMoveStartEventDetail,\n  RangeKnobMoveEndEventDetail,\n  RefresherCustomEvent,\n  RefresherEventDetail,\n  RefresherPullEndCustomEvent,\n  RefresherPullEndEventDetail,\n  ReorderMoveCustomEvent,\n  ReorderMoveEventDetail,\n  ReorderEndCustomEvent,\n  ReorderEndEventDetail,\n  RouterEventDetail,\n  RouterCustomEvent,\n  ScrollBaseCustomEvent,\n  ScrollBaseDetail,\n  ScrollDetail,\n  ScrollCustomEvent,\n  SearchbarCustomEvent,\n  SearchbarChangeEventDetail,\n  SearchbarInputEventDetail,\n  SegmentChangeEventDetail,\n  SegmentCustomEvent,\n  SegmentValue,\n  SelectChangeEventDetail,\n  SelectCustomEvent,\n  TabsCustomEvent,\n  TextareaChangeEventDetail,\n  TextareaCustomEvent,\n  ToastOptions,\n  ToastButton,\n  ToastLayout,\n  ToggleChangeEventDetail,\n  ToggleCustomEvent,\n  TransitionOptions,\n  openURL,\n} from '@ionic/core';\n"],"file":"/node_modules/@ionic/angular/dist/lazy/index.js"}

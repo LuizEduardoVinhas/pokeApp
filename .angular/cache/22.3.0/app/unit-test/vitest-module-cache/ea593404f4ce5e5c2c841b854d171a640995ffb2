@@ -1,0 +1,241 @@
+__vite_ssr_exportName__("IonModalToken", () => { try { return IonModalToken } catch {} });
+__vite_ssr_exportName__("AngularDelegate", () => { try { return AngularDelegate } catch {} });
+__vite_ssr_exportName__("AngularFrameworkDelegate", () => { try { return AngularFrameworkDelegate } catch {} });
+__vite_ssr_exportName__("attachView", () => { try { return attachView } catch {} });
+__vite_ssr_exportName__("bindLifecycleEvents", () => { try { return bindLifecycleEvents } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["ApplicationRef","createComponent","inject","Injectable","InjectionToken","Injector","NgZone"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@ionic/core/components/index.js", {"importedNames":["LIFECYCLE_DID_ENTER","LIFECYCLE_DID_LEAVE","LIFECYCLE_WILL_ENTER","LIFECYCLE_WILL_LEAVE","LIFECYCLE_WILL_UNLOAD"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/common/directives/navigation/nav-params.js", {"importedNames":["NavParams"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/common/providers/config.js", {"importedNames":["ConfigToken"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+
+
+
+// Token for injecting the modal element
+const IonModalToken = new __vite_ssr_import_0__.InjectionToken('IonModalToken');
+// TODO(FW-2827): types
+class AngularDelegate {
+    zone = (0,__vite_ssr_import_0__.inject)((0,__vite_ssr_import_0__.NgZone));
+    applicationRef = (0,__vite_ssr_import_0__.inject)((0,__vite_ssr_import_0__.ApplicationRef));
+    config = (0,__vite_ssr_import_0__.inject)((0,__vite_ssr_import_3__.ConfigToken));
+    create(environmentInjector, injector, elementReferenceKey, customInjector) {
+        return new AngularFrameworkDelegate(environmentInjector, injector, this.applicationRef, this.zone, elementReferenceKey, this.config.useSetInputAPI ?? false, customInjector);
+    }
+    /** @nocollapse */ static ɵfac = __vite_ssr_import_4__.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_4__, type: AngularDelegate, deps: [], target: __vite_ssr_import_4__.ɵɵFactoryTarget.Injectable });
+    /** @nocollapse */ static ɵprov = __vite_ssr_import_4__.ɵɵngDeclareInjectable({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_4__, type: AngularDelegate });
+};
+__vite_ssr_import_4__.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_4__, type: AngularDelegate, decorators: [{
+            type: __vite_ssr_import_0__.Injectable
+        }] });
+class AngularFrameworkDelegate {
+    environmentInjector;
+    injector;
+    applicationRef;
+    zone;
+    elementReferenceKey;
+    enableSignalsSupport;
+    customInjector;
+    elRefMap = new WeakMap();
+    elEventsMap = new WeakMap();
+    constructor(environmentInjector, injector, applicationRef, zone, elementReferenceKey, enableSignalsSupport, customInjector) {
+        this.environmentInjector = environmentInjector;
+        this.injector = injector;
+        this.applicationRef = applicationRef;
+        this.zone = zone;
+        this.elementReferenceKey = elementReferenceKey;
+        this.enableSignalsSupport = enableSignalsSupport;
+        this.customInjector = customInjector;
+    }
+    attachViewToDom(container, component, params, cssClasses) {
+        return this.zone.run(() => {
+            return new Promise((resolve) => {
+                const componentProps = {
+                    ...params,
+                };
+                /**
+                 * Ionic Angular passes a reference to a modal
+                 * or popover that can be accessed using a
+                 * variable in the overlay component. If
+                 * elementReferenceKey is defined, then we should
+                 * pass a reference to the component using
+                 * elementReferenceKey as the key.
+                 */
+                if (this.elementReferenceKey !== undefined) {
+                    componentProps[this.elementReferenceKey] = container;
+                };
+                const el = attachView(this.zone, this.environmentInjector, this.injector, this.applicationRef, this.elRefMap, this.elEventsMap, container, component, componentProps, cssClasses, this.elementReferenceKey, this.enableSignalsSupport, this.customInjector);
+                resolve(el);
+            });
+        });
+    }
+    removeViewFromDom(_container, component) {
+        return this.zone.run(() => {
+            return new Promise((resolve) => {
+                const componentRef = this.elRefMap.get(component);
+                if (componentRef) {
+                    componentRef.destroy();
+                    this.elRefMap.delete(component);
+                    const unbindEvents = this.elEventsMap.get(component);
+                    if (unbindEvents) {
+                        unbindEvents();
+                        this.elEventsMap.delete(component);
+                    }
+                };
+                resolve();
+            });
+        });
+    }
+};
+const attachView = (zone, environmentInjector, injector, applicationRef, elRefMap, elEventsMap, container, component, params, cssClasses, elementReferenceKey, enableSignalsSupport, customInjector) => {
+    /**
+     * Wraps the injector with a custom injector that
+     * provides NavParams to the component.
+     *
+     * NavParams is a legacy feature from Ionic v3 that allows
+     * Angular developers to provide data to a component
+     * and access it by providing NavParams as a dependency
+     * in the constructor.
+     *
+     * The modern approach is to access the data directly
+     * from the component's class instance.
+     */
+    const providers = getProviders(params);
+    // If this is an ion-modal, provide the modal element as an injectable
+    // so components inside the modal can inject it directly
+    if (container.tagName.toLowerCase() === 'ion-modal') {
+        providers.push({
+            provide: IonModalToken,
+            useValue: container,
+        });
+    };
+    const childInjector = __vite_ssr_import_0__.Injector.create({
+        providers,
+        parent: customInjector ?? injector,
+    });
+    const componentRef = (0,__vite_ssr_import_0__.createComponent)(component, {
+        environmentInjector,
+        elementInjector: childInjector,
+    });
+    const instance = componentRef.instance;
+    const hostElement = componentRef.location.nativeElement;
+    if (params) {
+        /**
+         * For modals and popovers, a reference to the component is
+         * added to `params` during the call to attachViewToDom. If
+         * a reference using this name is already set, this means
+         * the app is trying to use the name as a component prop,
+         * which will cause collisions.
+         */
+        if (elementReferenceKey && instance[elementReferenceKey] !== undefined) {
+            console.error(`[Ionic Error]: ${elementReferenceKey} is a reserved property when using ${container.tagName.toLowerCase()}. Rename or remove the "${elementReferenceKey}" property from ${component.name}.`);
+        };
+        /**
+         * Angular 14.1 added support for setInput
+         * so we need to fall back to Object.assign
+         * for Angular 14.0.
+         */
+        if (enableSignalsSupport === true && componentRef.setInput !== undefined) {
+            const { modal, popover, ...otherParams } = params;
+            /**
+             * Any key/value pairs set in componentProps
+             * must be set as inputs on the component instance.
+             */
+            for (const key in otherParams) {
+                componentRef.setInput(key, otherParams[key]);
+            };
+            /**
+             * Using setInput will cause an error when
+             * setting modal/popover on a component that
+             * does not define them as an input. For backwards
+             * compatibility purposes we fall back to using
+             * Object.assign for these properties.
+             */
+            if (modal !== undefined) {
+                Object.assign(instance, { modal });
+            };
+            if (popover !== undefined) {
+                Object.assign(instance, { popover });
+            }
+        }
+        else {
+            Object.assign(instance, params);
+        }
+    };
+    if (cssClasses) {
+        for (const cssClass of cssClasses) {
+            hostElement.classList.add(cssClass);
+        }
+    };
+    const unbindEvents = bindLifecycleEvents(zone, componentRef.changeDetectorRef, instance, hostElement);
+    container.appendChild(hostElement);
+    applicationRef.attachView(componentRef.hostView);
+    /**
+     * Run change detection on the freshly attached view so Angular's init hooks
+     * (`ngOnInit`, `ngAfterViewInit`) fire and template bindings (e.g.
+     * `<ion-nav [root]="rootPage">`) apply during this synchronous pass, before the
+     * web component runs its load lifecycle and dispatches its Ionic lifecycle events
+     * (`ionViewWillEnter`, etc.). `createComponent` only runs the creation pass; the
+     * init hooks and binding updates run during an update pass. Under Zone.js an
+     * implicit tick used to cover this, but zoneless Angular schedules no such tick,
+     * so without this the binding could land after the element has loaded (too late
+     * for `ion-nav` to read it) and the first `ionViewWillEnter` could run before
+     * `ngOnInit`.
+     */
+    componentRef.changeDetectorRef.detectChanges();
+    elRefMap.set(hostElement, componentRef);
+    elEventsMap.set(hostElement, unbindEvents);
+    return hostElement;
+};
+const LIFECYCLES = [
+    __vite_ssr_import_1__.LIFECYCLE_WILL_ENTER,
+    __vite_ssr_import_1__.LIFECYCLE_DID_ENTER,
+    __vite_ssr_import_1__.LIFECYCLE_WILL_LEAVE,
+    __vite_ssr_import_1__.LIFECYCLE_DID_LEAVE,
+    __vite_ssr_import_1__.LIFECYCLE_WILL_UNLOAD,
+];
+const bindLifecycleEvents = (zone, changeDetectorRef, instance, element) => {
+    /**
+     * `zone.run` keeps the listener registration (and, under Zone.js, the handler
+     * execution) inside the Angular zone, so async work started inside a lifecycle
+     * hook is still zone-tracked. Under zoneless Angular it is a passthrough.
+     */
+    return zone.run(() => {
+        const unregisters = LIFECYCLES.filter((eventName) => typeof instance[eventName] === 'function').map((eventName) => {
+            const handler = (ev) => {
+                instance[eventName](ev.detail);
+                /**
+                 * Ionic lifecycle events (`ionViewWillEnter`, etc.) are dispatched from
+                 * the web component via a native event listener, so under zoneless
+                 * Angular nothing schedules change detection for state the hook mutates.
+                 * Mark the view dirty explicitly. This is a no-op-or-better under Zone.js.
+                 */
+                changeDetectorRef.markForCheck();
+            };
+            element.addEventListener(eventName, handler);
+            return () => element.removeEventListener(eventName, handler);
+        });
+        return () => unregisters.forEach((fn) => fn());
+    });
+};
+const NavParamsToken = new __vite_ssr_import_0__.InjectionToken('NavParamsToken');
+const getProviders = (params) => {
+    return [
+        {
+            provide: NavParamsToken,
+            useValue: params,
+        },
+        {
+            provide: __vite_ssr_import_2__.NavParams,
+            useFactory: provideNavParamsInjectable,
+            deps: [NavParamsToken],
+        },
+    ];
+};
+const provideNavParamsInjectable = (params) => {
+    return new __vite_ssr_import_2__.NavParams(params);
+};
+                                            
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL0x1aXogRWR1YXJkby9Eb2N1bWVudHMvUHJvamV0b3MvUG9rZUFwcC9wb2tlQXBwL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2NvbW1vbi9wcm92aWRlcnMvYW5ndWxhci1kZWxlZ2F0ZS5qcyIseyJ1cmxzIjoiNSIsImlkcyI6IjYifSxbIjciLCI4IiwiOSIsIjEwIl0sW10sWyI3IiwiOCIsIjkiLCIxMCJdLHt9LCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvY29yZS5tanMiLCIvbm9kZV9tb2R1bGVzL0Bpb25pYy9jb3JlL2NvbXBvbmVudHMvaW5kZXguanMiLCIvbm9kZV9tb2R1bGVzL0Bpb25pYy9hbmd1bGFyL2Rpc3QvY29tbW9uL2RpcmVjdGl2ZXMvbmF2aWdhdGlvbi9uYXYtcGFyYW1zLmpzIiwiL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2NvbW1vbi9wcm92aWRlcnMvY29uZmlnLmpzIl0=
+//# vitestSourceMap={"version":3,"mappings":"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","names":[],"ignoreList":[0],"sources":["../../../src/common/providers/angular-delegate.ts"],"sourcesContent":["import {\n  ApplicationRef,\n  ChangeDetectorRef,\n  ComponentRef,\n  createComponent,\n  EnvironmentInjector,\n  inject,\n  Injectable,\n  InjectionToken,\n  Injector,\n  NgZone,\n} from '@angular/core';\nimport {\n  FrameworkDelegate,\n  LIFECYCLE_DID_ENTER,\n  LIFECYCLE_DID_LEAVE,\n  LIFECYCLE_WILL_ENTER,\n  LIFECYCLE_WILL_LEAVE,\n  LIFECYCLE_WILL_UNLOAD,\n} from '@ionic/core/components';\n\nimport { NavParams } from '../directives/navigation/nav-params';\n\nimport { ConfigToken } from './config';\n\n// Token for injecting the modal element\nexport const IonModalToken = new InjectionToken<HTMLIonModalElement>('IonModalToken');\n\n// TODO(FW-2827): types\n\n@Injectable()\nexport class AngularDelegate {\n  private zone = inject(NgZone);\n  private applicationRef = inject(ApplicationRef);\n  private config = inject(ConfigToken);\n\n  create(\n    environmentInjector: EnvironmentInjector,\n    injector: Injector,\n    elementReferenceKey?: string,\n    customInjector?: Injector\n  ): AngularFrameworkDelegate {\n    return new AngularFrameworkDelegate(\n      environmentInjector,\n      injector,\n      this.applicationRef,\n      this.zone,\n      elementReferenceKey,\n      this.config.useSetInputAPI ?? false,\n      customInjector\n    );\n  }\n}\n\nexport class AngularFrameworkDelegate implements FrameworkDelegate {\n  private elRefMap = new WeakMap<HTMLElement, ComponentRef<any>>();\n  private elEventsMap = new WeakMap<HTMLElement, () => void>();\n\n  constructor(\n    private environmentInjector: EnvironmentInjector,\n    private injector: Injector,\n    private applicationRef: ApplicationRef,\n    private zone: NgZone,\n    private elementReferenceKey?: string,\n    private enableSignalsSupport?: boolean,\n    private customInjector?: Injector\n  ) {}\n\n  attachViewToDom(container: any, component: any, params?: any, cssClasses?: string[]): Promise<any> {\n    return this.zone.run(() => {\n      return new Promise((resolve) => {\n        const componentProps = {\n          ...params,\n        };\n\n        /**\n         * Ionic Angular passes a reference to a modal\n         * or popover that can be accessed using a\n         * variable in the overlay component. If\n         * elementReferenceKey is defined, then we should\n         * pass a reference to the component using\n         * elementReferenceKey as the key.\n         */\n        if (this.elementReferenceKey !== undefined) {\n          componentProps[this.elementReferenceKey] = container;\n        }\n\n        const el = attachView(\n          this.zone,\n          this.environmentInjector,\n          this.injector,\n          this.applicationRef,\n          this.elRefMap,\n          this.elEventsMap,\n          container,\n          component,\n          componentProps,\n          cssClasses,\n          this.elementReferenceKey,\n          this.enableSignalsSupport,\n          this.customInjector\n        );\n        resolve(el);\n      });\n    });\n  }\n\n  removeViewFromDom(_container: any, component: any): Promise<void> {\n    return this.zone.run(() => {\n      return new Promise((resolve) => {\n        const componentRef = this.elRefMap.get(component);\n        if (componentRef) {\n          componentRef.destroy();\n          this.elRefMap.delete(component);\n          const unbindEvents = this.elEventsMap.get(component);\n          if (unbindEvents) {\n            unbindEvents();\n            this.elEventsMap.delete(component);\n          }\n        }\n        resolve();\n      });\n    });\n  }\n}\n\nexport const attachView = (\n  zone: NgZone,\n  environmentInjector: EnvironmentInjector,\n  injector: Injector,\n  applicationRef: ApplicationRef,\n  elRefMap: WeakMap<HTMLElement, ComponentRef<any>>,\n  elEventsMap: WeakMap<HTMLElement, () => void>,\n  container: any,\n  component: any,\n  params: any,\n  cssClasses: string[] | undefined,\n  elementReferenceKey: string | undefined,\n  enableSignalsSupport: boolean | undefined,\n  customInjector?: Injector\n): any => {\n  /**\n   * Wraps the injector with a custom injector that\n   * provides NavParams to the component.\n   *\n   * NavParams is a legacy feature from Ionic v3 that allows\n   * Angular developers to provide data to a component\n   * and access it by providing NavParams as a dependency\n   * in the constructor.\n   *\n   * The modern approach is to access the data directly\n   * from the component's class instance.\n   */\n  const providers = getProviders(params);\n\n  // If this is an ion-modal, provide the modal element as an injectable\n  // so components inside the modal can inject it directly\n  if (container.tagName.toLowerCase() === 'ion-modal') {\n    providers.push({\n      provide: IonModalToken,\n      useValue: container,\n    });\n  }\n\n  const childInjector = Injector.create({\n    providers,\n    parent: customInjector ?? injector,\n  });\n\n  const componentRef = createComponent<any>(component, {\n    environmentInjector,\n    elementInjector: childInjector,\n  });\n\n  const instance = componentRef.instance;\n  const hostElement = componentRef.location.nativeElement;\n\n  if (params) {\n    /**\n     * For modals and popovers, a reference to the component is\n     * added to `params` during the call to attachViewToDom. If\n     * a reference using this name is already set, this means\n     * the app is trying to use the name as a component prop,\n     * which will cause collisions.\n     */\n    if (elementReferenceKey && instance[elementReferenceKey] !== undefined) {\n      console.error(\n        `[Ionic Error]: ${elementReferenceKey} is a reserved property when using ${container.tagName.toLowerCase()}. Rename or remove the \"${elementReferenceKey}\" property from ${\n          component.name\n        }.`\n      );\n    }\n\n    /**\n     * Angular 14.1 added support for setInput\n     * so we need to fall back to Object.assign\n     * for Angular 14.0.\n     */\n    if (enableSignalsSupport === true && componentRef.setInput !== undefined) {\n      const { modal, popover, ...otherParams } = params;\n      /**\n       * Any key/value pairs set in componentProps\n       * must be set as inputs on the component instance.\n       */\n      for (const key in otherParams) {\n        componentRef.setInput(key, otherParams[key]);\n      }\n\n      /**\n       * Using setInput will cause an error when\n       * setting modal/popover on a component that\n       * does not define them as an input. For backwards\n       * compatibility purposes we fall back to using\n       * Object.assign for these properties.\n       */\n      if (modal !== undefined) {\n        Object.assign(instance, { modal });\n      }\n\n      if (popover !== undefined) {\n        Object.assign(instance, { popover });\n      }\n    } else {\n      Object.assign(instance, params);\n    }\n  }\n  if (cssClasses) {\n    for (const cssClass of cssClasses) {\n      hostElement.classList.add(cssClass);\n    }\n  }\n  const unbindEvents = bindLifecycleEvents(zone, componentRef.changeDetectorRef, instance, hostElement);\n  container.appendChild(hostElement);\n\n  applicationRef.attachView(componentRef.hostView);\n\n  /**\n   * Run change detection on the freshly attached view so Angular's init hooks\n   * (`ngOnInit`, `ngAfterViewInit`) fire and template bindings (e.g.\n   * `<ion-nav [root]=\"rootPage\">`) apply during this synchronous pass, before the\n   * web component runs its load lifecycle and dispatches its Ionic lifecycle events\n   * (`ionViewWillEnter`, etc.). `createComponent` only runs the creation pass; the\n   * init hooks and binding updates run during an update pass. Under Zone.js an\n   * implicit tick used to cover this, but zoneless Angular schedules no such tick,\n   * so without this the binding could land after the element has loaded (too late\n   * for `ion-nav` to read it) and the first `ionViewWillEnter` could run before\n   * `ngOnInit`.\n   */\n  componentRef.changeDetectorRef.detectChanges();\n\n  elRefMap.set(hostElement, componentRef);\n  elEventsMap.set(hostElement, unbindEvents);\n  return hostElement;\n};\n\nconst LIFECYCLES = [\n  LIFECYCLE_WILL_ENTER,\n  LIFECYCLE_DID_ENTER,\n  LIFECYCLE_WILL_LEAVE,\n  LIFECYCLE_DID_LEAVE,\n  LIFECYCLE_WILL_UNLOAD,\n];\n\nexport const bindLifecycleEvents = (\n  zone: NgZone,\n  changeDetectorRef: ChangeDetectorRef,\n  instance: any,\n  element: HTMLElement\n): (() => void) => {\n  /**\n   * `zone.run` keeps the listener registration (and, under Zone.js, the handler\n   * execution) inside the Angular zone, so async work started inside a lifecycle\n   * hook is still zone-tracked. Under zoneless Angular it is a passthrough.\n   */\n  return zone.run(() => {\n    const unregisters = LIFECYCLES.filter((eventName) => typeof instance[eventName] === 'function').map((eventName) => {\n      const handler = (ev: any) => {\n        instance[eventName](ev.detail);\n        /**\n         * Ionic lifecycle events (`ionViewWillEnter`, etc.) are dispatched from\n         * the web component via a native event listener, so under zoneless\n         * Angular nothing schedules change detection for state the hook mutates.\n         * Mark the view dirty explicitly. This is a no-op-or-better under Zone.js.\n         */\n        changeDetectorRef.markForCheck();\n      };\n      element.addEventListener(eventName, handler);\n      return () => element.removeEventListener(eventName, handler);\n    });\n    return () => unregisters.forEach((fn) => fn());\n  });\n};\n\nconst NavParamsToken = new InjectionToken<any>('NavParamsToken');\n\nconst getProviders = (params: { [key: string]: any }) => {\n  return [\n    {\n      provide: NavParamsToken,\n      useValue: params,\n    },\n    {\n      provide: NavParams,\n      useFactory: provideNavParamsInjectable,\n      deps: [NavParamsToken],\n    },\n  ];\n};\n\nconst provideNavParamsInjectable = (params: { [key: string]: any }) => {\n  return new NavParams(params);\n};\n"],"file":"/node_modules/@ionic/angular/dist/common/providers/angular-delegate.js"}

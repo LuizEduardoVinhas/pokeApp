@@ -1,0 +1,161 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-CGZBV6BD.js");
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/index.js");
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["NgModule"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs", {"importedNames":["BrowserModule"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["RouteReuseStrategy"]});
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http.mjs", {"importedNames":["HttpClientModule"]});
+const __vite_ssr_import_9__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/index.js", {"importedNames":["IonicModule","IonicRouteStrategy"]});
+const __vite_ssr_import_10__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["NgModule"]});
+const __vite_ssr_import_11__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["PreloadAllModules","RouterModule"]});
+const __vite_ssr_import_12__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_13__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+// src/app/app.component.spec.ts
+
+// src/app/app.component.ts
+
+
+
+var _AppComponent = class _AppComponent {
+	constructor() {}
+};
+_AppComponent.ɵfac = function AppComponent_Factory(__ngFactoryType__) {
+	return new (__ngFactoryType__ || _AppComponent)();
+};
+_AppComponent.ɵcmp = /* @__PURE__ */ __vite_ssr_import_3__.ɵɵdefineComponent({
+	type: _AppComponent,
+	selectors: [["app-root"]],
+	standalone: false,
+	decls: 2,
+	vars: 0,
+	template: function AppComponent_Template(rf, ctx) {
+		if (rf & 1) {
+			__vite_ssr_import_3__.ɵɵelementStart(0, "ion-app");
+			__vite_ssr_import_3__.ɵɵelement(1, "ion-router-outlet");
+			__vite_ssr_import_3__.ɵɵelementEnd();
+		}
+	},
+	dependencies: [__vite_ssr_import_4__.IonApp, __vite_ssr_import_4__.IonRouterOutlet],
+	encapsulation: 2
+});
+var AppComponent = _AppComponent;
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.ɵsetClassMetadata(AppComponent, [{
+		type: __vite_ssr_import_2__.Component,
+		args: [{
+			selector: "app-root",
+			standalone: false,
+			template: "<ion-app>\n  <ion-router-outlet></ion-router-outlet>\n</ion-app>\n",
+			styles: ["/* src/app/app.component.scss */\n"]
+		}]
+	}], () => [], null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.ɵsetClassDebugInfo(AppComponent, {
+		className: "AppComponent",
+		filePath: "src/app/app.component.ts",
+		lineNumber: 9
+	});
+})();
+// src/app/app.module.ts
+
+
+
+
+
+// src/app/app-routing.module.ts
+
+
+
+var routes = [
+	{
+		path: "home",
+		loadChildren: () => __vite_ssr_dynamic_import__("/chunk-LNZAZRIE.js").then((m) => m.HomePageModule)
+	},
+	{
+		path: "",
+		redirectTo: "home",
+		pathMatch: "full"
+	},
+	{
+		path: "pagina2",
+		loadChildren: () => __vite_ssr_dynamic_import__("/chunk-5VHXXT3D.js").then((m) => m.Pagina2PageModule)
+	}
+];
+var _AppRoutingModule = class _AppRoutingModule {};
+_AppRoutingModule.ɵfac = function AppRoutingModule_Factory(__ngFactoryType__) {
+	return new (__ngFactoryType__ || _AppRoutingModule)();
+};
+_AppRoutingModule.ɵmod = /* @__PURE__ */ __vite_ssr_import_12__.ɵɵdefineNgModule({ type: _AppRoutingModule });
+_AppRoutingModule.ɵinj = /* @__PURE__ */ __vite_ssr_import_12__.ɵɵdefineInjector({ imports: [__vite_ssr_import_11__.RouterModule.forRoot(routes, { preloadingStrategy: __vite_ssr_import_11__.PreloadAllModules }), __vite_ssr_import_11__.RouterModule] });
+var AppRoutingModule = _AppRoutingModule;
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_12__.ɵsetClassMetadata(AppRoutingModule, [{
+		type: __vite_ssr_import_10__.NgModule,
+		args: [{
+			imports: [__vite_ssr_import_11__.RouterModule.forRoot(routes, { preloadingStrategy: __vite_ssr_import_11__.PreloadAllModules })],
+			exports: [__vite_ssr_import_11__.RouterModule]
+		}]
+	}], null, null);
+})();
+// src/app/app.module.ts
+
+var _AppModule = class _AppModule {};
+_AppModule.ɵfac = function AppModule_Factory(__ngFactoryType__) {
+	return new (__ngFactoryType__ || _AppModule)();
+};
+_AppModule.ɵmod = /* @__PURE__ */ __vite_ssr_import_13__.ɵɵdefineNgModule({
+	type: _AppModule,
+	bootstrap: [AppComponent]
+});
+_AppModule.ɵinj = /* @__PURE__ */ __vite_ssr_import_13__.ɵɵdefineInjector({
+	providers: [{
+		provide: __vite_ssr_import_7__.RouteReuseStrategy,
+		useClass: __vite_ssr_import_9__.IonicRouteStrategy
+	}],
+	imports: [
+		__vite_ssr_import_6__.BrowserModule,
+		__vite_ssr_import_9__.IonicModule.forRoot(),
+		AppRoutingModule,
+		__vite_ssr_import_8__.HttpClientModule
+	]
+});
+var AppModule = _AppModule;
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_13__.ɵsetClassMetadata(AppModule, [{
+		type: __vite_ssr_import_5__.NgModule,
+		args: [{
+			declarations: [AppComponent],
+			imports: [
+				__vite_ssr_import_6__.BrowserModule,
+				__vite_ssr_import_9__.IonicModule.forRoot(),
+				AppRoutingModule,
+				__vite_ssr_import_8__.HttpClientModule
+			],
+			providers: [{
+				provide: __vite_ssr_import_7__.RouteReuseStrategy,
+				useClass: __vite_ssr_import_9__.IonicRouteStrategy
+			}],
+			bootstrap: [AppComponent]
+		}]
+	}], null, null);
+})();
+// src/app/app.component.spec.ts
+describe("AppComponent", () => {
+	beforeEach(async () => {
+		await __vite_ssr_import_1__.TestBed.configureTestingModule({ imports: [AppModule] }).compileComponents();
+	});
+	it("should create the app", () => {
+		const fixture = __vite_ssr_import_1__.TestBed.createComponent(AppComponent);
+		const app = fixture.componentInstance;
+		expect(app).toBeTruthy();
+	});
+});
+//# debugId=431be8b4-940b-5fcb-bda5-ce06a26b7876
+//# sourceMappingURL=spec-app-app.component.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL0x1aXogRWR1YXJkby9Eb2N1bWVudHMvUHJvamV0b3MvUG9rZUFwcC9wb2tlQXBwL3NyYy9hcHAvYXBwLmNvbXBvbmVudC5zcGVjLnRzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiLCIxMSIsIjEyIiwiMTMiXSxbIjE0IiwiMTUiXSxbIjciLCI4IiwiOSIsIjEwIiwiMTEiLCIxMiIsIjEzIiwiMTQiLCIxNSJdLHt9LCIvY2h1bmstQ0daQlY2QkQuanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvdGVzdGluZy5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvY29yZS5tanMiLCIvbm9kZV9tb2R1bGVzL0Bpb25pYy9hbmd1bGFyL2Rpc3QvbGF6eS9pbmRleC5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvcGxhdGZvcm0tYnJvd3Nlci9mZXNtMjAyMi9wbGF0Zm9ybS1icm93c2VyLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvcm91dGVyL2Zlc20yMDIyL3JvdXRlci5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvbW1vbi9mZXNtMjAyMi9odHRwLm1qcyIsIi9jaHVuay1MTlpBWlJJRS5qcyIsIi9jaHVuay01VkhYWFQzRC5qcyJd
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AAAA;ACAA;;;ACAA;AACA;AACA;AACA;AAEA;ACLA;AACA;;;;;;;;;;AFOM,IAAO,gBAAP,MAAO,cAAY;CACvB,eAAe;;;kCADJ,eAAY;AAAA;;OAAZ;CAAY;CAAA;CAAA;CAAA;CAAA;EAAA;GGRzB,sBAAAA,eAAA;GACE,sBAAAC,UAAA;GACF,sBAAAC,aAAA;;;;;;AHMM,IAAO,eAAP;;4FAAO,cAAY;QANxB;;aACW;GAAU,YAGR;GAAK;GAAA;EAAA;;;;6FAEN,cAAY;EAAA;EAAA;EAAA;CAAA;AAAA;;;;;;;;;;;AELzB,IAAM,SAAiB;CACrB;EACE,MAAM;EACN,oBAAoB,4BAAO,sBAAoB,IAAE,GAAM,MAAK,eAAE;;CAEhE;EACE,MAAM;EACN,YAAY;EACZ,WAAW;;CAEb;EACE,MAAM;EACN,oBAAoB,4BAAO,sBAAgC,IAAE,GAAM,MAAK,kBAAE;;;AAUxE,IAAO,oBAAP,MAAO,kBAAgB;;kCAAhB,mBAAgB;AAAA;yFAAhB,kBAAgB;6FAJzB,oCAAa,QAAQ,QAAQ,EAAE,oBAAoB,yCAAiB,CAAE,GAE9D,mCAAY;AAElB,IAAO,mBAAP;;6FAAO,kBAAgB;QAN5B;SAAS;GACR,SAAS,CACP,oCAAa,QAAQ,QAAQ,EAAE,oBAAoB,yCAAiB,CAAE;GAExE,SAAS,CAAC,mCAAY;GACvB;;;;;ADRK,IAAO,aAAP,MAAO,WAAS;;kCAAT,YAAS;AAAA;;OAAT;CAAS,YAFR,YAAY;AAAA;;YADb,CAAC;EAAE,SAAS;EAAoB,UAAU;CAAkB,CAAE;CAAC;EADhE;EAAe,kCAAY,QAAO;EAAI;EAAkB;CAAgB;AAAA;AAI9E,IAAO,YAAP;;6FAAO,WAAS;QANrBC;SAAS;GACR,cAAc,CAAC,YAAY;GAC3B,SAAS;IAAC;IAAe,kCAAY,QAAO;IAAI;IAAkB;GAAgB;GAClF,WAAW,CAAC;IAAE,SAAS;IAAoB,UAAU;GAAkB,CAAE;GACzE,WAAW,CAAC,YAAY;GACzB;;;;AFVD,SAAS,sBAAqB;CAE5B,WAAW,YAAW;EACpB,MAAM,8BAAQ,uBAAuB,EACnC,SAAS,CAAC,SAAS,GACpB,EAAE,kBAAiB;CACtB,CAAC;CAED,GAAG,+BAA8B;EAC/B,MAAM,UAAU,8BAAQ,gBAAgB,YAAY;EACpD,MAAM,MAAM,QAAQ;EACpB,OAAO,GAAG,EAAE,WAAU;CACxB,CAAC;AAEH,CAAC","names":["\\u0275\\u0275elementStart","\\u0275\\u0275element","\\u0275\\u0275elementEnd","NgModule"],"ignoreList":[],"sources":["app.component.spec.ts","app.component.ts","app.module.ts","app-routing.module.ts","app.component.html"],"sourcesContent":["import { TestBed } from '@angular/core/testing';\n\nimport { AppComponent } from './app.component';\nimport { AppModule } from './app.module';\n\ndescribe('AppComponent', () => {\n\n  beforeEach(async () => {\n    await TestBed.configureTestingModule({\n      imports: [AppModule],\n    }).compileComponents();\n  });\n\n  it('should create the app', () => {\n    const fixture = TestBed.createComponent(AppComponent);\n    const app = fixture.componentInstance;\n    expect(app).toBeTruthy();\n  });\n\n});\n","import { Component } from '@angular/core';\n\n@Component({\n  selector: 'app-root',\n  templateUrl: 'app.component.html',\n  styleUrls: ['app.component.scss'],\n  standalone: false,\n})\nexport class AppComponent {\n  constructor() {}\n}\n","import { NgModule } from '@angular/core';\nimport { BrowserModule } from '@angular/platform-browser';\nimport { RouteReuseStrategy } from '@angular/router';\nimport { HttpClientModule } from '@angular/common/http';\n\nimport { IonicModule, IonicRouteStrategy } from '@ionic/angular/lazy';\n\nimport { AppComponent } from './app.component';\nimport { AppRoutingModule } from './app-routing.module';\n\n@NgModule({\n  declarations: [AppComponent],\n  imports: [BrowserModule, IonicModule.forRoot(), AppRoutingModule, HttpClientModule],\n  providers: [{ provide: RouteReuseStrategy, useClass: IonicRouteStrategy }],\n  bootstrap: [AppComponent],\n})\nexport class AppModule {}\n","import { NgModule } from '@angular/core';\nimport { PreloadAllModules, RouterModule, Routes } from '@angular/router';\n\nconst routes: Routes = [\n  {\n    path: 'home',\n    loadChildren: () => import('./home/home.module').then( m => m.HomePageModule)\n  },\n  {\n    path: '',\n    redirectTo: 'home',\n    pathMatch: 'full'\n  },\n  {\n    path: 'pagina2',\n    loadChildren: () => import('./pages/pagina2/pagina2.module').then( m => m.Pagina2PageModule)\n  },\n];\n\n@NgModule({\n  imports: [\n    RouterModule.forRoot(routes, { preloadingStrategy: PreloadAllModules })\n  ],\n  exports: [RouterModule]\n})\nexport class AppRoutingModule { }\n","<ion-app>\n  <ion-router-outlet></ion-router-outlet>\n</ion-app>\n"],"file":"/src/app/app.component.spec.ts"}

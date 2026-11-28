@@ -1,0 +1,50 @@
+__vite_ssr_exportName__("Config", () => { try { return Config } catch {} });
+__vite_ssr_exportName__("ConfigToken", () => { try { return ConfigToken } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Injectable","InjectionToken"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+class Config {
+    get(key, fallback) {
+        const c = getConfig();
+        if (c) {
+            return c.get(key, fallback);
+        };
+        return null;
+    }
+    getBoolean(key, fallback) {
+        const c = getConfig();
+        if (c) {
+            return c.getBoolean(key, fallback);
+        };
+        return false;
+    }
+    getNumber(key, fallback) {
+        const c = getConfig();
+        if (c) {
+            return c.getNumber(key, fallback);
+        };
+        return 0;
+    }
+    /** @nocollapse */ static ɵfac = __vite_ssr_import_1__.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_1__, type: Config, deps: [], target: __vite_ssr_import_1__.ɵɵFactoryTarget.Injectable });
+    /** @nocollapse */ static ɵprov = __vite_ssr_import_1__.ɵɵngDeclareInjectable({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_1__, type: Config, providedIn: 'root' });
+};
+__vite_ssr_import_1__.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_1__, type: Config, decorators: [{
+            type: __vite_ssr_import_0__.Injectable,
+            args: [{
+                    providedIn: 'root',
+                }]
+        }] });
+const ConfigToken = new __vite_ssr_import_0__.InjectionToken('USERCONFIG');
+const getConfig = () => {
+    if (typeof window !== 'undefined') {
+        const Ionic = window.Ionic;
+        if (Ionic?.config) {
+            return Ionic.config;
+        }
+    };
+    return null;
+};
+                                  
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL0x1aXogRWR1YXJkby9Eb2N1bWVudHMvUHJvamV0b3MvUG9rZUFwcC9wb2tlQXBwL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2NvbW1vbi9wcm92aWRlcnMvY29uZmlnLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyJdLFtdLFsiNyJdLHt9LCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvY29yZS5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;AAAA;;;;AAQM,MAAO,MAAM;IACjB,GAAG,CAAC,GAAsB,EAAE,QAAc;QACxC,MAAM,CAAC,GAAG,SAAS,EAAE;QACrB,IAAI,CAAC,EAAE;YACL,OAAO,CAAC,CAAC,GAAG,CAAC,GAAG,EAAE,QAAQ,CAAC;QAC7B;QACA,OAAO,IAAI;IACb;IAEA,UAAU,CAAC,GAAsB,EAAE,QAAkB;QACnD,MAAM,CAAC,GAAG,SAAS,EAAE;QACrB,IAAI,CAAC,EAAE;YACL,OAAO,CAAC,CAAC,UAAU,CAAC,GAAG,EAAE,QAAQ,CAAC;QACpC;QACA,OAAO,KAAK;IACd;IAEA,SAAS,CAAC,GAAsB,EAAE,QAAiB;QACjD,MAAM,CAAC,GAAG,SAAS,EAAE;QACrB,IAAI,CAAC,EAAE;YACL,OAAO,CAAC,CAAC,SAAS,CAAC,GAAG,EAAE,QAAQ,CAAC;QACnC;QACA,OAAO,CAAC;IACV;gKAvBW,MAAM;oKAAN,MAAM,cAFL,MAAM;;iIAEP,MAAM;kBAHlB,gCAAU;mBAAC;oBACV,UAAU,EAAE,MAAM;iBACnB;;AA2BM,MAAM,WAAW,GAAG,IAAI,oCAAc,CAAM,YAAY,CAAC;AAEhE,MAAM,SAAS,GAAG,GAAsB,EAAE;IACxC,IAAI,OAAQ,MAAc,KAAK,WAAW,EAAE;QAC1C,MAAM,KAAK,GAAI,MAA6B,CAAC,KAAK;QAClD,IAAI,KAAK,EAAE,MAAM,EAAE;YACjB,OAAO,KAAK,CAAC,MAAM;QACrB;IACF;IACA,OAAO,IAAI;AACb,CAAC","names":[],"ignoreList":[0],"sources":["../../../src/common/providers/config.ts"],"sourcesContent":["import { Injectable, InjectionToken } from '@angular/core';\nimport type { Config as CoreConfig, IonicConfig } from '@ionic/core/components';\n\nimport { IonicWindow } from '../types/interfaces';\n\n@Injectable({\n  providedIn: 'root',\n})\nexport class Config {\n  get(key: keyof IonicConfig, fallback?: any): any {\n    const c = getConfig();\n    if (c) {\n      return c.get(key, fallback);\n    }\n    return null;\n  }\n\n  getBoolean(key: keyof IonicConfig, fallback?: boolean): boolean {\n    const c = getConfig();\n    if (c) {\n      return c.getBoolean(key, fallback);\n    }\n    return false;\n  }\n\n  getNumber(key: keyof IonicConfig, fallback?: number): number {\n    const c = getConfig();\n    if (c) {\n      return c.getNumber(key, fallback);\n    }\n    return 0;\n  }\n}\n\nexport const ConfigToken = new InjectionToken<any>('USERCONFIG');\n\nconst getConfig = (): CoreConfig | null => {\n  if (typeof (window as any) !== 'undefined') {\n    const Ionic = (window as any as IonicWindow).Ionic;\n    if (Ionic?.config) {\n      return Ionic.config;\n    }\n  }\n  return null;\n};\n"],"file":"/node_modules/@ionic/angular/dist/common/providers/config.js"}

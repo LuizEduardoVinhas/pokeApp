@@ -1,0 +1,65 @@
+__vite_ssr_exportName__("mdTransitionAnimation", () => { try { return mdTransitionAnimation } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@ionic/core/dist/esm/animation-CXW_TZf0.js", {"importedNames":["c"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@ionic/core/dist/esm/index-C2WWaRoE.js", {"importedNames":["g"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@ionic/core/dist/esm/index-BChJkQUV.js");
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@ionic/core/dist/esm/helpers-B-7MQdF9.js");
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@ionic/core/dist/esm/dir-Dj4J3LkD.js");
+/*!
+ * (C) Ionic http://ionicframework.com - MIT License
+ */
+
+
+
+
+
+
+const mdTransitionAnimation = (_, opts) => {
+    const OFF_BOTTOM = '40px';
+    const CENTER = '0px';
+    const backDirection = opts.direction === 'back';
+    const enteringEl = opts.enteringEl;
+    const leavingEl = opts.leavingEl;
+    const ionPageElement = (0,__vite_ssr_import_1__.g)(enteringEl);
+    const enteringToolbarEle = ionPageElement.querySelector('ion-toolbar');
+    const rootTransition = (0,__vite_ssr_import_0__.c)();
+    rootTransition.addElement(ionPageElement).fill('both').beforeRemoveClass('ion-page-invisible');
+    // animate the component itself
+    if (backDirection) {
+        rootTransition.duration((opts.duration ?? 0) || 200).easing('cubic-bezier(0.47,0,0.745,0.715)');
+    }
+    else {
+        rootTransition
+            .duration((opts.duration ?? 0) || 280)
+            .easing('cubic-bezier(0.36,0.66,0.04,1)')
+            .fromTo('transform', `translateY(${OFF_BOTTOM})`, `translateY(${CENTER})`)
+            .fromTo('opacity', 0.01, 1);
+    };
+    // Animate toolbar if it's there
+    if (enteringToolbarEle) {
+        const enteringToolBar = (0,__vite_ssr_import_0__.c)();
+        enteringToolBar.addElement(enteringToolbarEle);
+        rootTransition.addAnimation(enteringToolBar);
+    };
+    // setup leaving view
+    if (leavingEl && backDirection) {
+        // leaving content
+        rootTransition.duration((opts.duration ?? 0) || 200).easing('cubic-bezier(0.47,0,0.745,0.715)');
+        const leavingPage = (0,__vite_ssr_import_0__.c)();
+        leavingPage
+            .addElement((0,__vite_ssr_import_1__.g)(leavingEl))
+            .onFinish((currentStep) => {
+            if (currentStep === 1 && leavingPage.elements.length > 0) {
+                leavingPage.elements[0].style.setProperty('display', 'none');
+            }
+        })
+            .fromTo('transform', `translateY(${CENTER})`, `translateY(${OFF_BOTTOM})`)
+            .fromTo('opacity', 1, 0);
+        rootTransition.addAnimation(leavingPage);
+    };
+    return rootTransition;
+};
+
+
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL0x1aXogRWR1YXJkby9Eb2N1bWVudHMvUHJvamV0b3MvUG9rZUFwcC9wb2tlQXBwL25vZGVfbW9kdWxlcy9AaW9uaWMvY29yZS9kaXN0L2VzbS9tZC50cmFuc2l0aW9uLUQxd0FJeGpDLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiLCIxMSJdLFtdLFsiNyIsIjgiLCI5IiwiMTAiLCIxMSJdLHt9LCIvbm9kZV9tb2R1bGVzL0Bpb25pYy9jb3JlL2Rpc3QvZXNtL2FuaW1hdGlvbi1DWFdfVFpmMC5qcyIsIi9ub2RlX21vZHVsZXMvQGlvbmljL2NvcmUvZGlzdC9lc20vaW5kZXgtQzJXV2FSb0UuanMiLCIvbm9kZV9tb2R1bGVzL0Bpb25pYy9jb3JlL2Rpc3QvZXNtL2luZGV4LUJDaEprUVVWLmpzIiwiL25vZGVfbW9kdWxlcy9AaW9uaWMvY29yZS9kaXN0L2VzbS9oZWxwZXJzLUItN01RZEY5LmpzIiwiL25vZGVfbW9kdWxlcy9AaW9uaWMvY29yZS9kaXN0L2VzbS9kaXItRGo0SjNMa0QuanMiXQ==
+//# vitestSourceMap={"version":3,"sources":["md.transition-D1wAIxjC.js"],"sourcesContent":["/*!\n * (C) Ionic http://ionicframework.com - MIT License\n */\nimport { c as createAnimation } from './animation-CXW_TZf0.js';\nimport { g as getIonPageElement } from './index-C2WWaRoE.js';\nimport './index-BChJkQUV.js';\nimport './helpers-B-7MQdF9.js';\nimport './dir-Dj4J3LkD.js';\n\nconst mdTransitionAnimation = (_, opts) => {\n    const OFF_BOTTOM = '40px';\n    const CENTER = '0px';\n    const backDirection = opts.direction === 'back';\n    const enteringEl = opts.enteringEl;\n    const leavingEl = opts.leavingEl;\n    const ionPageElement = getIonPageElement(enteringEl);\n    const enteringToolbarEle = ionPageElement.querySelector('ion-toolbar');\n    const rootTransition = createAnimation();\n    rootTransition.addElement(ionPageElement).fill('both').beforeRemoveClass('ion-page-invisible');\n    // animate the component itself\n    if (backDirection) {\n        rootTransition.duration((opts.duration ?? 0) || 200).easing('cubic-bezier(0.47,0,0.745,0.715)');\n    }\n    else {\n        rootTransition\n            .duration((opts.duration ?? 0) || 280)\n            .easing('cubic-bezier(0.36,0.66,0.04,1)')\n            .fromTo('transform', `translateY(${OFF_BOTTOM})`, `translateY(${CENTER})`)\n            .fromTo('opacity', 0.01, 1);\n    }\n    // Animate toolbar if it's there\n    if (enteringToolbarEle) {\n        const enteringToolBar = createAnimation();\n        enteringToolBar.addElement(enteringToolbarEle);\n        rootTransition.addAnimation(enteringToolBar);\n    }\n    // setup leaving view\n    if (leavingEl && backDirection) {\n        // leaving content\n        rootTransition.duration((opts.duration ?? 0) || 200).easing('cubic-bezier(0.47,0,0.745,0.715)');\n        const leavingPage = createAnimation();\n        leavingPage\n            .addElement(getIonPageElement(leavingEl))\n            .onFinish((currentStep) => {\n            if (currentStep === 1 && leavingPage.elements.length > 0) {\n                leavingPage.elements[0].style.setProperty('display', 'none');\n            }\n        })\n            .fromTo('transform', `translateY(${CENTER})`, `translateY(${OFF_BOTTOM})`)\n            .fromTo('opacity', 1, 0);\n        rootTransition.addAnimation(leavingPage);\n    }\n    return rootTransition;\n};\n\nexport { mdTransitionAnimation };\n"],"names":[],"mappings":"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"}

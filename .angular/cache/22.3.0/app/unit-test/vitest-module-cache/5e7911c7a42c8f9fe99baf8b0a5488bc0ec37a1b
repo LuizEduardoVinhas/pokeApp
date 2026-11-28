@@ -1,0 +1,26 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-7OGKAK4O.js", {"importedNames":["Pagina2Page"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-FSMQNXOB.js");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/chunk-CGZBV6BD.js");
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+
+
+
+// src/app/pages/pagina2/pagina2.page.spec.ts
+
+describe("Pagina2Page", () => {
+	let component;
+	let fixture;
+	beforeEach(() => {
+		fixture = __vite_ssr_import_3__.TestBed.createComponent((0,__vite_ssr_import_0__.Pagina2Page));
+		component = fixture.componentInstance;
+		fixture.detectChanges();
+	});
+	it("should create", () => {
+		expect(component).toBeTruthy();
+	});
+});
+//# debugId=ed35d474-a0b3-574e-9d35-66c98ae4c580
+//# sourceMappingURL=spec-app-pages-pagina2-pagina2.page.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL0x1aXogRWR1YXJkby9Eb2N1bWVudHMvUHJvamV0b3MvUG9rZUFwcC9wb2tlQXBwL3NyYy9hcHAvcGFnZXMvcGFnaW5hMi9wYWdpbmEyLnBhZ2Uuc3BlYy50cyIseyJ1cmxzIjoiNSIsImlkcyI6IjYifSxbIjciLCI4IiwiOSIsIjEwIl0sW10sWyI3IiwiOCIsIjkiLCIxMCJdLHt9LCIvY2h1bmstN09HS0FLNE8uanMiLCIvY2h1bmstRlNNUU5YT0IuanMiLCIvY2h1bmstQ0daQlY2QkQuanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvdGVzdGluZy5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;;AAAA;;;;;;AAGA,SAAS,qBAAoB;CAC3B,IAAI;CACJ,IAAI;CAEJ,iBAAgB;EACd,UAAU,8BAAQ,mBAAgB,kCAAW;EAC7C,YAAY,QAAQ;EACpB,QAAQ,cAAa;CACvB,CAAC;CAED,GAAG,uBAAsB;EACvB,OAAO,SAAS,EAAE,WAAU;CAC9B,CAAC;AACH,CAAC","names":[],"ignoreList":[],"sources":["pagina2.page.spec.ts"],"sourcesContent":["import { ComponentFixture, TestBed } from '@angular/core/testing';\r\nimport { Pagina2Page } from './pagina2.page';\r\n\r\ndescribe('Pagina2Page', () => {\r\n  let component: Pagina2Page;\r\n  let fixture: ComponentFixture<Pagina2Page>;\r\n\r\n  beforeEach(() => {\r\n    fixture = TestBed.createComponent(Pagina2Page);\r\n    component = fixture.componentInstance;\r\n    fixture.detectChanges();\r\n  });\r\n\r\n  it('should create', () => {\r\n    expect(component).toBeTruthy();\r\n  });\r\n});\r\n"],"file":"/src/app/pages/pagina2/pagina2.page.spec.ts"}

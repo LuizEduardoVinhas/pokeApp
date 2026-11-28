@@ -1,0 +1,296 @@
+__vite_ssr_exportName__("IonTabs", () => { try { return IonTabs } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Directive","ElementRef","EventEmitter","HostListener","Output","ViewChild"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/common/providers/nav-controller.js");
+
+
+
+/**
+ * Extracts `queryParams` and `fragment` from a tab button's href for use
+ * as Angular `NavigationExtras`. Returns `undefined` when neither is present.
+ */
+const parseHrefExtras = (href) => {
+    if (!href) {
+        return undefined;
+    };
+    const hashIndex = href.indexOf('#');
+    // Treat a bare `#` (no fragment text) as no fragment.
+    const fragment = hashIndex >= 0 && hashIndex < href.length - 1 ? href.slice(hashIndex + 1) : undefined;
+    const beforeHash = hashIndex >= 0 ? href.slice(0, hashIndex) : href;
+    const queryIndex = beforeHash.indexOf('?');
+    const search = queryIndex >= 0 ? beforeHash.slice(queryIndex + 1) : '';
+    let queryParams;
+    if (search) {
+        const params = new URLSearchParams(search);
+        queryParams = {};
+        for (const key of new Set(params.keys())) {
+            const all = params.getAll(key);
+            queryParams[key] = all.length > 1 ? all : all[0];
+        }
+    };
+    if (!queryParams && fragment === undefined) {
+        return undefined;
+    };
+    /**
+     * Build the result with only the populated keys so that a spread of the
+     * returned object does not overwrite saved `queryParams`/`fragment` with
+     * `undefined` (which `Object.assign`/spread would copy as a real key).
+     */
+    const extras = {};
+    if (queryParams)
+        extras.queryParams = queryParams;
+    if (fragment !== undefined)
+        extras.fragment = fragment;
+    return extras;
+};
+class IonTabs {
+    navCtrl;
+    tabsInner;
+    /**
+     * Emitted before the tab view is changed.
+     */
+    ionTabsWillChange = new __vite_ssr_import_0__.EventEmitter();
+    /**
+     * Emitted after the tab view is changed.
+     */
+    ionTabsDidChange = new __vite_ssr_import_0__.EventEmitter();
+    tabBarSlot = 'bottom';
+    hasTab = false;
+    selectedTab;
+    leavingTab;
+    constructor(navCtrl) {
+        this.navCtrl = navCtrl;
+    }
+    ngAfterViewInit() {
+        /**
+         * Developers must pass at least one ion-tab
+         * inside of ion-tabs if they want to use a
+         * basic tab-based navigation without the
+         * history stack or URL updates associated
+         * with the router.
+         */
+        const firstTab = this.tabs.length > 0 ? this.tabs.first : undefined;
+        if (firstTab) {
+            this.hasTab = true;
+            this.setActiveTab(firstTab.tab);
+            this.tabSwitch();
+        }
+    }
+    ngAfterContentInit() {
+        this.detectSlotChanges();
+    }
+    ngAfterContentChecked() {
+        this.detectSlotChanges();
+    }
+    /**
+     * @internal
+     */
+    onStackWillChange({ enteringView, tabSwitch }) {
+        const stackId = enteringView.stackId;
+        if (tabSwitch && stackId !== undefined) {
+            this.ionTabsWillChange.emit({ tab: stackId });
+        }
+    }
+    /**
+     * @internal
+     */
+    onStackDidChange({ enteringView, tabSwitch }) {
+        const stackId = enteringView.stackId;
+        if (tabSwitch && stackId !== undefined) {
+            if (this.tabBar) {
+                this.tabBar.selectedTab = stackId;
+            };
+            this.ionTabsDidChange.emit({ tab: stackId });
+        }
+    }
+    /**
+     * Host listener for the `ionTabButtonClick` event. Angular 22 enabled stricter
+     * host-binding type checking, which types `$event` as the DOM `Event`. That is
+     * not assignable to `select`'s public `string | CustomEvent` parameter, so this
+     * thin wrapper narrows the event before forwarding to keep `select`'s public
+     * signature intact.
+     */
+    onTabButtonClick(ev) {
+        return this.select(ev);
+    }
+    /**
+     * When a tab button is clicked, there are several scenarios:
+     * 1. If the selected tab is currently active (the tab button has been clicked
+     *    again), then it should go to the root view for that tab.
+     *
+     *   a. Get the saved root view from the router outlet. If the saved root view
+     *      matches the tabRootUrl, set the route view to this view including the
+     *      navigation extras. Any `queryParams` or `fragment` declared on the tab
+     *      button's `href` are also forwarded.
+     *   b. If the saved root view from the router outlet does not match, navigate
+     *      to the tabRootUrl, forwarding any `queryParams`/`fragment` declared on
+     *      the tab button's `href`.
+     *
+     * 2. If the current tab tab is not currently selected, get the last route
+     *    view from the router outlet.
+     *
+     *   a. If the last route view exists, navigate to that view including any
+     *      navigation extras.
+     *   b. If the last route view doesn't exist, then navigate to the default
+     *      tabRootUrl, forwarding any `queryParams`/`fragment` declared on the
+     *      tab button's `href`.
+     */
+    select(tabOrEvent) {
+        const isTabString = typeof tabOrEvent === 'string';
+        const tab = isTabString ? tabOrEvent : tabOrEvent.detail.tab;
+        const href = isTabString ? undefined : tabOrEvent.detail.href;
+        /**
+         * If the tabs are not using the router, then
+         * the tab switch logic is handled by the tabs
+         * component itself.
+         */
+        if (this.hasTab) {
+            this.setActiveTab(tab);
+            this.tabSwitch();
+            return;
+        };
+        const alreadySelected = this.outlet.getActiveStackId() === tab;
+        const tabRootUrl = `${this.outlet.tabsPrefix}/${tab}`;
+        /**
+         * The href pathname is ignored here; tab routing is driven by `tabsPrefix/tab`.
+         * Only the query and fragment are forwarded as navigation extras.
+         */
+        const hrefExtras = parseHrefExtras(href);
+        /**
+         * If this is a nested tab, prevent the event
+         * from bubbling otherwise the outer tabs
+         * will respond to this event too, causing
+         * the app to get directed to the wrong place.
+         */
+        if (!isTabString) {
+            tabOrEvent.stopPropagation();
+        };
+        if (alreadySelected) {
+            const activeStackId = this.outlet.getActiveStackId();
+            const activeView = this.outlet.getLastRouteView(activeStackId);
+            // If on root tab, do not navigate to root tab again
+            if (activeView?.url === tabRootUrl) {
+                return;
+            };
+            const rootView = this.outlet.getRootView(tab);
+            // Keep the explicit rootView null-guard; an optional-chain rewrite changes the short-circuit value spread below.
+            // eslint-disable-next-line @typescript-eslint/prefer-optional-chain
+            const navigationExtras = rootView && tabRootUrl === rootView.url && rootView.savedExtras;
+            return this.navCtrl.navigateRoot(tabRootUrl, {
+                ...navigationExtras,
+                ...hrefExtras,
+                animated: true,
+                animationDirection: 'back',
+            });
+        }
+        else {
+            const lastRoute = this.outlet.getLastRouteView(tab);
+            /**
+             * If there is a lastRoute, goto that, otherwise goto the fallback url of the
+             * selected tab. When falling back to the tab root, honor query params and
+             * fragment declared on the tab button's href.
+             */
+            const url = lastRoute?.url || tabRootUrl;
+            const navigationExtras = lastRoute?.savedExtras ?? (url === tabRootUrl ? hrefExtras : undefined);
+            return this.navCtrl.navigateRoot(url, {
+                ...navigationExtras,
+                animated: true,
+                animationDirection: 'back',
+            });
+        }
+    }
+    setActiveTab(tab) {
+        const tabs = this.tabs;
+        const selectedTab = tabs.find((t) => t.tab === tab);
+        if (!selectedTab) {
+            console.error(`[Ionic Error]: Tab with id: "${tab}" does not exist`);
+            return;
+        };
+        this.leavingTab = this.selectedTab;
+        this.selectedTab = selectedTab;
+        this.ionTabsWillChange.emit({ tab });
+        selectedTab.el.active = true;
+    }
+    tabSwitch() {
+        const { selectedTab, leavingTab } = this;
+        if (this.tabBar && selectedTab) {
+            this.tabBar.selectedTab = selectedTab.tab;
+        };
+        if (leavingTab?.tab !== selectedTab?.tab) {
+            if (leavingTab?.el) {
+                leavingTab.el.active = false;
+            }
+        };
+        if (selectedTab) {
+            this.ionTabsDidChange.emit({ tab: selectedTab.tab });
+        }
+    }
+    getSelected() {
+        if (this.hasTab) {
+            return this.selectedTab?.tab;
+        };
+        return this.outlet.getActiveStackId();
+    }
+    /**
+     * Detects changes to the slot attribute of the tab bar.
+     *
+     * If the slot attribute has changed, then the tab bar
+     * should be relocated to the new slot position.
+     */
+    detectSlotChanges() {
+        this.tabBars.forEach((tabBar) => {
+            // el is a protected attribute from the generated component wrapper
+            const currentSlot = tabBar.el.getAttribute('slot');
+            if (currentSlot !== this.tabBarSlot) {
+                this.tabBarSlot = currentSlot;
+                this.relocateTabBar();
+            }
+        });
+    }
+    /**
+     * Relocates the tab bar to the new slot position.
+     */
+    relocateTabBar() {
+        /**
+         * `el` is a protected attribute from the generated component wrapper.
+         * To avoid having to manually create the wrapper for tab bar, we
+         * cast the tab bar to any and access the protected attribute.
+         */
+        const tabBar = this.tabBar.el;
+        if (this.tabBarSlot === 'top') {
+            /**
+             * A tab bar with a slot of "top" should be inserted
+             * at the top of the container.
+             */
+            this.tabsInner.nativeElement.before(tabBar);
+        }
+        else {
+            /**
+             * A tab bar with a slot of "bottom" or without a slot
+             * should be inserted at the end of the container.
+             */
+            this.tabsInner.nativeElement.after(tabBar);
+        }
+    }
+    /** @nocollapse */ static ɵfac = __vite_ssr_import_1__.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_1__, type: IonTabs, deps: [{ token: __vite_ssr_import_2__.NavController }], target: __vite_ssr_import_1__.ɵɵFactoryTarget.Directive });
+    /** @nocollapse */ static ɵdir = __vite_ssr_import_1__.ɵɵngDeclareDirective({ minVersion: "14.0.0", version: "22.2.3", type: IonTabs, isStandalone: true, selector: "ion-tabs", outputs: { ionTabsWillChange: "ionTabsWillChange", ionTabsDidChange: "ionTabsDidChange" }, host: { listeners: { "ionTabButtonClick": "onTabButtonClick($event)" } }, viewQueries: [{ propertyName: "tabsInner", first: true, predicate: ["tabsInner"], descendants: true, read: __vite_ssr_import_0__.ElementRef, static: true }], ngImport: __vite_ssr_import_1__ });
+};
+__vite_ssr_import_1__.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_1__, type: IonTabs, decorators: [{
+            type: __vite_ssr_import_0__.Directive,
+            args: [{
+                    selector: 'ion-tabs',
+                }]
+        }], ctorParameters: () => [{ type: __vite_ssr_import_2__.NavController }], propDecorators: { tabsInner: [{
+                type: __vite_ssr_import_0__.ViewChild,
+                args: ['tabsInner', { read: __vite_ssr_import_0__.ElementRef, static: true }]
+            }], ionTabsWillChange: [{
+                type: __vite_ssr_import_0__.Output
+            }], ionTabsDidChange: [{
+                type: __vite_ssr_import_0__.Output
+            }], onTabButtonClick: [{
+                type: __vite_ssr_import_0__.HostListener,
+                args: ['ionTabButtonClick', ['$event']]
+            }] } });
+                                
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL0x1aXogRWR1YXJkby9Eb2N1bWVudHMvUHJvamV0b3MvUG9rZUFwcC9wb2tlQXBwL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2NvbW1vbi9kaXJlY3RpdmVzL25hdmlnYXRpb24vdGFicy5qcyIseyJ1cmxzIjoiNSIsImlkcyI6IjYifSxbIjciLCI4Il0sW10sWyI3IiwiOCJdLHt9LCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvY29yZS5tanMiLCIvbm9kZV9tb2R1bGVzL0Bpb25pYy9hbmd1bGFyL2Rpc3QvY29tbW9uL3Byb3ZpZGVycy9uYXYtY29udHJvbGxlci5qcyJd
+//# vitestSourceMap={"version":3,"mappings":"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","names":[],"ignoreList":[0],"sources":["../../../../src/common/directives/navigation/tabs.ts"],"sourcesContent":["import {\n  AfterContentChecked,\n  AfterContentInit,\n  Directive,\n  ElementRef,\n  EventEmitter,\n  HostListener,\n  Output,\n  ViewChild,\n  AfterViewInit,\n  QueryList,\n} from '@angular/core';\nimport type { Params } from '@angular/router';\n\nimport { NavController } from '../../providers/nav-controller';\n\nimport { StackDidChangeEvent, StackWillChangeEvent } from './stack-utils';\n\n/**\n * Extracts `queryParams` and `fragment` from a tab button's href for use\n * as Angular `NavigationExtras`. Returns `undefined` when neither is present.\n */\nconst parseHrefExtras = (href: string | undefined): { queryParams?: Params; fragment?: string } | undefined => {\n  if (!href) {\n    return undefined;\n  }\n\n  const hashIndex = href.indexOf('#');\n  // Treat a bare `#` (no fragment text) as no fragment.\n  const fragment = hashIndex >= 0 && hashIndex < href.length - 1 ? href.slice(hashIndex + 1) : undefined;\n  const beforeHash = hashIndex >= 0 ? href.slice(0, hashIndex) : href;\n\n  const queryIndex = beforeHash.indexOf('?');\n  const search = queryIndex >= 0 ? beforeHash.slice(queryIndex + 1) : '';\n\n  let queryParams: Params | undefined;\n  if (search) {\n    const params = new URLSearchParams(search);\n    queryParams = {};\n    for (const key of new Set(params.keys())) {\n      const all = params.getAll(key);\n      queryParams[key] = all.length > 1 ? all : all[0];\n    }\n  }\n\n  if (!queryParams && fragment === undefined) {\n    return undefined;\n  }\n\n  /**\n   * Build the result with only the populated keys so that a spread of the\n   * returned object does not overwrite saved `queryParams`/`fragment` with\n   * `undefined` (which `Object.assign`/spread would copy as a real key).\n   */\n  const extras: { queryParams?: Params; fragment?: string } = {};\n  if (queryParams) extras.queryParams = queryParams;\n  if (fragment !== undefined) extras.fragment = fragment;\n  return extras;\n};\n\n@Directive({\n  selector: 'ion-tabs',\n})\nexport abstract class IonTabs implements AfterViewInit, AfterContentInit, AfterContentChecked {\n  /**\n   * Note: These must be redeclared on each child class since it needs\n   * access to generated components such as IonRouterOutlet and IonTabBar.\n   */\n  abstract outlet: any;\n  abstract tabBar: any;\n  abstract tabBars: QueryList<any>;\n  abstract tabs: QueryList<any>;\n\n  @ViewChild('tabsInner', { read: ElementRef, static: true }) tabsInner: ElementRef<HTMLDivElement>;\n\n  /**\n   * Emitted before the tab view is changed.\n   */\n  @Output() ionTabsWillChange = new EventEmitter<{ tab: string }>();\n  /**\n   * Emitted after the tab view is changed.\n   */\n  @Output() ionTabsDidChange = new EventEmitter<{ tab: string }>();\n\n  private tabBarSlot = 'bottom';\n\n  private hasTab = false;\n  private selectedTab?: { tab: string };\n  private leavingTab?: any;\n\n  constructor(private navCtrl: NavController) {}\n\n  ngAfterViewInit(): void {\n    /**\n     * Developers must pass at least one ion-tab\n     * inside of ion-tabs if they want to use a\n     * basic tab-based navigation without the\n     * history stack or URL updates associated\n     * with the router.\n     */\n    const firstTab = this.tabs.length > 0 ? this.tabs.first : undefined;\n\n    if (firstTab) {\n      this.hasTab = true;\n      this.setActiveTab(firstTab.tab);\n      this.tabSwitch();\n    }\n  }\n\n  ngAfterContentInit(): void {\n    this.detectSlotChanges();\n  }\n\n  ngAfterContentChecked(): void {\n    this.detectSlotChanges();\n  }\n\n  /**\n   * @internal\n   */\n  onStackWillChange({ enteringView, tabSwitch }: StackWillChangeEvent): void {\n    const stackId = enteringView.stackId;\n    if (tabSwitch && stackId !== undefined) {\n      this.ionTabsWillChange.emit({ tab: stackId });\n    }\n  }\n\n  /**\n   * @internal\n   */\n  onStackDidChange({ enteringView, tabSwitch }: StackDidChangeEvent): void {\n    const stackId = enteringView.stackId;\n    if (tabSwitch && stackId !== undefined) {\n      if (this.tabBar) {\n        this.tabBar.selectedTab = stackId;\n      }\n      this.ionTabsDidChange.emit({ tab: stackId });\n    }\n  }\n\n  /**\n   * Host listener for the `ionTabButtonClick` event. Angular 22 enabled stricter\n   * host-binding type checking, which types `$event` as the DOM `Event`. That is\n   * not assignable to `select`'s public `string | CustomEvent` parameter, so this\n   * thin wrapper narrows the event before forwarding to keep `select`'s public\n   * signature intact.\n   */\n  @HostListener('ionTabButtonClick', ['$event'])\n  onTabButtonClick(ev: Event): Promise<boolean> | undefined {\n    return this.select(ev as CustomEvent);\n  }\n\n  /**\n   * When a tab button is clicked, there are several scenarios:\n   * 1. If the selected tab is currently active (the tab button has been clicked\n   *    again), then it should go to the root view for that tab.\n   *\n   *   a. Get the saved root view from the router outlet. If the saved root view\n   *      matches the tabRootUrl, set the route view to this view including the\n   *      navigation extras. Any `queryParams` or `fragment` declared on the tab\n   *      button's `href` are also forwarded.\n   *   b. If the saved root view from the router outlet does not match, navigate\n   *      to the tabRootUrl, forwarding any `queryParams`/`fragment` declared on\n   *      the tab button's `href`.\n   *\n   * 2. If the current tab tab is not currently selected, get the last route\n   *    view from the router outlet.\n   *\n   *   a. If the last route view exists, navigate to that view including any\n   *      navigation extras.\n   *   b. If the last route view doesn't exist, then navigate to the default\n   *      tabRootUrl, forwarding any `queryParams`/`fragment` declared on the\n   *      tab button's `href`.\n   */\n  select(tabOrEvent: string | CustomEvent): Promise<boolean> | undefined {\n    const isTabString = typeof tabOrEvent === 'string';\n    const tab = isTabString ? tabOrEvent : (tabOrEvent as CustomEvent).detail.tab;\n    const href: string | undefined = isTabString ? undefined : (tabOrEvent as CustomEvent).detail.href;\n\n    /**\n     * If the tabs are not using the router, then\n     * the tab switch logic is handled by the tabs\n     * component itself.\n     */\n    if (this.hasTab) {\n      this.setActiveTab(tab);\n      this.tabSwitch();\n\n      return;\n    }\n\n    const alreadySelected = this.outlet.getActiveStackId() === tab;\n    const tabRootUrl = `${this.outlet.tabsPrefix}/${tab}`;\n\n    /**\n     * The href pathname is ignored here; tab routing is driven by `tabsPrefix/tab`.\n     * Only the query and fragment are forwarded as navigation extras.\n     */\n    const hrefExtras = parseHrefExtras(href);\n\n    /**\n     * If this is a nested tab, prevent the event\n     * from bubbling otherwise the outer tabs\n     * will respond to this event too, causing\n     * the app to get directed to the wrong place.\n     */\n    if (!isTabString) {\n      (tabOrEvent as CustomEvent).stopPropagation();\n    }\n\n    if (alreadySelected) {\n      const activeStackId = this.outlet.getActiveStackId();\n      const activeView = this.outlet.getLastRouteView(activeStackId);\n\n      // If on root tab, do not navigate to root tab again\n      if (activeView?.url === tabRootUrl) {\n        return;\n      }\n\n      const rootView = this.outlet.getRootView(tab);\n      // Keep the explicit rootView null-guard; an optional-chain rewrite changes the short-circuit value spread below.\n      // eslint-disable-next-line @typescript-eslint/prefer-optional-chain\n      const navigationExtras = rootView && tabRootUrl === rootView.url && rootView.savedExtras;\n      return this.navCtrl.navigateRoot(tabRootUrl, {\n        ...navigationExtras,\n        ...hrefExtras,\n        animated: true,\n        animationDirection: 'back',\n      });\n    } else {\n      const lastRoute = this.outlet.getLastRouteView(tab);\n      /**\n       * If there is a lastRoute, goto that, otherwise goto the fallback url of the\n       * selected tab. When falling back to the tab root, honor query params and\n       * fragment declared on the tab button's href.\n       */\n      const url = lastRoute?.url || tabRootUrl;\n      const navigationExtras = lastRoute?.savedExtras ?? (url === tabRootUrl ? hrefExtras : undefined);\n\n      return this.navCtrl.navigateRoot(url, {\n        ...navigationExtras,\n        animated: true,\n        animationDirection: 'back',\n      });\n    }\n  }\n\n  private setActiveTab(tab: string): void {\n    const tabs = this.tabs;\n    const selectedTab = tabs.find((t: any) => t.tab === tab);\n\n    if (!selectedTab) {\n      console.error(`[Ionic Error]: Tab with id: \"${tab}\" does not exist`);\n      return;\n    }\n\n    this.leavingTab = this.selectedTab;\n    this.selectedTab = selectedTab;\n\n    this.ionTabsWillChange.emit({ tab });\n\n    selectedTab.el.active = true;\n  }\n\n  private tabSwitch(): void {\n    const { selectedTab, leavingTab } = this;\n\n    if (this.tabBar && selectedTab) {\n      this.tabBar.selectedTab = selectedTab.tab;\n    }\n\n    if (leavingTab?.tab !== selectedTab?.tab) {\n      if (leavingTab?.el) {\n        leavingTab.el.active = false;\n      }\n    }\n\n    if (selectedTab) {\n      this.ionTabsDidChange.emit({ tab: selectedTab.tab });\n    }\n  }\n\n  getSelected(): string | undefined {\n    if (this.hasTab) {\n      return this.selectedTab?.tab;\n    }\n\n    return this.outlet.getActiveStackId();\n  }\n\n  /**\n   * Detects changes to the slot attribute of the tab bar.\n   *\n   * If the slot attribute has changed, then the tab bar\n   * should be relocated to the new slot position.\n   */\n  private detectSlotChanges(): void {\n    this.tabBars.forEach((tabBar: any) => {\n      // el is a protected attribute from the generated component wrapper\n      const currentSlot = tabBar.el.getAttribute('slot');\n\n      if (currentSlot !== this.tabBarSlot) {\n        this.tabBarSlot = currentSlot;\n        this.relocateTabBar();\n      }\n    });\n  }\n\n  /**\n   * Relocates the tab bar to the new slot position.\n   */\n  private relocateTabBar(): void {\n    /**\n     * `el` is a protected attribute from the generated component wrapper.\n     * To avoid having to manually create the wrapper for tab bar, we\n     * cast the tab bar to any and access the protected attribute.\n     */\n    const tabBar = (this.tabBar as any).el as HTMLElement;\n\n    if (this.tabBarSlot === 'top') {\n      /**\n       * A tab bar with a slot of \"top\" should be inserted\n       * at the top of the container.\n       */\n      this.tabsInner.nativeElement.before(tabBar);\n    } else {\n      /**\n       * A tab bar with a slot of \"bottom\" or without a slot\n       * should be inserted at the end of the container.\n       */\n      this.tabsInner.nativeElement.after(tabBar);\n    }\n  }\n}\n"],"file":"/node_modules/@ionic/angular/dist/common/directives/navigation/tabs.js"}

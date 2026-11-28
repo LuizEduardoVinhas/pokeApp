@@ -1,0 +1,26 @@
+__vite_ssr_exportName__("ToastController", () => { try { return ToastController } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Injectable"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/common/index.js", {"importedNames":["OverlayBaseController"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@ionic/core/dist/index.js", {"importedNames":["toastController"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+
+
+const OverlayBaseController = __vite_ssr_import_1__.OverlayBaseController;
+class ToastController extends OverlayBaseController {
+    constructor() {
+        super((0,__vite_ssr_import_2__.toastController));
+    }
+    /** @nocollapse */ static ɵfac = __vite_ssr_import_3__.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_3__, type: ToastController, deps: [], target: __vite_ssr_import_3__.ɵɵFactoryTarget.Injectable });
+    /** @nocollapse */ static ɵprov = __vite_ssr_import_3__.ɵɵngDeclareInjectable({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_3__, type: ToastController, providedIn: 'root' });
+};
+__vite_ssr_import_3__.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_3__, type: ToastController, decorators: [{
+            type: __vite_ssr_import_0__.Injectable,
+            args: [{
+                    providedIn: 'root',
+                }]
+        }], ctorParameters: () => [] });
+                                            
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL0x1aXogRWR1YXJkby9Eb2N1bWVudHMvUHJvamV0b3MvUG9rZUFwcC9wb2tlQXBwL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2xhenkvcHJvdmlkZXJzL3RvYXN0LWNvbnRyb2xsZXIuanMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3IiwiOCIsIjkiXSxbXSxbIjciLCI4IiwiOSJdLHt9LCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvY29yZS5tanMiLCIvbm9kZV9tb2R1bGVzL0Bpb25pYy9hbmd1bGFyL2Rpc3QvY29tbW9uL2luZGV4LmpzIiwiL25vZGVfbW9kdWxlcy9AaW9uaWMvY29yZS9kaXN0L2luZGV4LmpzIl0=
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AAAA;AACA;AAEA;;;;;;;AAKM,MAAO,eAAgB,SAAQ,qBAAwD;IAC3F;QACE,KAAK,IAAC,sCAAe,CAAC;IACxB;gKAHW,eAAe;oKAAf,eAAe,cAFd,MAAM;;iIAEP,eAAe;kBAH3B,gCAAU;mBAAC;oBACV,UAAU,EAAE,MAAM;iBACnB","names":[],"ignoreList":[0],"sources":["../../../src/lazy/providers/toast-controller.ts"],"sourcesContent":["import { Injectable } from '@angular/core';\nimport { OverlayBaseController } from '@ionic/angular/common';\nimport type { ToastOptions } from '@ionic/core';\nimport { toastController } from '@ionic/core';\n\n@Injectable({\n  providedIn: 'root',\n})\nexport class ToastController extends OverlayBaseController<ToastOptions, HTMLIonToastElement> {\n  constructor() {\n    super(toastController);\n  }\n}\n"],"file":"/node_modules/@ionic/angular/dist/lazy/providers/toast-controller.js"}

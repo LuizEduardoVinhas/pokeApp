@@ -1,0 +1,55 @@
+<ion-header>
+  <ion-toolbar color="secondary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>PokéAPI - Tela 2</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-button
+    expand="block"
+    color="tertiary"
+    [disabled]="loading"
+    (click)="buscarPokemonAleatorio()"
+  >
+    Buscar Outro Pokémon
+  </ion-button>
+
+  @if (loading) {
+  <div class="ion-text-center ion-padding">
+    <ion-spinner name="crescent" color="secondary"></ion-spinner>
+    <p>Buscando outro Pokémon...</p>
+  </div>
+  }
+
+  @if (errorMessage && !loading) {
+  <ion-card color="danger">
+    <ion-card-content>
+      {{ errorMessage }}
+    </ion-card-content>
+  </ion-card>
+  }
+
+  @if (pokemon && !loading) {
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title class="ion-text-capitalize">
+        #{{ pokemon.id }} - {{ pokemon.name }}
+      </ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content class="ion-text-center">
+      <img
+        [src]="pokemon.sprites.front_default"
+        [alt]="'Imagem do Pokémon ' + pokemon.name"
+        class="pokemon-sprite"
+      />
+      <p><strong>Peso:</strong> {{ pesoKG | number:'1.1-1' }} kg</p>
+    </ion-card-content>
+  </ion-card>
+  }
+
+</ion-content>

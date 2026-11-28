@@ -1,0 +1,71 @@
+__vite_ssr_exportName__("IonBackButton", () => { try { return IonBackButton } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/tslib/tslib.es6.mjs", {"importedNames":["__decorate"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["HostListener","Optional","Directive"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/common/utils/proxy.js", {"importedNames":["ProxyCmp"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/common/directives/navigation/router-outlet.js");
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/common/providers/nav-controller.js");
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/common/providers/config.js");
+
+
+
+
+
+
+
+const BACK_BUTTON_INPUTS = ['color', 'defaultHref', 'disabled', 'icon', 'mode', 'routerAnimation', 'text', 'type'];
+let IonBackButton = class IonBackButton {
+    routerOutlet;
+    navCtrl;
+    config;
+    r;
+    z;
+    el;
+    constructor(routerOutlet, navCtrl, config, r, z, c) {
+        this.routerOutlet = routerOutlet;
+        this.navCtrl = navCtrl;
+        this.config = config;
+        this.r = r;
+        this.z = z;
+        c.detach();
+        this.el = this.r.nativeElement;
+    }
+    /**
+     * @internal
+     */
+    onClick(ev) {
+        const defaultHref = this.defaultHref || this.config.get('backButtonDefaultHref');
+        if (this.routerOutlet?.canGoBack()) {
+            this.navCtrl.setDirection('back', undefined, undefined, this.routerAnimation);
+            this.routerOutlet.pop();
+            ev.preventDefault();
+        }
+        else if (defaultHref != null) {
+            this.navCtrl.navigateBack(defaultHref, { animation: this.routerAnimation });
+            ev.preventDefault();
+        }
+    }
+    /** @nocollapse */ static ɵfac = __vite_ssr_import_3__.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_3__, type: IonBackButton, deps: [{ token: __vite_ssr_import_4__.IonRouterOutlet, optional: true }, { token: __vite_ssr_import_5__.NavController }, { token: __vite_ssr_import_6__.Config }, { token: __vite_ssr_import_3__.ElementRef }, { token: __vite_ssr_import_3__.NgZone }, { token: __vite_ssr_import_3__.ChangeDetectorRef }], target: __vite_ssr_import_3__.ɵɵFactoryTarget.Directive });
+    /** @nocollapse */ static ɵdir = __vite_ssr_import_3__.ɵɵngDeclareDirective({ minVersion: "14.0.0", version: "22.2.3", type: IonBackButton, isStandalone: true, inputs: { color: "color", defaultHref: "defaultHref", disabled: "disabled", icon: "icon", mode: "mode", routerAnimation: "routerAnimation", text: "text", type: "type" }, host: { listeners: { "click": "onClick($event)" } }, ngImport: __vite_ssr_import_3__ });
+};
+IonBackButton = (0,__vite_ssr_import_0__.__decorate)([
+    (0,__vite_ssr_import_2__.ProxyCmp)({
+        inputs: BACK_BUTTON_INPUTS,
+    })
+], IonBackButton);
+
+__vite_ssr_import_3__.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_3__, type: IonBackButton, decorators: [{
+            type: __vite_ssr_import_1__.Directive,
+            args: [{
+                    // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+                    inputs: BACK_BUTTON_INPUTS,
+                }]
+        }], ctorParameters: () => [{ type: __vite_ssr_import_4__.IonRouterOutlet, decorators: [{
+                    type: __vite_ssr_import_1__.Optional
+                }] }, { type: __vite_ssr_import_5__.NavController }, { type: __vite_ssr_import_6__.Config }, { type: __vite_ssr_import_3__.ElementRef }, { type: __vite_ssr_import_3__.NgZone }, { type: __vite_ssr_import_3__.ChangeDetectorRef }], propDecorators: { onClick: [{
+                type: __vite_ssr_import_1__.HostListener,
+                args: ['click', ['$event']]
+            }] } });
+                                       
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL0x1aXogRWR1YXJkby9Eb2N1bWVudHMvUHJvamV0b3MvUG9rZUFwcC9wb2tlQXBwL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2NvbW1vbi9kaXJlY3RpdmVzL25hdmlnYXRpb24vYmFjay1idXR0b24uanMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3IiwiOCIsIjkiLCIxMCIsIjExIiwiMTIiXSxbXSxbIjciLCI4IiwiOSIsIjEwIiwiMTEiLCIxMiJdLHt9LCIvbm9kZV9tb2R1bGVzL3RzbGliL3RzbGliLmVzNi5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvY29yZS5tanMiLCIvbm9kZV9tb2R1bGVzL0Bpb25pYy9hbmd1bGFyL2Rpc3QvY29tbW9uL3V0aWxzL3Byb3h5LmpzIiwiL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2NvbW1vbi9kaXJlY3RpdmVzL25hdmlnYXRpb24vcm91dGVyLW91dGxldC5qcyIsIi9ub2RlX21vZHVsZXMvQGlvbmljL2FuZ3VsYXIvZGlzdC9jb21tb24vcHJvdmlkZXJzL25hdi1jb250cm9sbGVyLmpzIiwiL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2NvbW1vbi9wcm92aWRlcnMvY29uZmlnLmpzIl0=
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;AAAA;AAKA;;;;;;;;;;;;AAIA,MAAM,kBAAkB,GAAG,CAAC,OAAO,EAAE,aAAa,EAAE,UAAU,EAAE,MAAM,EAAE,MAAM,EAAE,iBAAiB,EAAE,MAAM,EAAE,MAAM,CAAC;AAY3G,IAAM,aAAa,GAAnB,MAAM,aAAa;IAIF;IACZ;IACA;IACA;IACE;IAPF,EAAE;IAEZ,YACsB,YAA6B,EACzC,OAAsB,EACtB,MAAc,EACd,CAAa,EACX,CAAS,EACnB,CAAoB;QALA,iBAAY,GAAZ,YAAY;QACxB,YAAO,GAAP,OAAO;QACP,WAAM,GAAN,MAAM;QACN,MAAC,GAAD,CAAC;QACC,MAAC,GAAD,CAAC;QAGX,CAAC,CAAC,MAAM,EAAE;QACV,IAAI,CAAC,EAAE,GAAG,IAAI,CAAC,CAAC,CAAC,aAAa;IAChC;IAEA;;;IAIA,OAAO,CAAC,EAAS;QACf,MAAM,WAAW,GAAG,IAAI,CAAC,WAAW,IAAI,IAAI,CAAC,MAAM,CAAC,GAAG,CAAC,uBAAuB,CAAC;QAEhF,IAAI,IAAI,CAAC,YAAY,EAAE,SAAS,EAAE,EAAE;YAClC,IAAI,CAAC,OAAO,CAAC,YAAY,CAAC,MAAM,EAAE,SAAS,EAAE,SAAS,EAAE,IAAI,CAAC,eAAe,CAAC;YAC7E,IAAI,CAAC,YAAY,CAAC,GAAG,EAAE;YACvB,EAAE,CAAC,cAAc,EAAE;QACrB;aAAO,IAAI,WAAW,IAAI,IAAI,EAAE;YAC9B,IAAI,CAAC,OAAO,CAAC,YAAY,CAAC,WAAW,EAAE,EAAE,SAAS,EAAE,IAAI,CAAC,eAAe,EAAE,CAAC;YAC3E,EAAE,CAAC,cAAc,EAAE;QACrB;IACF;gKA9BW,aAAa;iIAAb,aAAa;;AAAb,aAAa;IAPzB,mCAAS;QACR,MAAM,EAAE,kBAAkB;KAC3B;GAKY,aAAa,CA+BzB;;iIA/BY,aAAa;kBAJzB,+BAAS;mBAAC;oBACT;oBACA,MAAM,EAAE,kBAAkB;iBAC3B;;0BAKI;;sBAcF,kCAAY;uBAAC,OAAO,EAAE,CAAC,QAAQ,CAAC","names":[],"ignoreList":[0],"sources":["../../../../src/common/directives/navigation/back-button.ts"],"sourcesContent":["import { HostListener, Optional, ElementRef, NgZone, ChangeDetectorRef, Directive } from '@angular/core';\nimport type { Components } from '@ionic/core';\n\nimport { Config } from '../../providers/config';\nimport { NavController } from '../../providers/nav-controller';\nimport { ProxyCmp } from '../../utils/proxy';\n\nimport { IonRouterOutlet } from './router-outlet';\n\nconst BACK_BUTTON_INPUTS = ['color', 'defaultHref', 'disabled', 'icon', 'mode', 'routerAnimation', 'text', 'type'];\n\n// eslint-disable-next-line @typescript-eslint/no-empty-object-type\nexport declare interface IonBackButton extends Components.IonBackButton {}\n\n@ProxyCmp({\n  inputs: BACK_BUTTON_INPUTS,\n})\n@Directive({\n  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property\n  inputs: BACK_BUTTON_INPUTS,\n})\nexport class IonBackButton {\n  protected el: HTMLElement;\n\n  constructor(\n    @Optional() private routerOutlet: IonRouterOutlet,\n    private navCtrl: NavController,\n    private config: Config,\n    private r: ElementRef,\n    protected z: NgZone,\n    c: ChangeDetectorRef\n  ) {\n    c.detach();\n    this.el = this.r.nativeElement;\n  }\n\n  /**\n   * @internal\n   */\n  @HostListener('click', ['$event'])\n  onClick(ev: Event): void {\n    const defaultHref = this.defaultHref || this.config.get('backButtonDefaultHref');\n\n    if (this.routerOutlet?.canGoBack()) {\n      this.navCtrl.setDirection('back', undefined, undefined, this.routerAnimation);\n      this.routerOutlet.pop();\n      ev.preventDefault();\n    } else if (defaultHref != null) {\n      this.navCtrl.navigateBack(defaultHref, { animation: this.routerAnimation });\n      ev.preventDefault();\n    }\n  }\n}\n"],"file":"/node_modules/@ionic/angular/dist/common/directives/navigation/back-button.js"}

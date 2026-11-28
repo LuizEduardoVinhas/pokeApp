@@ -1,0 +1,33 @@
+__vite_ssr_exportName__("IonBackButton", () => { try { return IonBackButton } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Optional","Component","ChangeDetectionStrategy"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/common/index.js", {"importedNames":["IonBackButton"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/directives/navigation/ion-router-outlet.js");
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/common/index.js");
+
+
+
+
+
+const IonBackButtonBase = __vite_ssr_import_1__.IonBackButton;
+class IonBackButton extends IonBackButtonBase {
+    constructor(routerOutlet, navCtrl, config, r, z, c) {
+        super(routerOutlet, navCtrl, config, r, z, c);
+    }
+    /** @nocollapse */ static ɵfac = __vite_ssr_import_2__.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_2__, type: IonBackButton, deps: [{ token: __vite_ssr_import_3__.IonRouterOutlet, optional: true }, { token: __vite_ssr_import_4__.NavController }, { token: __vite_ssr_import_4__.Config }, { token: __vite_ssr_import_2__.ElementRef }, { token: __vite_ssr_import_2__.NgZone }, { token: __vite_ssr_import_2__.ChangeDetectorRef }], target: __vite_ssr_import_2__.ɵɵFactoryTarget.Component });
+    /** @nocollapse */ static ɵcmp = __vite_ssr_import_2__.ɵɵngDeclareComponent({ minVersion: "14.0.0", version: "22.2.3", type: IonBackButton, isStandalone: false, selector: "ion-back-button", usesInheritance: true, ngImport: __vite_ssr_import_2__, template: '<ng-content></ng-content>', isInline: true, changeDetection: __vite_ssr_import_2__.ChangeDetectionStrategy.OnPush });
+};
+__vite_ssr_import_2__.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_2__, type: IonBackButton, decorators: [{
+            type: __vite_ssr_import_0__.Component,
+            args: [{
+                    standalone: false,
+                    selector: 'ion-back-button',
+                    template: '<ng-content></ng-content>',
+                    changeDetection: __vite_ssr_import_0__.ChangeDetectionStrategy.OnPush,
+                }]
+        }], ctorParameters: () => [{ type: __vite_ssr_import_3__.IonRouterOutlet, decorators: [{
+                    type: __vite_ssr_import_0__.Optional
+                }] }, { type: __vite_ssr_import_4__.NavController }, { type: __vite_ssr_import_4__.Config }, { type: __vite_ssr_import_2__.ElementRef }, { type: __vite_ssr_import_2__.NgZone }, { type: __vite_ssr_import_2__.ChangeDetectorRef }] });
+                                           
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL0x1aXogRWR1YXJkby9Eb2N1bWVudHMvUHJvamV0b3MvUG9rZUFwcC9wb2tlQXBwL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2xhenkvZGlyZWN0aXZlcy9uYXZpZ2F0aW9uL2lvbi1iYWNrLWJ1dHRvbi5qcyIseyJ1cmxzIjoiNSIsImlkcyI6IjYifSxbIjciLCI4IiwiOSJdLFtdLFsiNyIsIjgiLCI5Il0se30sIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyIsIi9ub2RlX21vZHVsZXMvQGlvbmljL2FuZ3VsYXIvZGlzdC9jb21tb24vaW5kZXguanMiLCIvbm9kZV9tb2R1bGVzL0Bpb25pYy9hbmd1bGFyL2Rpc3QvbGF6eS9kaXJlY3RpdmVzL25hdmlnYXRpb24vaW9uLXJvdXRlci1vdXRsZXQuanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AAAA;AACA;;;;;;;;;;AAUM,MAAO,aAAc,SAAQ,iBAAiB;IAClD,YACc,YAA6B,EACzC,OAAsB,EACtB,MAAc,EACd,CAAa,EACb,CAAS,EACT,CAAoB;QAEpB,KAAK,CAAC,YAAY,EAAE,OAAO,EAAE,MAAM,EAAE,CAAC,EAAE,CAAC,EAAE,CAAC,CAAC;IAC/C;gKAVW,aAAa;iIAAb,aAAa,sHAHd,2BAA2B;;iIAG1B,aAAa;kBANzB,+BAAS;mBAAC;oBACT,UAAU,EAAE,KAAK;oBACjB,QAAQ,EAAE,iBAAiB;oBAC3B,QAAQ,EAAE,2BAA2B;oBACrC,eAAe,EAAE,6CAAuB,CAAC,MAAM;iBAChD;;0BAGI","names":[],"ignoreList":[0],"sources":["../../../../src/lazy/directives/navigation/ion-back-button.ts"],"sourcesContent":["import { Optional, ElementRef, NgZone, ChangeDetectorRef, Component, ChangeDetectionStrategy } from '@angular/core';\nimport { IonBackButton as IonBackButtonBase, NavController, Config } from '@ionic/angular/common';\n\nimport { IonRouterOutlet } from './ion-router-outlet';\n\n@Component({\n  standalone: false,\n  selector: 'ion-back-button',\n  template: '<ng-content></ng-content>',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n})\nexport class IonBackButton extends IonBackButtonBase {\n  constructor(\n    @Optional() routerOutlet: IonRouterOutlet,\n    navCtrl: NavController,\n    config: Config,\n    r: ElementRef,\n    z: NgZone,\n    c: ChangeDetectorRef\n  ) {\n    super(routerOutlet, navCtrl, config, r, z, c);\n  }\n}\n"],"file":"/node_modules/@ionic/angular/dist/lazy/directives/navigation/ion-back-button.js"}

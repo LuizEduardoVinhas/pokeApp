@@ -1,0 +1,26 @@
+__vite_ssr_exportName__("PopoverController", () => { try { return PopoverController } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Injector","inject","EnvironmentInjector"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/common/index.js", {"importedNames":["AngularDelegate","OverlayBaseController"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@ionic/core/dist/index.js", {"importedNames":["popoverController"]});
+
+
+
+const OverlayBaseController = __vite_ssr_import_1__.OverlayBaseController;
+class PopoverController extends OverlayBaseController {
+    angularDelegate = (0,__vite_ssr_import_0__.inject)((0,__vite_ssr_import_1__.AngularDelegate));
+    injector = (0,__vite_ssr_import_0__.inject)((0,__vite_ssr_import_0__.Injector));
+    environmentInjector = (0,__vite_ssr_import_0__.inject)((0,__vite_ssr_import_0__.EnvironmentInjector));
+    constructor() {
+        super((0,__vite_ssr_import_2__.popoverController));
+    }
+    create(opts) {
+        const { injector: customInjector, ...restOpts } = opts;
+        return super.create({
+            ...restOpts,
+            delegate: this.angularDelegate.create(this.environmentInjector, this.injector, 'popover', customInjector),
+        });
+    }
+}
+                                              
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL0x1aXogRWR1YXJkby9Eb2N1bWVudHMvUHJvamV0b3MvUG9rZUFwcC9wb2tlQXBwL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2xhenkvcHJvdmlkZXJzL3BvcG92ZXItY29udHJvbGxlci5qcyIseyJ1cmxzIjoiNSIsImlkcyI6IjYifSxbIjciLCI4IiwiOSJdLFtdLFsiNyIsIjgiLCI5Il0se30sIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyIsIi9ub2RlX21vZHVsZXMvQGlvbmljL2FuZ3VsYXIvZGlzdC9jb21tb24vaW5kZXguanMiLCIvbm9kZV9tb2R1bGVzL0Bpb25pYy9jb3JlL2Rpc3QvaW5kZXguanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AAAA;AACA;AAEA;;;;;AAEM,MAAO,iBAAkB,SAAQ,qBAA4D;IACzF,eAAe,GAAG,oCAAO,sCAAe,CAAC;IACzC,QAAQ,GAAG,oCAAO,+BAAQ,CAAC;IAC3B,mBAAmB,GAAG,oCAAO,0CAAmB,CAAC;IAEzD;QACE,KAAK,IAAC,wCAAiB,CAAC;IAC1B;IAEA,MAAM,CAAC,IAAoB;QACzB,MAAM,EAAE,QAAQ,EAAE,cAAc,EAAE,GAAG,QAAQ,EAAE,GAAG,IAAI;QACtD,OAAO,KAAK,CAAC,MAAM,CAAC;YAClB,GAAG,QAAQ;YACX,QAAQ,EAAE,IAAI,CAAC,eAAe,CAAC,MAAM,CAAC,IAAI,CAAC,mBAAmB,EAAE,IAAI,CAAC,QAAQ,EAAE,SAAS,EAAE,cAAc,CAAC;SAC1G,CAAC;IACJ","names":[],"ignoreList":[0],"sources":["../../../src/lazy/providers/popover-controller.ts"],"sourcesContent":["import { Injector, inject, EnvironmentInjector } from '@angular/core';\nimport { AngularDelegate, OverlayBaseController } from '@ionic/angular/common';\nimport type { PopoverOptions } from '@ionic/angular/common';\nimport { popoverController } from '@ionic/core';\n\nexport class PopoverController extends OverlayBaseController<PopoverOptions, HTMLIonPopoverElement> {\n  private angularDelegate = inject(AngularDelegate);\n  private injector = inject(Injector);\n  private environmentInjector = inject(EnvironmentInjector);\n\n  constructor() {\n    super(popoverController);\n  }\n\n  create(opts: PopoverOptions): Promise<HTMLIonPopoverElement> {\n    const { injector: customInjector, ...restOpts } = opts;\n    return super.create({\n      ...restOpts,\n      delegate: this.angularDelegate.create(this.environmentInjector, this.injector, 'popover', customInjector),\n    });\n  }\n}\n"],"file":"/node_modules/@ionic/angular/dist/lazy/providers/popover-controller.js"}

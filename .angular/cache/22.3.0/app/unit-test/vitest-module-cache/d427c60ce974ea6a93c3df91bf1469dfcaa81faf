@@ -1,0 +1,22 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-FSMQNXOB.js", {"importedNames":["PokemonService"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-CGZBV6BD.js");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+
+
+// src/app/services/pokemon.spec.ts
+
+describe("PokemonService", () => {
+	let service;
+	beforeEach(() => {
+		__vite_ssr_import_2__.TestBed.configureTestingModule({});
+		service = __vite_ssr_import_2__.TestBed.inject((0,__vite_ssr_import_0__.PokemonService));
+	});
+	it("should be created", () => {
+		expect(service).toBeTruthy();
+	});
+});
+//# debugId=2df63a17-7981-55f9-a09d-9bd7b5b16057
+//# sourceMappingURL=spec-app-services-pokemon.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL0x1aXogRWR1YXJkby9Eb2N1bWVudHMvUHJvamV0b3MvUG9rZUFwcC9wb2tlQXBwL3NyYy9hcHAvc2VydmljZXMvcG9rZW1vbi5zcGVjLnRzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5Il0sW10sWyI3IiwiOCIsIjkiXSx7fSwiL2NodW5rLUZTTVFOWE9CLmpzIiwiL2NodW5rLUNHWkJWNkJELmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL3Rlc3RpbmcubWpzIl0=
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;AAAA;;;;;AAGA,SAAS,wBAAuB;CAC9B,IAAI;CAEJ,iBAAgB;EACd,8BAAQ,uBAAuB,EAAE;EACjC,UAAU,8BAAQ,UAAO,qCAAc;CACzC,CAAC;CAED,GAAG,2BAA0B;EAC3B,OAAO,OAAO,EAAE,WAAU;CAC5B,CAAC;AACH,CAAC","names":[],"ignoreList":[],"sources":["pokemon.spec.ts"],"sourcesContent":["import { TestBed } from '@angular/core/testing';\r\nimport { PokemonService } from './pokemon';\r\n\r\ndescribe('PokemonService', () => {\r\n  let service: PokemonService;\r\n\r\n  beforeEach(() => {\r\n    TestBed.configureTestingModule({});\r\n    service = TestBed.inject(PokemonService);\r\n  });\r\n\r\n  it('should be created', () => {\r\n    expect(service).toBeTruthy();\r\n  });\r\n});\r\n"],"file":"/src/app/services/pokemon.spec.ts"}

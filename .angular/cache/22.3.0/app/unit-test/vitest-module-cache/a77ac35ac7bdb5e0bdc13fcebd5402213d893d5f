@@ -1,0 +1,69 @@
+__vite_ssr_exportName__("IonTabs", () => { try { return IonTabs } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["ChangeDetectionStrategy","Component","ContentChild","ContentChildren","ViewChild"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/common/index.js", {"importedNames":["IonTabs"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/directives/proxies.js", {"importedNames":["IonTabBar","IonTab"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/directives/navigation/ion-router-outlet.js", {"importedNames":["IonRouterOutlet"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/common.mjs");
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/directives/navigation/ion-router-outlet.js");
+
+
+
+
+
+
+
+const IonTabsBase = __vite_ssr_import_1__.IonTabs;
+class IonTabs extends IonTabsBase {
+    outlet;
+    tabBar;
+    tabBars;
+    tabs;
+    /** @nocollapse */ static ɵfac = __vite_ssr_import_4__.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_4__, type: IonTabs, deps: null, target: __vite_ssr_import_4__.ɵɵFactoryTarget.Component });
+    /** @nocollapse */ static ɵcmp = __vite_ssr_import_4__.ɵɵngDeclareComponent({ minVersion: "14.0.0", version: "22.2.3", type: IonTabs, isStandalone: false, selector: "ion-tabs", queries: [{ propertyName: "tabBar", first: true, predicate: __vite_ssr_import_2__.IonTabBar, descendants: true }, { propertyName: "tabBars", predicate: __vite_ssr_import_2__.IonTabBar }, { propertyName: "tabs", predicate: __vite_ssr_import_2__.IonTab }], viewQueries: [{ propertyName: "outlet", first: true, predicate: ["outlet"], descendants: true, read: __vite_ssr_import_3__.IonRouterOutlet }], usesInheritance: true, ngImport: __vite_ssr_import_4__, template: `
+    <ng-content select="[slot=top]"></ng-content>
+    <div class="tabs-inner" #tabsInner>
+      <ion-router-outlet
+        *ngIf="tabs.length === 0"
+        #outlet
+        tabs="true"
+        (stackWillChange)="onStackWillChange($event)"
+        (stackDidChange)="onStackDidChange($event)"
+      ></ion-router-outlet>
+      <ng-content *ngIf="tabs.length > 0" select="ion-tab"></ng-content>
+    </div>
+    <ng-content></ng-content>
+  `, isInline: true, styles: ["\n      :host {\n        display: flex;\n        position: absolute;\n        top: 0;\n        left: 0;\n        right: 0;\n        bottom: 0;\n\n        flex-direction: column;\n\n        width: 100%;\n        height: 100%;\n\n        contain: layout size style;\n      }\n      .tabs-inner {\n        position: relative;\n\n        flex: 1;\n\n        contain: layout size style;\n      }\n    "], dependencies: [{ kind: "directive", type: __vite_ssr_import_5__.NgIf, selector: "[ngIf]", inputs: ["ngIf", "ngIfThen", "ngIfElse"] }, { kind: "component", type: __vite_ssr_import_6__.IonRouterOutlet, selector: "ion-router-outlet" }], changeDetection: __vite_ssr_import_4__.ChangeDetectionStrategy.Default });
+};
+__vite_ssr_import_4__.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_4__, type: IonTabs, decorators: [{
+            type: __vite_ssr_import_0__.Component,
+            args: [{ standalone: false, selector: 'ion-tabs', changeDetection: __vite_ssr_import_0__.ChangeDetectionStrategy.Default, template: `
+    <ng-content select="[slot=top]"></ng-content>
+    <div class="tabs-inner" #tabsInner>
+      <ion-router-outlet
+        *ngIf="tabs.length === 0"
+        #outlet
+        tabs="true"
+        (stackWillChange)="onStackWillChange($event)"
+        (stackDidChange)="onStackDidChange($event)"
+      ></ion-router-outlet>
+      <ng-content *ngIf="tabs.length > 0" select="ion-tab"></ng-content>
+    </div>
+    <ng-content></ng-content>
+  `, styles: ["\n      :host {\n        display: flex;\n        position: absolute;\n        top: 0;\n        left: 0;\n        right: 0;\n        bottom: 0;\n\n        flex-direction: column;\n\n        width: 100%;\n        height: 100%;\n\n        contain: layout size style;\n      }\n      .tabs-inner {\n        position: relative;\n\n        flex: 1;\n\n        contain: layout size style;\n      }\n    "] }]
+        }], propDecorators: { outlet: [{
+                type: __vite_ssr_import_0__.ViewChild,
+                args: ['outlet', { read: __vite_ssr_import_3__.IonRouterOutlet, static: false }]
+            }], tabBar: [{
+                type: __vite_ssr_import_0__.ContentChild,
+                args: [__vite_ssr_import_2__.IonTabBar, { static: false }]
+            }], tabBars: [{
+                type: __vite_ssr_import_0__.ContentChildren,
+                args: [__vite_ssr_import_2__.IonTabBar]
+            }], tabs: [{
+                type: __vite_ssr_import_0__.ContentChildren,
+                args: [__vite_ssr_import_2__.IonTab]
+            }] } });
+                                    
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL0x1aXogRWR1YXJkby9Eb2N1bWVudHMvUHJvamV0b3MvUG9rZUFwcC9wb2tlQXBwL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2xhenkvZGlyZWN0aXZlcy9uYXZpZ2F0aW9uL2lvbi10YWJzLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiLCIxMSJdLFtdLFsiNyIsIjgiLCI5IiwiMTAiLCIxMSJdLHt9LCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvY29yZS5tanMiLCIvbm9kZV9tb2R1bGVzL0Bpb25pYy9hbmd1bGFyL2Rpc3QvY29tbW9uL2luZGV4LmpzIiwiL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2xhenkvZGlyZWN0aXZlcy9wcm94aWVzLmpzIiwiL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2xhenkvZGlyZWN0aXZlcy9uYXZpZ2F0aW9uL2lvbi1yb3V0ZXItb3V0bGV0LmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb21tb24vZmVzbTIwMjIvY29tbW9uLm1qcyJd
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AAAA;AACA;AAEA;AAEA;;;;;;;;;;;;AAkDM,MAAO,OAAQ,SAAQ,WAAW;IACyB,MAAM;IAEzB,MAAM;IACtB,OAAO;IACV,IAAI;gKALlB,OAAO;iIAAP,OAAO,yGAGJ,+BAAS,6DACN,+BAAS,uCACT,4BAAM,0GAJM,qCAAe,uEA1ClC;;;;;;;;;;;;;GAaT;;iIA4BU,OAAO;kBAhDnB,+BAAS;iCACI,KAAK,YACP,UAAU,mBAIH,6CAAuB,CAAC,OAAO,YACtC;;;;;;;;;;;;;GAaT;;sBA6BA,+BAAS;uBAAC,QAAQ,EAAE,EAAE,IAAI,EAAE,qCAAe,EAAE,MAAM,EAAE,KAAK,EAAE;;sBAE5D,kCAAY;uBAAC,+BAAS,EAAE,EAAE,MAAM,EAAE,KAAK,EAAE;;sBACzC,qCAAe;uBAAC,+BAAS;;sBACzB,qCAAe;uBAAC,4BAAM","names":[],"ignoreList":[0],"sources":["../../../../src/lazy/directives/navigation/ion-tabs.ts"],"sourcesContent":["import { ChangeDetectionStrategy, Component, ContentChild, ContentChildren, ViewChild, QueryList } from '@angular/core';\nimport { IonTabs as IonTabsBase } from '@ionic/angular/common';\n\nimport { IonTabBar, IonTab } from '../proxies';\n\nimport { IonRouterOutlet } from './ion-router-outlet';\n\n@Component({\n  standalone: false,\n  selector: 'ion-tabs',\n  // Renders the ion-router-outlet its tab pages are created into, so an OnPush\n  // strategy here would stop change detection reaching them.\n  // eslint-disable-next-line @angular-eslint/prefer-on-push-component-change-detection\n  changeDetection: ChangeDetectionStrategy.Default,\n  template: `\n    <ng-content select=\"[slot=top]\"></ng-content>\n    <div class=\"tabs-inner\" #tabsInner>\n      <ion-router-outlet\n        *ngIf=\"tabs.length === 0\"\n        #outlet\n        tabs=\"true\"\n        (stackWillChange)=\"onStackWillChange($event)\"\n        (stackDidChange)=\"onStackDidChange($event)\"\n      ></ion-router-outlet>\n      <ng-content *ngIf=\"tabs.length > 0\" select=\"ion-tab\"></ng-content>\n    </div>\n    <ng-content></ng-content>\n  `,\n  styles: [\n    `\n      :host {\n        display: flex;\n        position: absolute;\n        top: 0;\n        left: 0;\n        right: 0;\n        bottom: 0;\n\n        flex-direction: column;\n\n        width: 100%;\n        height: 100%;\n\n        contain: layout size style;\n      }\n      .tabs-inner {\n        position: relative;\n\n        flex: 1;\n\n        contain: layout size style;\n      }\n    `,\n  ],\n})\nexport class IonTabs extends IonTabsBase {\n  @ViewChild('outlet', { read: IonRouterOutlet, static: false }) outlet: IonRouterOutlet;\n\n  @ContentChild(IonTabBar, { static: false }) tabBar: IonTabBar | undefined;\n  @ContentChildren(IonTabBar) tabBars: QueryList<IonTabBar>;\n  @ContentChildren(IonTab) tabs: QueryList<IonTab>;\n}\n"],"file":"/node_modules/@ionic/angular/dist/lazy/directives/navigation/ion-tabs.js"}

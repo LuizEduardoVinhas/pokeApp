@@ -1,0 +1,35 @@
+__vite_ssr_exportName__("appInitialize", () => { try { return appInitialize } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/common/index.js", {"importedNames":["raf"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@ionic/core/dist/index.js", {"importedNames":["setupConfig"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@ionic/core/loader/index.js", {"importedNames":["defineCustomElements"]});
+
+
+
+// TODO(FW-2827): types
+const appInitialize = (config, doc, zone) => {
+    return () => {
+        const win = doc.defaultView;
+        if (win && typeof window !== 'undefined') {
+            (0,__vite_ssr_import_1__.setupConfig)({
+                ...config,
+                _zoneGate: (h) => zone.run(h),
+            });
+            const aelFn = '__zone_symbol__addEventListener' in doc.body ? '__zone_symbol__addEventListener' : 'addEventListener';
+            return (0,__vite_ssr_import_2__.defineCustomElements)(win, {
+                exclude: ['ion-tabs'],
+                syncQueue: true,
+                raf: __vite_ssr_import_0__.raf,
+                jmp: (h) => zone.runOutsideAngular(h),
+                ael(elm, eventName, cb, opts) {
+                    elm[aelFn](eventName, cb, opts);
+                },
+                rel(elm, eventName, cb, opts) {
+                    elm.removeEventListener(eventName, cb, opts);
+                },
+            });
+        }
+    };
+};
+                                          
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL0x1aXogRWR1YXJkby9Eb2N1bWVudHMvUHJvamV0b3MvUG9rZUFwcC9wb2tlQXBwL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2xhenkvYXBwLWluaXRpYWxpemUuanMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3IiwiOCIsIjkiXSxbXSxbIjciLCI4IiwiOSJdLHt9LCIvbm9kZV9tb2R1bGVzL0Bpb25pYy9hbmd1bGFyL2Rpc3QvY29tbW9uL2luZGV4LmpzIiwiL25vZGVfbW9kdWxlcy9AaW9uaWMvY29yZS9kaXN0L2luZGV4LmpzIiwiL25vZGVfbW9kdWxlcy9AaW9uaWMvY29yZS9sb2FkZXIvaW5kZXguanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AAEA;AACA;AACA;;;;AAEA;AAEO,MAAM,aAAa,GAAG,CAAC,MAAc,EAAE,GAAa,EAAE,IAAY,EAAE,EAAE;IAC3E,OAAO,GAAQ,EAAE;QACf,MAAM,GAAG,GAA4B,GAAG,CAAC,WAAkB;QAC3D,IAAI,GAAG,IAAI,OAAQ,MAAc,KAAK,WAAW,EAAE;YACjD,sCAAY;gBACV,GAAG,MAAM;gBACT,SAAS,EAAE,CAAC,CAAM,EAAE,EAAE,CAAC,IAAI,CAAC,GAAG,CAAC,CAAC,CAAC;aACnC,CAAC;YAEF,MAAM,KAAK,GACT,iCAAiC,IAAK,GAAG,CAAC,IAAY,CAAC,CAAC,CAAC,iCAAiC,CAAC,CAAC,CAAC,kBAAkB;YAEjH,OAAO,+CAAqB,GAAG,EAAE;gBAC/B,OAAO,EAAE,CAAC,UAAU,CAAC;gBACrB,SAAS,EAAE,IAAI;gBACf,8BAAG;gBACH,GAAG,EAAE,CAAC,CAAM,EAAE,EAAE,CAAC,IAAI,CAAC,iBAAiB,CAAC,CAAC,CAAC;gBAC1C,GAAG,CAAC,GAAG,EAAE,SAAS,EAAE,EAAE,EAAE,IAAI;oBACzB,GAAW,CAAC,KAAK,CAAC,CAAC,SAAS,EAAE,EAAE,EAAE,IAAI,CAAC;gBAC1C,CAAC;gBACD,GAAG,CAAC,GAAG,EAAE,SAAS,EAAE,EAAE,EAAE,IAAI;oBAC1B,GAAG,CAAC,mBAAmB,CAAC,SAAS,EAAE,EAAE,EAAE,IAAI,CAAC;gBAC9C,CAAC;aACF,CAAC;QACJ;IACF,CAAC;AACH,CAAC","names":[],"ignoreList":[0],"sources":["../../src/lazy/app-initialize.ts"],"sourcesContent":["import { NgZone } from '@angular/core';\nimport type { Config, IonicWindow } from '@ionic/angular/common';\nimport { raf } from '@ionic/angular/common';\nimport { setupConfig } from '@ionic/core';\nimport { defineCustomElements } from '@ionic/core/loader';\n\n// TODO(FW-2827): types\n\nexport const appInitialize = (config: Config, doc: Document, zone: NgZone) => {\n  return (): any => {\n    const win: IonicWindow | undefined = doc.defaultView as any;\n    if (win && typeof (window as any) !== 'undefined') {\n      setupConfig({\n        ...config,\n        _zoneGate: (h: any) => zone.run(h),\n      });\n\n      const aelFn =\n        '__zone_symbol__addEventListener' in (doc.body as any) ? '__zone_symbol__addEventListener' : 'addEventListener';\n\n      return defineCustomElements(win, {\n        exclude: ['ion-tabs'],\n        syncQueue: true,\n        raf,\n        jmp: (h: any) => zone.runOutsideAngular(h),\n        ael(elm, eventName, cb, opts) {\n          (elm as any)[aelFn](eventName, cb, opts);\n        },\n        rel(elm, eventName, cb, opts) {\n          elm.removeEventListener(eventName, cb, opts);\n        },\n      });\n    }\n  };\n};\n"],"file":"/node_modules/@ionic/angular/dist/lazy/app-initialize.js"}

@@ -1,0 +1,142 @@
+__vite_ssr_exportName__("IonicModule", () => { try { return IonicModule } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/common.mjs", {"importedNames":["CommonModule","DOCUMENT"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["APP_INITIALIZER","NgModule","NgZone"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/common/index.js", {"importedNames":["ConfigToken","AngularDelegate","provideComponentInputBinding"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/app-initialize.js", {"importedNames":["appInitialize"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/directives/control-value-accessors/index.js", {"importedNames":["BooleanValueAccessorDirective","NumericValueAccessorDirective","SelectValueAccessorDirective","TextValueAccessorDirective"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/directives/navigation/ion-back-button.js", {"importedNames":["IonBackButton"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/directives/navigation/ion-nav.js", {"importedNames":["IonNav"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/directives/navigation/ion-router-outlet.js", {"importedNames":["IonRouterOutlet"]});
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/directives/navigation/ion-tabs.js", {"importedNames":["IonTabs"]});
+const __vite_ssr_import_9__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/directives/navigation/router-link-delegate.js", {"importedNames":["RouterLinkDelegateDirective","RouterLinkWithHrefDelegateDirective"]});
+const __vite_ssr_import_10__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/directives/overlays/modal.js", {"importedNames":["IonModal"]});
+const __vite_ssr_import_11__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/directives/overlays/popover.js", {"importedNames":["IonPopover"]});
+const __vite_ssr_import_12__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/directives/proxies-list.js", {"importedNames":["DIRECTIVES"]});
+const __vite_ssr_import_13__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/directives/validators/index.js", {"importedNames":["IonMaxValidator","IonMinValidator"]});
+const __vite_ssr_import_14__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/providers/modal-controller.js", {"importedNames":["ModalController"]});
+const __vite_ssr_import_15__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/providers/popover-controller.js", {"importedNames":["PopoverController"]});
+const __vite_ssr_import_16__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_17__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/directives/proxies.js");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const DECLARATIONS = [
+    // generated proxies
+    ...__vite_ssr_import_12__.DIRECTIVES,
+    // manual proxies
+    __vite_ssr_import_10__.IonModal,
+    __vite_ssr_import_11__.IonPopover,
+    // ngModel accessors
+    __vite_ssr_import_4__.BooleanValueAccessorDirective,
+    __vite_ssr_import_4__.NumericValueAccessorDirective,
+    __vite_ssr_import_4__.SelectValueAccessorDirective,
+    __vite_ssr_import_4__.TextValueAccessorDirective,
+    // navigation
+    __vite_ssr_import_8__.IonTabs,
+    __vite_ssr_import_7__.IonRouterOutlet,
+    __vite_ssr_import_5__.IonBackButton,
+    __vite_ssr_import_6__.IonNav,
+    __vite_ssr_import_9__.RouterLinkDelegateDirective,
+    __vite_ssr_import_9__.RouterLinkWithHrefDelegateDirective,
+    // validators
+    __vite_ssr_import_13__.IonMinValidator,
+    __vite_ssr_import_13__.IonMaxValidator,
+];
+/**
+ * @deprecated `IonicModule` is deprecated and will be removed in a future major version.
+ * Use `provideIonicAngular()` instead, which works in both standalone and NgModule-based
+ * applications. Refer to https://ionicframework.com/docs/angular/build-options for migration steps.
+ */
+class IonicModule {
+    /**
+     * @deprecated `IonicModule.forRoot()` is deprecated and will be removed in a future major version.
+     * Use `provideIonicAngular()` instead. Any config passed here can be passed as an object to that
+     * function. Refer to https://ionicframework.com/docs/angular/build-options for migration steps.
+     */
+    static forRoot(config = {}) {
+        console.warn(`[Ionic Warning]: IonicModule has been deprecated in favor of provideIonicAngular() and will be removed in a future major version. Refer to https://ionicframework.com/docs/angular/build-options for migration steps.`);
+        return {
+            ngModule: IonicModule,
+            providers: [
+                {
+                    provide: __vite_ssr_import_2__.ConfigToken,
+                    useValue: config,
+                },
+                {
+                    provide: __vite_ssr_import_1__.APP_INITIALIZER,
+                    useFactory: __vite_ssr_import_3__.appInitialize,
+                    multi: true,
+                    deps: [__vite_ssr_import_2__.ConfigToken, __vite_ssr_import_0__.DOCUMENT, __vite_ssr_import_1__.NgZone],
+                },
+                __vite_ssr_import_2__.AngularDelegate,
+                (0,__vite_ssr_import_2__.provideComponentInputBinding)(),
+            ],
+        };
+    }
+    /** @nocollapse */ static ɵfac = __vite_ssr_import_16__.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_16__, type: IonicModule, deps: [], target: __vite_ssr_import_16__.ɵɵFactoryTarget.NgModule });
+    /** @nocollapse */ static ɵmod = __vite_ssr_import_16__.ɵɵngDeclareNgModule({ minVersion: "14.0.0", version: "22.2.3", ngImport: __vite_ssr_import_16__, type: IonicModule, declarations: [__vite_ssr_import_17__.IonAccordion, __vite_ssr_import_17__.IonAccordionGroup, __vite_ssr_import_17__.IonActionSheet, __vite_ssr_import_17__.IonAlert, __vite_ssr_import_17__.IonApp, __vite_ssr_import_17__.IonAvatar, __vite_ssr_import_17__.IonBackdrop, __vite_ssr_import_17__.IonBadge, __vite_ssr_import_17__.IonBreadcrumb, __vite_ssr_import_17__.IonBreadcrumbs, __vite_ssr_import_17__.IonButton, __vite_ssr_import_17__.IonButtons, __vite_ssr_import_17__.IonCard, __vite_ssr_import_17__.IonCardContent, __vite_ssr_import_17__.IonCardHeader, __vite_ssr_import_17__.IonCardSubtitle, __vite_ssr_import_17__.IonCardTitle, __vite_ssr_import_17__.IonCheckbox, __vite_ssr_import_17__.IonChip, __vite_ssr_import_17__.IonCol, __vite_ssr_import_17__.IonContent, __vite_ssr_import_17__.IonDatetime, __vite_ssr_import_17__.IonDatetimeButton, __vite_ssr_import_17__.IonFab, __vite_ssr_import_17__.IonFabButton, __vite_ssr_import_17__.IonFabList, __vite_ssr_import_17__.IonFooter, __vite_ssr_import_17__.IonGrid, __vite_ssr_import_17__.IonHeader, __vite_ssr_import_17__.IonIcon, __vite_ssr_import_17__.IonImg, __vite_ssr_import_17__.IonInfiniteScroll, __vite_ssr_import_17__.IonInfiniteScrollContent, __vite_ssr_import_17__.IonInput, __vite_ssr_import_17__.IonInputOtp, __vite_ssr_import_17__.IonInputPasswordToggle, __vite_ssr_import_17__.IonItem, __vite_ssr_import_17__.IonItemDivider, __vite_ssr_import_17__.IonItemGroup, __vite_ssr_import_17__.IonItemOption, __vite_ssr_import_17__.IonItemOptions, __vite_ssr_import_17__.IonItemSliding, __vite_ssr_import_17__.IonLabel, __vite_ssr_import_17__.IonList, __vite_ssr_import_17__.IonListHeader, __vite_ssr_import_17__.IonLoading, __vite_ssr_import_17__.IonMenu, __vite_ssr_import_17__.IonMenuButton, __vite_ssr_import_17__.IonMenuToggle, __vite_ssr_import_17__.IonNavLink, __vite_ssr_import_17__.IonNote, __vite_ssr_import_17__.IonPicker, __vite_ssr_import_17__.IonPickerColumn, __vite_ssr_import_17__.IonPickerColumnOption, __vite_ssr_import_17__.IonProgressBar, __vite_ssr_import_17__.IonRadio, __vite_ssr_import_17__.IonRadioGroup, __vite_ssr_import_17__.IonRange, __vite_ssr_import_17__.IonRefresher, __vite_ssr_import_17__.IonRefresherContent, __vite_ssr_import_17__.IonReorder, __vite_ssr_import_17__.IonReorderGroup, __vite_ssr_import_17__.IonRippleEffect, __vite_ssr_import_17__.IonRow, __vite_ssr_import_17__.IonSearchbar, __vite_ssr_import_17__.IonSegment, __vite_ssr_import_17__.IonSegmentButton, __vite_ssr_import_17__.IonSegmentContent, __vite_ssr_import_17__.IonSegmentView, __vite_ssr_import_17__.IonSelect, __vite_ssr_import_17__.IonSelectModal, __vite_ssr_import_17__.IonSelectOption, __vite_ssr_import_17__.IonSkeletonText, __vite_ssr_import_17__.IonSpinner, __vite_ssr_import_17__.IonSplitPane, __vite_ssr_import_17__.IonTab, __vite_ssr_import_17__.IonTabBar, __vite_ssr_import_17__.IonTabButton, __vite_ssr_import_17__.IonText, __vite_ssr_import_17__.IonTextarea, __vite_ssr_import_17__.IonThumbnail, __vite_ssr_import_17__.IonTitle, __vite_ssr_import_17__.IonToast, __vite_ssr_import_17__.IonToggle, __vite_ssr_import_17__.IonToolbar, 
+            // manual proxies
+            __vite_ssr_import_10__.IonModal,
+            __vite_ssr_import_11__.IonPopover,
+            // ngModel accessors
+            __vite_ssr_import_4__.BooleanValueAccessorDirective,
+            __vite_ssr_import_4__.NumericValueAccessorDirective,
+            __vite_ssr_import_4__.SelectValueAccessorDirective,
+            __vite_ssr_import_4__.TextValueAccessorDirective,
+            // navigation
+            __vite_ssr_import_8__.IonTabs,
+            __vite_ssr_import_7__.IonRouterOutlet,
+            __vite_ssr_import_5__.IonBackButton,
+            __vite_ssr_import_6__.IonNav,
+            __vite_ssr_import_9__.RouterLinkDelegateDirective,
+            __vite_ssr_import_9__.RouterLinkWithHrefDelegateDirective,
+            // validators
+            __vite_ssr_import_13__.IonMinValidator,
+            __vite_ssr_import_13__.IonMaxValidator], imports: [__vite_ssr_import_0__.CommonModule], exports: [__vite_ssr_import_17__.IonAccordion, __vite_ssr_import_17__.IonAccordionGroup, __vite_ssr_import_17__.IonActionSheet, __vite_ssr_import_17__.IonAlert, __vite_ssr_import_17__.IonApp, __vite_ssr_import_17__.IonAvatar, __vite_ssr_import_17__.IonBackdrop, __vite_ssr_import_17__.IonBadge, __vite_ssr_import_17__.IonBreadcrumb, __vite_ssr_import_17__.IonBreadcrumbs, __vite_ssr_import_17__.IonButton, __vite_ssr_import_17__.IonButtons, __vite_ssr_import_17__.IonCard, __vite_ssr_import_17__.IonCardContent, __vite_ssr_import_17__.IonCardHeader, __vite_ssr_import_17__.IonCardSubtitle, __vite_ssr_import_17__.IonCardTitle, __vite_ssr_import_17__.IonCheckbox, __vite_ssr_import_17__.IonChip, __vite_ssr_import_17__.IonCol, __vite_ssr_import_17__.IonContent, __vite_ssr_import_17__.IonDatetime, __vite_ssr_import_17__.IonDatetimeButton, __vite_ssr_import_17__.IonFab, __vite_ssr_import_17__.IonFabButton, __vite_ssr_import_17__.IonFabList, __vite_ssr_import_17__.IonFooter, __vite_ssr_import_17__.IonGrid, __vite_ssr_import_17__.IonHeader, __vite_ssr_import_17__.IonIcon, __vite_ssr_import_17__.IonImg, __vite_ssr_import_17__.IonInfiniteScroll, __vite_ssr_import_17__.IonInfiniteScrollContent, __vite_ssr_import_17__.IonInput, __vite_ssr_import_17__.IonInputOtp, __vite_ssr_import_17__.IonInputPasswordToggle, __vite_ssr_import_17__.IonItem, __vite_ssr_import_17__.IonItemDivider, __vite_ssr_import_17__.IonItemGroup, __vite_ssr_import_17__.IonItemOption, __vite_ssr_import_17__.IonItemOptions, __vite_ssr_import_17__.IonItemSliding, __vite_ssr_import_17__.IonLabel, __vite_ssr_import_17__.IonList, __vite_ssr_import_17__.IonListHeader, __vite_ssr_import_17__.IonLoading, __vite_ssr_import_17__.IonMenu, __vite_ssr_import_17__.IonMenuButton, __vite_ssr_import_17__.IonMenuToggle, __vite_ssr_import_17__.IonNavLink, __vite_ssr_import_17__.IonNote, __vite_ssr_import_17__.IonPicker, __vite_ssr_import_17__.IonPickerColumn, __vite_ssr_import_17__.IonPickerColumnOption, __vite_ssr_import_17__.IonProgressBar, __vite_ssr_import_17__.IonRadio, __vite_ssr_import_17__.IonRadioGroup, __vite_ssr_import_17__.IonRange, __vite_ssr_import_17__.IonRefresher, __vite_ssr_import_17__.IonRefresherContent, __vite_ssr_import_17__.IonReorder, __vite_ssr_import_17__.IonReorderGroup, __vite_ssr_import_17__.IonRippleEffect, __vite_ssr_import_17__.IonRow, __vite_ssr_import_17__.IonSearchbar, __vite_ssr_import_17__.IonSegment, __vite_ssr_import_17__.IonSegmentButton, __vite_ssr_import_17__.IonSegmentContent, __vite_ssr_import_17__.IonSegmentView, __vite_ssr_import_17__.IonSelect, __vite_ssr_import_17__.IonSelectModal, __vite_ssr_import_17__.IonSelectOption, __vite_ssr_import_17__.IonSkeletonText, __vite_ssr_import_17__.IonSpinner, __vite_ssr_import_17__.IonSplitPane, __vite_ssr_import_17__.IonTab, __vite_ssr_import_17__.IonTabBar, __vite_ssr_import_17__.IonTabButton, __vite_ssr_import_17__.IonText, __vite_ssr_import_17__.IonTextarea, __vite_ssr_import_17__.IonThumbnail, __vite_ssr_import_17__.IonTitle, __vite_ssr_import_17__.IonToast, __vite_ssr_import_17__.IonToggle, __vite_ssr_import_17__.IonToolbar, 
+            // manual proxies
+            __vite_ssr_import_10__.IonModal,
+            __vite_ssr_import_11__.IonPopover,
+            // ngModel accessors
+            __vite_ssr_import_4__.BooleanValueAccessorDirective,
+            __vite_ssr_import_4__.NumericValueAccessorDirective,
+            __vite_ssr_import_4__.SelectValueAccessorDirective,
+            __vite_ssr_import_4__.TextValueAccessorDirective,
+            // navigation
+            __vite_ssr_import_8__.IonTabs,
+            __vite_ssr_import_7__.IonRouterOutlet,
+            __vite_ssr_import_5__.IonBackButton,
+            __vite_ssr_import_6__.IonNav,
+            __vite_ssr_import_9__.RouterLinkDelegateDirective,
+            __vite_ssr_import_9__.RouterLinkWithHrefDelegateDirective,
+            // validators
+            __vite_ssr_import_13__.IonMinValidator,
+            __vite_ssr_import_13__.IonMaxValidator] });
+    /** @nocollapse */ static ɵinj = __vite_ssr_import_16__.ɵɵngDeclareInjector({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_16__, type: IonicModule, providers: [__vite_ssr_import_14__.ModalController, __vite_ssr_import_15__.PopoverController], imports: [__vite_ssr_import_0__.CommonModule] });
+};
+__vite_ssr_import_16__.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_16__, type: IonicModule, decorators: [{
+            type: __vite_ssr_import_1__.NgModule,
+            args: [{
+                    declarations: DECLARATIONS,
+                    exports: DECLARATIONS,
+                    providers: [__vite_ssr_import_14__.ModalController, __vite_ssr_import_15__.PopoverController],
+                    imports: [__vite_ssr_import_0__.CommonModule],
+                }]
+        }] });
+                                        
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL0x1aXogRWR1YXJkby9Eb2N1bWVudHMvUHJvamV0b3MvUG9rZUFwcC9wb2tlQXBwL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2xhenkvaW9uaWMtbW9kdWxlLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiLCIxMSIsIjEyIiwiMTMiLCIxNCIsIjE1IiwiMTYiLCIxNyIsIjE4IiwiMTkiLCIyMCIsIjIxIiwiMjIiLCIyMyJdLFtdLFsiNyIsIjgiLCI5IiwiMTAiLCIxMSIsIjEyIiwiMTMiLCIxNCIsIjE1IiwiMTYiLCIxNyIsIjE4IiwiMTkiLCIyMCIsIjIxIiwiMjIiLCIyMyJdLHt9LCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvbW1vbi9mZXNtMjAyMi9jb21tb24ubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL2NvcmUubWpzIiwiL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2NvbW1vbi9pbmRleC5qcyIsIi9ub2RlX21vZHVsZXMvQGlvbmljL2FuZ3VsYXIvZGlzdC9sYXp5L2FwcC1pbml0aWFsaXplLmpzIiwiL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2xhenkvZGlyZWN0aXZlcy9jb250cm9sLXZhbHVlLWFjY2Vzc29ycy9pbmRleC5qcyIsIi9ub2RlX21vZHVsZXMvQGlvbmljL2FuZ3VsYXIvZGlzdC9sYXp5L2RpcmVjdGl2ZXMvbmF2aWdhdGlvbi9pb24tYmFjay1idXR0b24uanMiLCIvbm9kZV9tb2R1bGVzL0Bpb25pYy9hbmd1bGFyL2Rpc3QvbGF6eS9kaXJlY3RpdmVzL25hdmlnYXRpb24vaW9uLW5hdi5qcyIsIi9ub2RlX21vZHVsZXMvQGlvbmljL2FuZ3VsYXIvZGlzdC9sYXp5L2RpcmVjdGl2ZXMvbmF2aWdhdGlvbi9pb24tcm91dGVyLW91dGxldC5qcyIsIi9ub2RlX21vZHVsZXMvQGlvbmljL2FuZ3VsYXIvZGlzdC9sYXp5L2RpcmVjdGl2ZXMvbmF2aWdhdGlvbi9pb24tdGFicy5qcyIsIi9ub2RlX21vZHVsZXMvQGlvbmljL2FuZ3VsYXIvZGlzdC9sYXp5L2RpcmVjdGl2ZXMvbmF2aWdhdGlvbi9yb3V0ZXItbGluay1kZWxlZ2F0ZS5qcyIsIi9ub2RlX21vZHVsZXMvQGlvbmljL2FuZ3VsYXIvZGlzdC9sYXp5L2RpcmVjdGl2ZXMvb3ZlcmxheXMvbW9kYWwuanMiLCIvbm9kZV9tb2R1bGVzL0Bpb25pYy9hbmd1bGFyL2Rpc3QvbGF6eS9kaXJlY3RpdmVzL292ZXJsYXlzL3BvcG92ZXIuanMiLCIvbm9kZV9tb2R1bGVzL0Bpb25pYy9hbmd1bGFyL2Rpc3QvbGF6eS9kaXJlY3RpdmVzL3Byb3hpZXMtbGlzdC5qcyIsIi9ub2RlX21vZHVsZXMvQGlvbmljL2FuZ3VsYXIvZGlzdC9sYXp5L2RpcmVjdGl2ZXMvdmFsaWRhdG9ycy9pbmRleC5qcyIsIi9ub2RlX21vZHVsZXMvQGlvbmljL2FuZ3VsYXIvZGlzdC9sYXp5L3Byb3ZpZGVycy9tb2RhbC1jb250cm9sbGVyLmpzIiwiL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2xhenkvcHJvdmlkZXJzL3BvcG92ZXItY29udHJvbGxlci5qcyIsIi9ub2RlX21vZHVsZXMvQGlvbmljL2FuZ3VsYXIvZGlzdC9sYXp5L2RpcmVjdGl2ZXMvcHJveGllcy5qcyJd
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AAAA;AACA;AACA;AAGA;AACA;AAMA;AACA;AACA;AACA;AACA;AAIA;AACA;AACA;AACA;AACA;AACA;;;;;;;;;;;;;;;;;;;;;AAEA,MAAM,YAAY,GAAG;IACnB;IACA,GAAG,iCAAU;IAEb;IACA,+BAAQ;IACR,iCAAU;IAEV;IACA,mDAA6B;IAC7B,mDAA6B;IAC7B,kDAA4B;IAC5B,gDAA0B;IAE1B;IACA,6BAAO;IACP,qCAAe;IACf,mCAAa;IACb,4BAAM;IACN,iDAA2B;IAC3B,yDAAmC;IAEnC;IACA,sCAAe;IACf,sCAAe;CAChB;AAMD;;;;;AAWM,MAAO,WAAW;IACtB;;;;;IAKA,MAAM,CAAC,OAAO,CAAC,SAA6C,EAAE;QAC5D,OAAO,CAAC,IAAI,CACV,uNAAuN,CACxN;QACD,OAAO;YACL,QAAQ,EAAE,WAAW;YACrB,SAAS,EAAE;gBACT;oBACE,OAAO,EAAE,iCAAW;oBACpB,QAAQ,EAAE,MAAM;iBACjB;gBACD;oBACE,OAAO,EAAE,qCAAe;oBACxB,UAAU,EAAE,mCAAa;oBACzB,KAAK,EAAE,IAAI;oBACX,IAAI,EAAE,CAAC,iCAAW,EAAE,8BAAQ,EAAE,4BAAM,CAAC;iBACtC;gBACD,qCAAe;gBACf,wDAA8B;aAC/B;SACF;IACH;kKA3BW,WAAW;mKAAX,WAAW;YAtCtB;YACA,+BAAQ;YACR,iCAAU;YAEV;YACA,mDAA6B;YAC7B,mDAA6B;YAC7B,kDAA4B;YAC5B,gDAA0B;YAE1B;YACA,6BAAO;YACP,qCAAe;YACf,mCAAa;YACb,4BAAM;YACN,iDAA2B;YAC3B,yDAAmC;YAEnC;YACA,sCAAe;YACf,sCAAe,aAgBL,kCAAY;YApCtB;YACA,+BAAQ;YACR,iCAAU;YAEV;YACA,mDAA6B;YAC7B,mDAA6B;YAC7B,kDAA4B;YAC5B,gDAA0B;YAE1B;YACA,6BAAO;YACP,qCAAe;YACf,mCAAa;YACb,4BAAM;YACN,iDAA2B;YAC3B,yDAAmC;YAEnC;YACA,sCAAe;YACf,sCAAe;mKAkBJ,WAAW,aAHX,CAAC,sCAAe,EAAE,wCAAiB,CAAC,YACrC,kCAAY;;mIAEX,WAAW;kBANvB,8BAAQ;mBAAC;oBACR,YAAY,EAAE,YAAY;oBAC1B,OAAO,EAAE,YAAY;oBACrB,SAAS,EAAE,CAAC,sCAAe,EAAE,wCAAiB,CAAC;oBAC/C,OAAO,EAAE,CAAC,kCAAY,CAAC;iBACxB","names":[],"ignoreList":[0],"sources":["../../src/lazy/ionic-module.ts"],"sourcesContent":["import { CommonModule, DOCUMENT } from '@angular/common';\nimport { ModuleWithProviders, APP_INITIALIZER, NgModule, NgZone } from '@angular/core';\nimport { ConfigToken, AngularDelegate, provideComponentInputBinding } from '@ionic/angular/common';\nimport { IonicConfig } from '@ionic/core';\n\nimport { appInitialize } from './app-initialize';\nimport {\n  BooleanValueAccessorDirective,\n  NumericValueAccessorDirective,\n  SelectValueAccessorDirective,\n  TextValueAccessorDirective,\n} from './directives/control-value-accessors';\nimport { IonBackButton } from './directives/navigation/ion-back-button';\nimport { IonNav } from './directives/navigation/ion-nav';\nimport { IonRouterOutlet } from './directives/navigation/ion-router-outlet';\nimport { IonTabs } from './directives/navigation/ion-tabs';\nimport {\n  RouterLinkDelegateDirective,\n  RouterLinkWithHrefDelegateDirective,\n} from './directives/navigation/router-link-delegate';\nimport { IonModal } from './directives/overlays/modal';\nimport { IonPopover } from './directives/overlays/popover';\nimport { DIRECTIVES } from './directives/proxies-list';\nimport { IonMaxValidator, IonMinValidator } from './directives/validators';\nimport { ModalController } from './providers/modal-controller';\nimport { PopoverController } from './providers/popover-controller';\n\nconst DECLARATIONS = [\n  // generated proxies\n  ...DIRECTIVES,\n\n  // manual proxies\n  IonModal,\n  IonPopover,\n\n  // ngModel accessors\n  BooleanValueAccessorDirective,\n  NumericValueAccessorDirective,\n  SelectValueAccessorDirective,\n  TextValueAccessorDirective,\n\n  // navigation\n  IonTabs,\n  IonRouterOutlet,\n  IonBackButton,\n  IonNav,\n  RouterLinkDelegateDirective,\n  RouterLinkWithHrefDelegateDirective,\n\n  // validators\n  IonMinValidator,\n  IonMaxValidator,\n];\n\ntype OptInAngularFeatures = {\n  useSetInputAPI?: boolean;\n};\n\n/**\n * @deprecated `IonicModule` is deprecated and will be removed in a future major version.\n * Use `provideIonicAngular()` instead, which works in both standalone and NgModule-based\n * applications. Refer to https://ionicframework.com/docs/angular/build-options for migration steps.\n */\n@NgModule({\n  declarations: DECLARATIONS,\n  exports: DECLARATIONS,\n  providers: [ModalController, PopoverController],\n  imports: [CommonModule],\n})\nexport class IonicModule {\n  /**\n   * @deprecated `IonicModule.forRoot()` is deprecated and will be removed in a future major version.\n   * Use `provideIonicAngular()` instead. Any config passed here can be passed as an object to that\n   * function. Refer to https://ionicframework.com/docs/angular/build-options for migration steps.\n   */\n  static forRoot(config: IonicConfig & OptInAngularFeatures = {}): ModuleWithProviders<IonicModule> {\n    console.warn(\n      `[Ionic Warning]: IonicModule has been deprecated in favor of provideIonicAngular() and will be removed in a future major version. Refer to https://ionicframework.com/docs/angular/build-options for migration steps.`\n    );\n    return {\n      ngModule: IonicModule,\n      providers: [\n        {\n          provide: ConfigToken,\n          useValue: config,\n        },\n        {\n          provide: APP_INITIALIZER,\n          useFactory: appInitialize,\n          multi: true,\n          deps: [ConfigToken, DOCUMENT, NgZone],\n        },\n        AngularDelegate,\n        provideComponentInputBinding(),\n      ],\n    };\n  }\n}\n"],"file":"/node_modules/@ionic/angular/dist/lazy/ionic-module.js"}

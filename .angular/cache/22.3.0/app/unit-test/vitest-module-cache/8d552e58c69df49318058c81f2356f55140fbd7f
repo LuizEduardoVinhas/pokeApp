@@ -1,0 +1,31 @@
+__vite_ssr_exportName__("IonNav", () => { try { return IonNav } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","ChangeDetectionStrategy"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/common/index.js", {"importedNames":["IonNav"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/common/index.js");
+
+
+
+
+const IonNavBase = __vite_ssr_import_1__.IonNav;
+class IonNav extends IonNavBase {
+    constructor(ref, environmentInjector, injector, angularDelegate, z, c) {
+        super(ref, environmentInjector, injector, angularDelegate, z, c);
+    }
+    /** @nocollapse */ static ɵfac = __vite_ssr_import_2__.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_2__, type: IonNav, deps: [{ token: __vite_ssr_import_2__.ElementRef }, { token: __vite_ssr_import_2__.EnvironmentInjector }, { token: __vite_ssr_import_2__.Injector }, { token: __vite_ssr_import_3__.AngularDelegate }, { token: __vite_ssr_import_2__.NgZone }, { token: __vite_ssr_import_2__.ChangeDetectorRef }], target: __vite_ssr_import_2__.ɵɵFactoryTarget.Component });
+    /** @nocollapse */ static ɵcmp = __vite_ssr_import_2__.ɵɵngDeclareComponent({ minVersion: "14.0.0", version: "22.2.3", type: IonNav, isStandalone: false, selector: "ion-nav", usesInheritance: true, ngImport: __vite_ssr_import_2__, template: '<ng-content></ng-content>', isInline: true, changeDetection: __vite_ssr_import_2__.ChangeDetectionStrategy.OnPush });
+};
+__vite_ssr_import_2__.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_2__, type: IonNav, decorators: [{
+            type: __vite_ssr_import_0__.Component,
+            args: [{
+                    standalone: false,
+                    selector: 'ion-nav',
+                    template: '<ng-content></ng-content>',
+                    // Unlike ion-router-outlet, the delegate attaches pages here as root views and
+                    // IonNavBase detaches this one, so a tick never descends through it.
+                    changeDetection: __vite_ssr_import_0__.ChangeDetectionStrategy.OnPush,
+                }]
+        }], ctorParameters: () => [{ type: __vite_ssr_import_2__.ElementRef }, { type: __vite_ssr_import_2__.EnvironmentInjector }, { type: __vite_ssr_import_2__.Injector }, { type: __vite_ssr_import_3__.AngularDelegate }, { type: __vite_ssr_import_2__.NgZone }, { type: __vite_ssr_import_2__.ChangeDetectorRef }] });
+                                   
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL0x1aXogRWR1YXJkby9Eb2N1bWVudHMvUHJvamV0b3MvUG9rZUFwcC9wb2tlQXBwL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2xhenkvZGlyZWN0aXZlcy9uYXZpZ2F0aW9uL2lvbi1uYXYuanMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3IiwiOCJdLFtdLFsiNyIsIjgiXSx7fSwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL2NvcmUubWpzIiwiL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2NvbW1vbi9pbmRleC5qcyJd
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AAAA;AASA;;;;;;;;AAUM,MAAO,MAAO,SAAQ,UAAU;IACpC,YACE,GAAe,EACf,mBAAwC,EACxC,QAAkB,EAClB,eAAgC,EAChC,CAAS,EACT,CAAoB;QAEpB,KAAK,CAAC,GAAG,EAAE,mBAAmB,EAAE,QAAQ,EAAE,eAAe,EAAE,CAAC,EAAE,CAAC,CAAC;IAClE;gKAVW,MAAM;iIAAN,MAAM,8GALP,2BAA2B;;iIAK1B,MAAM;kBARlB,+BAAS;mBAAC;oBACT,UAAU,EAAE,KAAK;oBACjB,QAAQ,EAAE,SAAS;oBACnB,QAAQ,EAAE,2BAA2B;oBACrC;oBACA;oBACA,eAAe,EAAE,6CAAuB,CAAC,MAAM;iBAChD","names":[],"ignoreList":[0],"sources":["../../../../src/lazy/directives/navigation/ion-nav.ts"],"sourcesContent":["import {\n  ElementRef,\n  Injector,\n  EnvironmentInjector,\n  NgZone,\n  ChangeDetectorRef,\n  Component,\n  ChangeDetectionStrategy,\n} from '@angular/core';\nimport { IonNav as IonNavBase, AngularDelegate } from '@ionic/angular/common';\n\n@Component({\n  standalone: false,\n  selector: 'ion-nav',\n  template: '<ng-content></ng-content>',\n  // Unlike ion-router-outlet, the delegate attaches pages here as root views and\n  // IonNavBase detaches this one, so a tick never descends through it.\n  changeDetection: ChangeDetectionStrategy.OnPush,\n})\nexport class IonNav extends IonNavBase {\n  constructor(\n    ref: ElementRef,\n    environmentInjector: EnvironmentInjector,\n    injector: Injector,\n    angularDelegate: AngularDelegate,\n    z: NgZone,\n    c: ChangeDetectorRef\n  ) {\n    super(ref, environmentInjector, injector, angularDelegate, z, c);\n  }\n}\n"],"file":"/node_modules/@ionic/angular/dist/lazy/directives/navigation/ion-nav.js"}

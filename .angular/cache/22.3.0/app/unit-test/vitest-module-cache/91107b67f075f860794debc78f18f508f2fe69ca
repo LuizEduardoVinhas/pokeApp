@@ -1,0 +1,51 @@
+__vite_ssr_exportName__("TextValueAccessorDirective", () => { try { return TextValueAccessorDirective } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Directive","HostListener"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/forms/fesm2022/forms.mjs", {"importedNames":["NG_VALUE_ACCESSOR"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/common/index.js", {"importedNames":["ValueAccessor"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+
+
+const ValueAccessor = __vite_ssr_import_2__.ValueAccessor;
+class TextValueAccessorDirective extends ValueAccessor {
+    constructor(injector, el) {
+        super(injector, el);
+    }
+    // Bind `$event` and cast `.target` in the body rather than `['$event.target']`:
+    // this directive's multi-element selector makes Angular 22's stricter host-binding
+    // type checking infer `$event` as the DOM `Event` (target: `EventTarget | null`),
+    // not the concrete element. The single-element standalone CVAs keep `['$event.target']`.
+    _handleInputEvent(ev) {
+        const el = ev.target;
+        this.handleValueChange(el, el.value);
+    }
+    /** @nocollapse */ static ɵfac = __vite_ssr_import_3__.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_3__, type: TextValueAccessorDirective, deps: [{ token: __vite_ssr_import_3__.Injector }, { token: __vite_ssr_import_3__.ElementRef }], target: __vite_ssr_import_3__.ɵɵFactoryTarget.Directive });
+    /** @nocollapse */ static ɵdir = __vite_ssr_import_3__.ɵɵngDeclareDirective({ minVersion: "14.0.0", version: "22.2.3", type: TextValueAccessorDirective, isStandalone: false, selector: "ion-input:not([type=number]),ion-input-otp[type=text],ion-textarea,ion-searchbar", host: { listeners: { "ionInput": "_handleInputEvent($event)" } }, providers: [
+            {
+                provide: __vite_ssr_import_1__.NG_VALUE_ACCESSOR,
+                useExisting: TextValueAccessorDirective,
+                multi: true,
+            },
+        ], usesInheritance: true, ngImport: __vite_ssr_import_3__ });
+};
+__vite_ssr_import_3__.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_3__, type: TextValueAccessorDirective, decorators: [{
+            type: __vite_ssr_import_0__.Directive,
+            args: [{
+                    standalone: false,
+                    selector: 'ion-input:not([type=number]),ion-input-otp[type=text],ion-textarea,ion-searchbar',
+                    providers: [
+                        {
+                            provide: __vite_ssr_import_1__.NG_VALUE_ACCESSOR,
+                            useExisting: TextValueAccessorDirective,
+                            multi: true,
+                        },
+                    ],
+                }]
+        }], ctorParameters: () => [{ type: __vite_ssr_import_3__.Injector }, { type: __vite_ssr_import_3__.ElementRef }], propDecorators: { _handleInputEvent: [{
+                type: __vite_ssr_import_0__.HostListener,
+                args: ['ionInput', ['$event']]
+            }] } });
+                                               
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL0x1aXogRWR1YXJkby9Eb2N1bWVudHMvUHJvamV0b3MvUG9rZUFwcC9wb2tlQXBwL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2xhenkvZGlyZWN0aXZlcy9jb250cm9sLXZhbHVlLWFjY2Vzc29ycy90ZXh0LXZhbHVlLWFjY2Vzc29yLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5Il0sW10sWyI3IiwiOCIsIjkiXSx7fSwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL2NvcmUubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9mb3Jtcy9mZXNtMjAyMi9mb3Jtcy5tanMiLCIvbm9kZV9tb2R1bGVzL0Bpb25pYy9hbmd1bGFyL2Rpc3QvY29tbW9uL2luZGV4LmpzIl0=
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AAAA;AACA;AACA;;;;;;;AAaM,MAAO,0BAA2B,SAAQ,aAAa;IAC3D,YAAY,QAAkB,EAAE,EAAc;QAC5C,KAAK,CAAC,QAAQ,EAAE,EAAE,CAAC;IACrB;IAEA;IACA;IACA;IACA;IAEA,iBAAiB,CAAC,EAAS;QACzB,MAAM,EAAE,GAAG,EAAE,CAAC,MAIa;QAC3B,IAAI,CAAC,iBAAiB,CAAC,EAAE,EAAE,EAAE,CAAC,KAAK,CAAC;IACtC;gKAjBW,0BAA0B;iIAA1B,0BAA0B,kMAR1B;YACT;gBACE,OAAO,EAAE,uCAAiB;gBAC1B,WAAW,EAAE,0BAA0B;gBACvC,KAAK,EAAE,IAAI;aACZ;SACF;;iIAEU,0BAA0B;kBAXtC,+BAAS;mBAAC;oBACT,UAAU,EAAE,KAAK;oBACjB,QAAQ,EAAE,kFAAkF;oBAC5F,SAAS,EAAE;wBACT;4BACE,OAAO,EAAE,uCAAiB;4BAC1B,WAAW,4BAA4B;4BACvC,KAAK,EAAE,IAAI;yBACZ;qBACF;iBACF;;sBAUE,kCAAY;uBAAC,UAAU,EAAE,CAAC,QAAQ,CAAC","names":[],"ignoreList":[0],"sources":["../../../../src/lazy/directives/control-value-accessors/text-value-accessor.ts"],"sourcesContent":["import { ElementRef, Injector, Directive, HostListener } from '@angular/core';\nimport { NG_VALUE_ACCESSOR } from '@angular/forms';\nimport { ValueAccessor } from '@ionic/angular/common';\n\n@Directive({\n  standalone: false,\n  selector: 'ion-input:not([type=number]),ion-input-otp[type=text],ion-textarea,ion-searchbar',\n  providers: [\n    {\n      provide: NG_VALUE_ACCESSOR,\n      useExisting: TextValueAccessorDirective,\n      multi: true,\n    },\n  ],\n})\nexport class TextValueAccessorDirective extends ValueAccessor {\n  constructor(injector: Injector, el: ElementRef) {\n    super(injector, el);\n  }\n\n  // Bind `$event` and cast `.target` in the body rather than `['$event.target']`:\n  // this directive's multi-element selector makes Angular 22's stricter host-binding\n  // type checking infer `$event` as the DOM `Event` (target: `EventTarget | null`),\n  // not the concrete element. The single-element standalone CVAs keep `['$event.target']`.\n  @HostListener('ionInput', ['$event'])\n  _handleInputEvent(ev: Event): void {\n    const el = ev.target as\n      | HTMLIonInputElement\n      | HTMLIonInputOtpElement\n      | HTMLIonTextareaElement\n      | HTMLIonSearchbarElement;\n    this.handleValueChange(el, el.value);\n  }\n}\n"],"file":"/node_modules/@ionic/angular/dist/lazy/directives/control-value-accessors/text-value-accessor.js"}

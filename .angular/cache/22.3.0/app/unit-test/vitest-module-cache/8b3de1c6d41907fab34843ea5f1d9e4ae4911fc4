@@ -1,0 +1,41 @@
+__vite_ssr_exportName__("RouterLinkDelegateDirective", () => { try { return RouterLinkDelegateDirective } catch {} });
+__vite_ssr_exportName__("RouterLinkWithHrefDelegateDirective", () => { try { return RouterLinkWithHrefDelegateDirective } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Directive"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/common/index.js", {"importedNames":["RouterLinkDelegateDirective","RouterLinkWithHrefDelegateDirective"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+
+/**
+ * Adds support for Ionic routing directions and animations to the base Angular router link directive.
+ *
+ * When the router link is clicked, the directive will assign the direction and
+ * animation so that the routing integration will transition correctly.
+ */
+const RouterLinkDelegateBase = __vite_ssr_import_1__.RouterLinkDelegateDirective;
+class RouterLinkDelegateDirective extends RouterLinkDelegateBase {
+    /** @nocollapse */ static ɵfac = __vite_ssr_import_2__.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_2__, type: RouterLinkDelegateDirective, deps: null, target: __vite_ssr_import_2__.ɵɵFactoryTarget.Directive });
+    /** @nocollapse */ static ɵdir = __vite_ssr_import_2__.ɵɵngDeclareDirective({ minVersion: "14.0.0", version: "22.2.3", type: RouterLinkDelegateDirective, isStandalone: false, selector: ":not(a):not(area)[routerLink]", usesInheritance: true, ngImport: __vite_ssr_import_2__ });
+};
+__vite_ssr_import_2__.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_2__, type: RouterLinkDelegateDirective, decorators: [{
+            type: __vite_ssr_import_0__.Directive,
+            args: [{
+                    standalone: false,
+                    selector: ':not(a):not(area)[routerLink]',
+                }]
+        }] });
+const RouterLinkHrefDelegateBase = __vite_ssr_import_1__.RouterLinkWithHrefDelegateDirective;
+class RouterLinkWithHrefDelegateDirective extends RouterLinkHrefDelegateBase {
+    /** @nocollapse */ static ɵfac = __vite_ssr_import_2__.ɵɵngDeclareFactory({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_2__, type: RouterLinkWithHrefDelegateDirective, deps: null, target: __vite_ssr_import_2__.ɵɵFactoryTarget.Directive });
+    /** @nocollapse */ static ɵdir = __vite_ssr_import_2__.ɵɵngDeclareDirective({ minVersion: "14.0.0", version: "22.2.3", type: RouterLinkWithHrefDelegateDirective, isStandalone: false, selector: "a[routerLink],area[routerLink]", usesInheritance: true, ngImport: __vite_ssr_import_2__ });
+};
+__vite_ssr_import_2__.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "22.2.3", ngImport: __vite_ssr_import_2__, type: RouterLinkWithHrefDelegateDirective, decorators: [{
+            type: __vite_ssr_import_0__.Directive,
+            args: [{
+                    standalone: false,
+                    selector: 'a[routerLink],area[routerLink]',
+                }]
+        }] });
+                                                
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL0x1aXogRWR1YXJkby9Eb2N1bWVudHMvUHJvamV0b3MvUG9rZUFwcC9wb2tlQXBwL25vZGVfbW9kdWxlcy9AaW9uaWMvYW5ndWxhci9kaXN0L2xhenkvZGlyZWN0aXZlcy9uYXZpZ2F0aW9uL3JvdXRlci1saW5rLWRlbGVnYXRlLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiXSxbXSxbIjciLCI4Il0se30sIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyIsIi9ub2RlX21vZHVsZXMvQGlvbmljL2FuZ3VsYXIvZGlzdC9jb21tb24vaW5kZXguanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;AAAA;AACA;;;;;AAKA;;;;;;;AAUM,MAAO,2BAA4B,SAAQ,sBAAsB;gKAA1D,2BAA2B;iIAA3B,2BAA2B;;iIAA3B,2BAA2B;kBAJvC,+BAAS;mBAAC;oBACT,UAAU,EAAE,KAAK;oBACjB,QAAQ,EAAE,+BAA+B;iBAC1C;;;AAOK,MAAO,mCAAoC,SAAQ,0BAA0B;gKAAtE,mCAAmC;iIAAnC,mCAAmC;;iIAAnC,mCAAmC;kBAJ/C,+BAAS;mBAAC;oBACT,UAAU,EAAE,KAAK;oBACjB,QAAQ,EAAE,gCAAgC;iBAC3C","names":[],"ignoreList":[0],"sources":["../../../../src/lazy/directives/navigation/router-link-delegate.ts"],"sourcesContent":["import { Directive } from '@angular/core';\nimport {\n  RouterLinkDelegateDirective as RouterLinkDelegateBase,\n  RouterLinkWithHrefDelegateDirective as RouterLinkHrefDelegateBase,\n} from '@ionic/angular/common';\n\n/**\n * Adds support for Ionic routing directions and animations to the base Angular router link directive.\n *\n * When the router link is clicked, the directive will assign the direction and\n * animation so that the routing integration will transition correctly.\n */\n@Directive({\n  standalone: false,\n  selector: ':not(a):not(area)[routerLink]',\n})\nexport class RouterLinkDelegateDirective extends RouterLinkDelegateBase {}\n\n@Directive({\n  standalone: false,\n  selector: 'a[routerLink],area[routerLink]',\n})\nexport class RouterLinkWithHrefDelegateDirective extends RouterLinkHrefDelegateBase {}\n"],"file":"/node_modules/@ionic/angular/dist/lazy/directives/navigation/router-link-delegate.js"}

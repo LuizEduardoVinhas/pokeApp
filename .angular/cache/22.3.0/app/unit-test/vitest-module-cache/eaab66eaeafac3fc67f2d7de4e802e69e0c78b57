@@ -1,0 +1,267 @@
+__vite_ssr_exportName__("HomePage", () => { try { return HomePage } catch {} });
+__vite_ssr_exportName__("HomePageModule", () => { try { return HomePageModule } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-5WMRCK4V.js", {"importedNames":["PokemonService"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["NgModule"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/common.mjs", {"importedNames":["CommonModule"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/index.js", {"importedNames":["IonicModule"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/forms/fesm2022/forms.mjs", {"importedNames":["FormsModule"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["ChangeDetectorRef","Component","inject"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@ionic/angular/dist/lazy/index.js");
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs");
+const __vite_ssr_import_9__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/common.mjs");
+const __vite_ssr_import_10__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["NgModule"]});
+const __vite_ssr_import_11__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["RouterModule"]});
+const __vite_ssr_import_12__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_13__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs");
+const __vite_ssr_import_14__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+// src/app/home/home.module.ts
+
+
+
+
+
+// src/app/home/home.page.ts
+
+
+
+
+
+function HomePage_Conditional_7_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_6__.\u0275\u0275elementStart(0, "div", 3);
+    __vite_ssr_import_6__.\u0275\u0275element(1, "ion-spinner", 6);
+    __vite_ssr_import_6__.\u0275\u0275elementStart(2, "p");
+    __vite_ssr_import_6__.\u0275\u0275text(3, "Carregando dados do Pok\xE9mon...");
+    __vite_ssr_import_6__.\u0275\u0275elementEnd()();
+  }
+}
+function HomePage_Conditional_8_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_6__.\u0275\u0275elementStart(0, "ion-card", 4)(1, "ion-card-content");
+    __vite_ssr_import_6__.\u0275\u0275text(2);
+    __vite_ssr_import_6__.\u0275\u0275elementEnd()();
+  };
+  if (rf & 2) {
+    const ctx_r0 = __vite_ssr_import_6__.\u0275\u0275nextContext();
+    __vite_ssr_import_6__.\u0275\u0275advance(2);
+    __vite_ssr_import_6__.\u0275\u0275textInterpolate1(" ", ctx_r0.errorMessage, " ");
+  }
+}
+function HomePage_Conditional_9_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_6__.\u0275\u0275elementStart(0, "ion-card")(1, "ion-card-header")(2, "ion-card-title", 7);
+    __vite_ssr_import_6__.\u0275\u0275text(3);
+    __vite_ssr_import_6__.\u0275\u0275elementEnd()();
+    __vite_ssr_import_6__.\u0275\u0275elementStart(4, "ion-card-content", 8);
+    __vite_ssr_import_6__.\u0275\u0275element(5, "img", 9);
+    __vite_ssr_import_6__.\u0275\u0275elementStart(6, "p")(7, "strong");
+    __vite_ssr_import_6__.\u0275\u0275text(8, "Peso:");
+    __vite_ssr_import_6__.\u0275\u0275elementEnd();
+    __vite_ssr_import_6__.\u0275\u0275text(9);
+    __vite_ssr_import_6__.\u0275\u0275pipe(10, "number");
+    __vite_ssr_import_6__.\u0275\u0275elementEnd()()();
+  };
+  if (rf & 2) {
+    const ctx_r0 = __vite_ssr_import_6__.\u0275\u0275nextContext();
+    __vite_ssr_import_6__.\u0275\u0275advance(3);
+    __vite_ssr_import_6__.\u0275\u0275textInterpolate2(" #", ctx_r0.pokemon.id, " - ", ctx_r0.pokemon.name, " ");
+    __vite_ssr_import_6__.\u0275\u0275advance(2);
+    __vite_ssr_import_6__.\u0275\u0275property("src", ctx_r0.pokemon.sprites.front_default)("alt", ctx_r0.pokemon.name);
+    __vite_ssr_import_6__.\u0275\u0275advance(4);
+    __vite_ssr_import_6__.\u0275\u0275textInterpolate1(" ", __vite_ssr_import_6__.\u0275\u0275pipeBind2(10, 5, ctx_r0.pesoKG, "1.1-1"), " kg");
+  }
+}
+var _HomePage = class _HomePage {
+  constructor() {
+    this.pokemon = null;
+    this.pesoKG = null;
+    this.loading = false;
+    this.errorMessage = null;
+    this.pokemonService = (0,__vite_ssr_import_5__.inject)((0,__vite_ssr_import_0__.PokemonService));
+    this.changeDetector = (0,__vite_ssr_import_5__.inject)((0,__vite_ssr_import_5__.ChangeDetectorRef));
+  }
+  ngOnInit() {
+    this.buscarPokemonAleatorio();
+  }
+  buscarPokemonAleatorio() {
+    this.loading = true;
+    this.errorMessage = null;
+    this.pokemon = null;
+    this.pesoKG = null;
+    const idAleatorio = Math.floor(Math.random() * 100) + 1;
+    this.pokemonService.getPokemon(idAleatorio).subscribe({
+      next: (data) => {
+        this.pokemon = data;
+        this.pesoKG = data.weight / 10;
+        this.loading = false;
+        this.changeDetector.markForCheck();
+      },
+      error: () => {
+        this.errorMessage = "N\xE3o foi poss\xEDvel buscar o Pok\xE9mon. Tente novamente.";
+        this.loading = false;
+        this.changeDetector.markForCheck();
+      }
+    });
+  }
+};
+_HomePage.\u0275fac = function HomePage_Factory(__ngFactoryType__) {
+  return new (__ngFactoryType__ || _HomePage)();
+};
+_HomePage.\u0275cmp = /* @__PURE__ */ __vite_ssr_import_6__.\u0275\u0275defineComponent({ type: _HomePage, selectors: [["app-home"]], standalone: false, decls: 12, vars: 4, consts: [["color", "primary"], [1, "ion-padding"], ["expand", "block", "color", "success", 3, "click", "disabled"], [1, "ion-text-center", "ion-padding"], ["color", "danger"], ["expand", "block", "routerLink", "/pagina2", "color", "secondary", 1, "ion-margin-top"], ["name", "crescent", "color", "primary"], [1, "ion-text-capitalize"], [1, "ion-text-center"], [1, "pokemon-sprite", 3, "src", "alt"]], template: function HomePage_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_6__.\u0275\u0275elementStart(0, "ion-header")(1, "ion-toolbar", 0)(2, "ion-title");
+    __vite_ssr_import_6__.\u0275\u0275text(3, "Pok\xE9API - Tela 1");
+    __vite_ssr_import_6__.\u0275\u0275elementEnd()()();
+    __vite_ssr_import_6__.\u0275\u0275elementStart(4, "ion-content", 1)(5, "ion-button", 2);
+    __vite_ssr_import_6__.\u0275\u0275listener("click", function HomePage_Template_ion_button_click_5_listener() {
+      return ctx.buscarPokemonAleatorio();
+    });
+    __vite_ssr_import_6__.\u0275\u0275text(6, " Sortear Outro Pok\xE9mon ");
+    __vite_ssr_import_6__.\u0275\u0275elementEnd();
+    __vite_ssr_import_6__.\u0275\u0275conditionalCreate(7, HomePage_Conditional_7_Template, 4, 0, "div", 3);
+    __vite_ssr_import_6__.\u0275\u0275conditionalCreate(8, HomePage_Conditional_8_Template, 3, 1, "ion-card", 4);
+    __vite_ssr_import_6__.\u0275\u0275conditionalCreate(9, HomePage_Conditional_9_Template, 11, 8, "ion-card");
+    __vite_ssr_import_6__.\u0275\u0275elementStart(10, "ion-button", 5);
+    __vite_ssr_import_6__.\u0275\u0275text(11, " Ir para a Tela 2 ");
+    __vite_ssr_import_6__.\u0275\u0275elementEnd()();
+  };
+  if (rf & 2) {
+    __vite_ssr_import_6__.\u0275\u0275advance(5);
+    __vite_ssr_import_6__.\u0275\u0275property("disabled", ctx.loading);
+    __vite_ssr_import_6__.\u0275\u0275advance(2);
+    __vite_ssr_import_6__.\u0275\u0275conditional(ctx.loading ? 7 : -1);
+    __vite_ssr_import_6__.\u0275\u0275advance();
+    __vite_ssr_import_6__.\u0275\u0275conditional(ctx.errorMessage && !ctx.loading ? 8 : -1);
+    __vite_ssr_import_6__.\u0275\u0275advance();
+    __vite_ssr_import_6__.\u0275\u0275conditional(ctx.pokemon && !ctx.loading ? 9 : -1);
+  }
+}, dependencies: [__vite_ssr_import_7__.IonButton, __vite_ssr_import_7__.IonCard, __vite_ssr_import_7__.IonCardContent, __vite_ssr_import_7__.IonCardHeader, __vite_ssr_import_7__.IonCardTitle, __vite_ssr_import_7__.IonContent, __vite_ssr_import_7__.IonHeader, __vite_ssr_import_7__.IonSpinner, __vite_ssr_import_7__.IonTitle, __vite_ssr_import_7__.IonToolbar, __vite_ssr_import_7__.RouterLinkDelegate, __vite_ssr_import_8__.RouterLink, __vite_ssr_import_9__.DecimalPipe], styles: ["\n#container[_ngcontent-%COMP%] {\n  text-align: center;\n  position: absolute;\n  left: 0;\n  right: 0;\n  top: 50%;\n  transform: translateY(-50%);\n}\n#container[_ngcontent-%COMP%]   strong[_ngcontent-%COMP%] {\n  font-size: 20px;\n  line-height: 26px;\n}\n#container[_ngcontent-%COMP%]   p[_ngcontent-%COMP%] {\n  font-size: 16px;\n  line-height: 22px;\n  color: #8c8c8c;\n  margin: 0;\n}\n#container[_ngcontent-%COMP%]   a[_ngcontent-%COMP%] {\n  text-decoration: none;\n}\n.pokemon-sprite[_ngcontent-%COMP%] {\n  width: 150px;\n  height: 150px;\n  object-fit: contain;\n  margin: 0 auto;\n  display: block;\n}"] });
+var HomePage = _HomePage;
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.\u0275setClassMetadata(HomePage, [{
+    type: __vite_ssr_import_5__.Component,
+    args: [{ selector: "app-home", standalone: false, template: `<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Pok\xE9API - Tela 1</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-button expand="block" (click)="buscarPokemonAleatorio()" color="success" [disabled]="loading">
+    Sortear Outro Pok\xE9mon
+  </ion-button>
+
+  @if (loading) {
+  <div class="ion-text-center ion-padding">
+    <ion-spinner name="crescent" color="primary"></ion-spinner>
+    <p>Carregando dados do Pok\xE9mon...</p>
+  </div>
+  }
+
+  @if (errorMessage && !loading) {
+  <ion-card color="danger">
+    <ion-card-content>
+      {{ errorMessage }}
+    </ion-card-content>
+  </ion-card>
+  }
+
+  @if (pokemon && !loading) {
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title class="ion-text-capitalize">
+        #{{ pokemon.id }} - {{ pokemon.name }}
+      </ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content class="ion-text-center">
+      <img
+        [src]="pokemon.sprites.front_default"
+        [alt]="pokemon.name"
+        class="pokemon-sprite"
+      />
+      <p><strong>Peso:</strong> {{ pesoKG | number:'1.1-1' }} kg</p>
+    </ion-card-content>
+  </ion-card>
+  }
+
+  <ion-button expand="block" routerLink="/pagina2" color="secondary" class="ion-margin-top">
+    Ir para a Tela 2
+  </ion-button>
+
+</ion-content>`, styles: ["/* src/app/home/home.page.scss */\n#container {\n  text-align: center;\n  position: absolute;\n  left: 0;\n  right: 0;\n  top: 50%;\n  transform: translateY(-50%);\n}\n#container strong {\n  font-size: 20px;\n  line-height: 26px;\n}\n#container p {\n  font-size: 16px;\n  line-height: 22px;\n  color: #8c8c8c;\n  margin: 0;\n}\n#container a {\n  text-decoration: none;\n}\n.pokemon-sprite {\n  width: 150px;\n  height: 150px;\n  object-fit: contain;\n  margin: 0 auto;\n  display: block;\n}\n"] }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.\u0275setClassDebugInfo(HomePage, { className: "HomePage", filePath: "src/app/home/home.page.ts", lineNumber: 10 });
+})();
+
+// src/app/home/home-routing.module.ts
+
+
+
+
+var routes = [
+  {
+    path: "",
+    component: HomePage
+  }
+];
+var _HomePageRoutingModule = class _HomePageRoutingModule {
+};
+_HomePageRoutingModule.\u0275fac = function HomePageRoutingModule_Factory(__ngFactoryType__) {
+  return new (__ngFactoryType__ || _HomePageRoutingModule)();
+};
+_HomePageRoutingModule.\u0275mod = /* @__PURE__ */ __vite_ssr_import_12__.\u0275\u0275defineNgModule({ type: _HomePageRoutingModule });
+_HomePageRoutingModule.\u0275inj = /* @__PURE__ */ __vite_ssr_import_12__.\u0275\u0275defineInjector({ imports: [__vite_ssr_import_11__.RouterModule.forChild(routes), __vite_ssr_import_11__.RouterModule] });
+var HomePageRoutingModule = _HomePageRoutingModule;
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_12__.\u0275setClassMetadata(HomePageRoutingModule, [{
+    type: __vite_ssr_import_10__.NgModule,
+    args: [{
+      imports: [__vite_ssr_import_11__.RouterModule.forChild(routes)],
+      exports: [__vite_ssr_import_11__.RouterModule]
+    }]
+  }], null, null);
+})();
+
+// src/app/home/home.module.ts
+
+var _HomePageModule = class _HomePageModule {
+};
+_HomePageModule.\u0275fac = function HomePageModule_Factory(__ngFactoryType__) {
+  return new (__ngFactoryType__ || _HomePageModule)();
+};
+_HomePageModule.\u0275mod = /* @__PURE__ */ __vite_ssr_import_14__.\u0275\u0275defineNgModule({ type: _HomePageModule });
+_HomePageModule.\u0275inj = /* @__PURE__ */ __vite_ssr_import_14__.\u0275\u0275defineInjector({ imports: [
+  __vite_ssr_import_2__.CommonModule,
+  __vite_ssr_import_4__.FormsModule,
+  __vite_ssr_import_3__.IonicModule,
+  HomePageRoutingModule
+] });
+var HomePageModule = _HomePageModule;
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_14__.\u0275setClassMetadata(HomePageModule, [{
+    type: __vite_ssr_import_1__.NgModule,
+    args: [{
+      imports: [
+        __vite_ssr_import_2__.CommonModule,
+        __vite_ssr_import_4__.FormsModule,
+        __vite_ssr_import_3__.IonicModule,
+        HomePageRoutingModule
+      ],
+      declarations: [HomePage]
+    }]
+  }], null, null);
+})();
+
+
+//# debugId=3960208c-95d8-554f-bda2-90bf1df4430f
+//# sourceMappingURL=chunk-SAVDJDVL.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL0x1aXogRWR1YXJkby9Eb2N1bWVudHMvUHJvamV0b3MvUG9rZUFwcC9wb2tlQXBwL2NodW5rLVNBVkRKRFZMLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiLCIxMSIsIjEyIl0sW10sWyI3IiwiOCIsIjkiLCIxMCIsIjExIiwiMTIiXSx7fSwiL2NodW5rLTVXTVJDSzRWLmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL2NvcmUubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb21tb24vZmVzbTIwMjIvY29tbW9uLm1qcyIsIi9ub2RlX21vZHVsZXMvQGlvbmljL2FuZ3VsYXIvZGlzdC9sYXp5L2luZGV4LmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9mb3Jtcy9mZXNtMjAyMi9mb3Jtcy5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL3JvdXRlci9mZXNtMjAyMi9yb3V0ZXIubWpzIl0=
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;;AAAA;AACA;AACA;AACA;ACHA;;;;;ACAA;AACA;;;;;;;;;;;;;;;;;;;;ACYE;AACE;AACA;AAAG;AAA8B,mDAAI;;;;;AAKvC,qEAAyB;AAErB;AACF,mDAAmB;;;;AADjB;AAAA;;;;;AAMJ,kEAAU,sBACS;AAEb;AACF,mDAAiB;AAGnB;AACE;AAKA,2DAAG;AAAQ;AAAK;AAAU;;AAAgC,mDAAI,EAC7C;;;;AAXf;AAAA;AAMA;AAAA,4FAAqC;AAIb;AAAA;;;AFhC1B,IAAO,YAAP,MAAO,UAAQ;EANrB;AAOE,mBAAkC;AAClC,kBAAwB;AACxB,mBAAmB;AACnB,wBAA8B;AAEb,0BAAiB,oCAAO,qCAAc;AACtC,0BAAiB,oCAAO,wCAAiB;;EAE1D,WAAQ;AACN,SAAK,uBAAsB;EAC7B;EAEA,yBAAsB;AACpB,SAAK,UAAU;AACf,SAAK,eAAe;AACpB,SAAK,UAAU;AACf,SAAK,SAAS;AAGd,UAAM,cAAc,KAAK,MAAM,KAAK,OAAM,IAAK,GAAG,IAAI;AAEtD,SAAK,eAAe,WAAW,WAAW,EAAE,UAAU;MACpD,MAAM,CAAC,SAAQ;AACb,aAAK,UAAU;AAEf,aAAK,SAAS,KAAK,SAAS;AAC5B,aAAK,UAAU;AACf,aAAK,eAAe,aAAY;MAClC;MACA,OAAO,MAAK;AACV,aAAK,eAAe;AACpB,aAAK,UAAU;AACf,aAAK,eAAe,aAAY;MAClC;KACD;EACH;;;mCApCW,WAAQ;AAAA;gGAAR,WAAQ;AAAA;AETrB,oEAAY,qBACmB;AAChB;AAAgB,mDAAY,EAC3B;AAGhB,wEAAiC;AAEJ;AAAA,aAAS;IAAwB;AAC1D;AACF;AAEA;AAOA;AAQA;AAmBA;AACE;AACF,mDAAa;;;AAxCiE;AAAA;AAI9E;AAAA;AAOA;AAAA;AAQA;AAAA;;;AFlBI,IAAO,WAAP;;kGAAO,UAAQ;UANpB;uBACW,YAAU,YAGR,OAAK;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;iBAAA;;;;mGAEN,UAAQ;AAAA;;;;;;;ACLrB,IAAM,SAAiB;EACrB;IACE,MAAM;IACN,WAAW;;;AAQT,IAAO,yBAAP,MAAO,uBAAqB;;;mCAArB,wBAAqB;AAAA;6GAArB,uBAAqB;iHAHtB,oCAAa,SAAS,MAAM,GAC5B,mCAAY;AAElB,IAAO,wBAAP;;mGAAO,uBAAqB;UAJjC;WAAS;MACR,SAAS,CAAC,oCAAa,SAAS,MAAM,CAAC;MACvC,SAAS,CAAC,mCAAY;KACvB;;;;;;AFIK,IAAO,kBAAP,MAAO,gBAAc;;;mCAAd,iBAAc;AAAA;sGAAd,gBAAc;;EAPvB;EACA;EACA;EACA;AAAqB;AAInB,IAAO,iBAAP;;mGAAO,gBAAc;UAT1BA;WAAS;MACR,SAAS;QACP;QACA;QACA;QACA;;MAEF,cAAc,CAAC,QAAQ;KACxB","names":["NgModule"],"ignoreList":[],"sources":["src/app/home/home.module.ts","src/app/home/home.page.ts","src/app/home/home-routing.module.ts","src/app/home/home.page.html"],"sourcesContent":["import { NgModule } from '@angular/core';\nimport { CommonModule } from '@angular/common';\nimport { IonicModule } from '@ionic/angular/lazy';\nimport { FormsModule } from '@angular/forms';\nimport { HomePage } from './home.page';\n\nimport { HomePageRoutingModule } from './home-routing.module';\n\n\n@NgModule({\n  imports: [\n    CommonModule,\n    FormsModule,\n    IonicModule,\n    HomePageRoutingModule\n  ],\n  declarations: [HomePage]\n})\nexport class HomePageModule {}\n","import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';\nimport { PokemonResponse, PokemonService } from '../services/pokemon.service';\n\n@Component({\n  selector: 'app-home',\n  templateUrl: 'home.page.html',\n  styleUrls: ['home.page.scss'],\n  standalone: false,\n})\nexport class HomePage implements OnInit {\n  pokemon: PokemonResponse | null = null;\n  pesoKG: number | null = null;\n  loading: boolean = false;\n  errorMessage: string | null = null;\n\n  private readonly pokemonService = inject(PokemonService);\n  private readonly changeDetector = inject(ChangeDetectorRef);\n\n  ngOnInit(): void {\n    this.buscarPokemonAleatorio();\n  }\n\n  buscarPokemonAleatorio(): void {\n    this.loading = true;\n    this.errorMessage = null;\n    this.pokemon = null;\n    this.pesoKG = null;\n\n    // Sorteia um número inteiro entre 1 e 100 conforme a revisão da AV2\n    const idAleatorio = Math.floor(Math.random() * 100) + 1;\n\n    this.pokemonService.getPokemon(idAleatorio).subscribe({\n      next: (data) => {\n        this.pokemon = data;\n        // O peso vem em hectogramas na PokéAPI; dividimos por 10 para obter em kg\n        this.pesoKG = data.weight / 10;\n        this.loading = false;\n        this.changeDetector.markForCheck();\n      },\n      error: () => {\n        this.errorMessage = 'Não foi possível buscar o Pokémon. Tente novamente.';\n        this.loading = false;\n        this.changeDetector.markForCheck();\n      },\n    });\n  }\n}","import { NgModule } from '@angular/core';\nimport { RouterModule, Routes } from '@angular/router';\nimport { HomePage } from './home.page';\n\nconst routes: Routes = [\n  {\n    path: '',\n    component: HomePage,\n  }\n];\n\n@NgModule({\n  imports: [RouterModule.forChild(routes)],\n  exports: [RouterModule]\n})\nexport class HomePageRoutingModule {}\n","<ion-header>\n  <ion-toolbar color=\"primary\">\n    <ion-title>PokéAPI - Tela 1</ion-title>\n  </ion-toolbar>\n</ion-header>\n\n<ion-content class=\"ion-padding\">\n\n  <ion-button expand=\"block\" (click)=\"buscarPokemonAleatorio()\" color=\"success\" [disabled]=\"loading\">\n    Sortear Outro Pokémon\n  </ion-button>\n\n  @if (loading) {\n  <div class=\"ion-text-center ion-padding\">\n    <ion-spinner name=\"crescent\" color=\"primary\"></ion-spinner>\n    <p>Carregando dados do Pokémon...</p>\n  </div>\n  }\n\n  @if (errorMessage && !loading) {\n  <ion-card color=\"danger\">\n    <ion-card-content>\n      {{ errorMessage }}\n    </ion-card-content>\n  </ion-card>\n  }\n\n  @if (pokemon && !loading) {\n  <ion-card>\n    <ion-card-header>\n      <ion-card-title class=\"ion-text-capitalize\">\n        #{{ pokemon.id }} - {{ pokemon.name }}\n      </ion-card-title>\n    </ion-card-header>\n\n    <ion-card-content class=\"ion-text-center\">\n      <img\n        [src]=\"pokemon.sprites.front_default\"\n        [alt]=\"pokemon.name\"\n        class=\"pokemon-sprite\"\n      />\n      <p><strong>Peso:</strong> {{ pesoKG | number:'1.1-1' }} kg</p>\n    </ion-card-content>\n  </ion-card>\n  }\n\n  <ion-button expand=\"block\" routerLink=\"/pagina2\" color=\"secondary\" class=\"ion-margin-top\">\n    Ir para a Tela 2\n  </ion-button>\n\n</ion-content>"],"file":"/chunk-SAVDJDVL.js"}
