@@ -1,0 +1,7 @@
+{
+  "name": "temp-pokeapp",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
